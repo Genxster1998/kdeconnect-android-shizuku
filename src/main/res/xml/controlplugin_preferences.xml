@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+SPDX-FileCopyrightText: 2026 Genxster1998 <https://github.com/Genxster1998>
+
+SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+-->
+
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:keep="@xml/controlplugin_preferences">
+
+    <SwitchPreference
+        android:defaultValue="false"
+        android:key="control_allowed"
+        android:summary="@string/control_question_text"
+        android:title="@string/control_allow_this" />
+
+</androidx.preference.PreferenceScreen>

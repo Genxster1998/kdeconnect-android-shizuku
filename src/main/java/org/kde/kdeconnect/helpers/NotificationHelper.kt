@@ -54,11 +54,15 @@ object NotificationHelper {
             .setLightsEnabled(false)
             .setSound(null, null)
             .build()
+        // Seen in the status bar, and never heard
+        val controlChannel = NotificationChannelCompat.Builder(Channels.CONTROL, NotificationManagerCompat.IMPORTANCE_LOW)
+            .setName(context.getString(R.string.notification_channel_control))
+            .build()
         val channels = listOf(
             persistentChannel,
             defaultChannel, mediaChannel, fileTransferDownloadChannel, fileTransferDownloadCompleteChannel, fileTransferUploadChannel,
             fileTransferErrorChannel, receiveNotificationChannel, highPriorityChannel,
-            continueWatchingChannel
+            continueWatchingChannel, controlChannel
         )
 
         val nm = NotificationManagerCompat.from(context)
@@ -86,6 +90,7 @@ object NotificationHelper {
     object Channels {
         const val PERSISTENT: String = "persistent"
         const val DEFAULT: String = "default"
+        const val CONTROL: String = "control"
         const val MEDIA_CONTROL: String = "media_control"
 
         const val FILETRANSFER_DOWNLOAD: String = "filetransfer"

@@ -42,6 +42,17 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="domo_shizuku_task">Clipboard sync with Shizuku</string>
     <string name="pref_plugin_applist">App list</string>
     <string name="pref_plugin_applist_desc">Show the names and icons of your apps on the computer</string>
+    <string name="pref_plugin_control">Full control</string>
+    <string name="pref_plugin_control_desc">Show the screen and apps on the computer and change settings from there, through Shizuku</string>
+    <string name="control_question_title">Let %1$s control this phone?</string>
+    <string name="control_question_text">It can then do what adb can: show the screen, use apps, change settings, and read and write files. You can end this at any time.</string>
+    <string name="control_allow_this">Allow this computer</string>
+    <string name="control_allow">Allow</string>
+    <string name="control_refuse">Don\'t allow</string>
+    <string name="control_stop">End</string>
+    <string name="control_sign_title">%1$s can control this phone</string>
+    <string name="control_sign_text">Through Shizuku</string>
+    <string name="notification_channel_control">Full control</string>
     <string name="shizuku_stopped_title">Clipboard sync is paused</string>
     <string name="shizuku_stopped_text">Shizuku isn\'t running, so what you copy stays on this device. Tap to open Shizuku and start it.</string>
     <string name="pref_plugin_mousepad">Remote input</string>
