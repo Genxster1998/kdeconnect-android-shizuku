@@ -5,6 +5,7 @@
  */
 package org.kde.kdeconnect.plugins.mprisreceiver
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaMetadata
 import android.media.session.MediaController
@@ -12,11 +13,16 @@ import android.media.session.PlaybackState
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.support.v4.media.session.MediaControllerCompat
+import android.support.v4.media.session.MediaSessionCompat
+import android.support.v4.media.session.PlaybackStateCompat
+import android.util.Log
 import android.util.Pair
 import androidx.core.net.toUri
 import java.io.ByteArrayOutputStream
 
 internal class MprisReceiverPlayer(
+    context: Context,
     private val controller: MediaController,
     val name: String,
     private val onChanged: (MprisReceiverPlayer) -> Unit,
@@ -62,6 +68,41 @@ internal class MprisReceiverPlayer(
         }
     }
 
+    /**
+     * Android's own controllers know nothing about shuffle and repeat. Players that are built
+     * on the media library do, and tell a controller of that library.
+     */
+    private val modes: MediaControllerCompat? = try {
+        MediaControllerCompat(context, MediaSessionCompat.Token.fromToken(controller.sessionToken))
+    } catch (e: Exception) {
+        Log.w("MprisReceiver", "No shuffle and repeat for $name", e)
+        null
+    }
+
+    @Volatile
+    private var shuffleMode = PlaybackStateCompat.SHUFFLE_MODE_INVALID
+
+    @Volatile
+    private var repeatMode = PlaybackStateCompat.REPEAT_MODE_INVALID
+
+    private val modesCallback = object : MediaControllerCompat.Callback() {
+        override fun onSessionReady() {
+            shuffleMode = modes?.shuffleMode ?: return
+            repeatMode = modes.repeatMode
+            onChanged(this@MprisReceiverPlayer)
+        }
+
+        override fun onShuffleModeChanged(mode: Int) {
+            shuffleMode = mode
+            onChanged(this@MprisReceiverPlayer)
+        }
+
+        override fun onRepeatModeChanged(mode: Int) {
+            repeatMode = mode
+            onChanged(this@MprisReceiverPlayer)
+        }
+    }
+
     init {
         val artAndUri: Pair<Bitmap, String>? = getArtAndUri(metadata)
         if (artAndUri != null) {
@@ -69,10 +110,12 @@ internal class MprisReceiverPlayer(
             art = AlbumArt(hash, artAndUri.first, makeArtUrl(hash, artAndUri.second), album, artist)
         }
         controller.registerCallback(callback, Handler(Looper.getMainLooper()))
+        modes?.registerCallback(modesCallback, Handler(Looper.getMainLooper()))
     }
 
     fun release() {
         controller.unregisterCallback(callback)
+        modes?.unregisterCallback(modesCallback)
     }
 
     private fun updateArt(metadata: MediaMetadata?) {
@@ -133,6 +176,24 @@ internal class MprisReceiverPlayer(
         val state = controller.playbackState ?: return false
         return (state.actions and PlaybackState.ACTION_SEEK_TO) != 0L
     }
+
+    private fun allows(action: Long): Boolean = ((controller.playbackState?.actions ?: 0L) and action) != 0L
+
+    /** Null when the player can't shuffle. */
+    var shuffle: Boolean?
+        get() = if (allows(PlaybackStateCompat.ACTION_SET_SHUFFLE_MODE)) shuffles(shuffleMode) else null
+        set(value) {
+            val mode = if (value == true) PlaybackStateCompat.SHUFFLE_MODE_ALL else PlaybackStateCompat.SHUFFLE_MODE_NONE
+            if (shuffle != null) modes?.transportControls?.setShuffleMode(mode)
+        }
+
+    /** "None", "Track" or "Playlist", as MPRIS calls them. Null when the player can't repeat. */
+    var loopStatus: String?
+        get() = if (allows(PlaybackStateCompat.ACTION_SET_REPEAT_MODE)) loopStatus(repeatMode) else null
+        set(value) {
+            val mode = value?.let(::repeatMode) ?: return
+            if (loopStatus != null) modes?.transportControls?.setRepeatMode(mode)
+        }
 
     fun playPause() {
         if (this.isPlaying()) {
@@ -219,6 +280,26 @@ internal class MprisReceiverPlayer(
         get() = controller.metadata
 
     companion object {
+        fun shuffles(mode: Int): Boolean? = when (mode) {
+            PlaybackStateCompat.SHUFFLE_MODE_NONE -> false
+            PlaybackStateCompat.SHUFFLE_MODE_ALL, PlaybackStateCompat.SHUFFLE_MODE_GROUP -> true
+            else -> null
+        }
+
+        fun loopStatus(mode: Int): String? = when (mode) {
+            PlaybackStateCompat.REPEAT_MODE_NONE -> "None"
+            PlaybackStateCompat.REPEAT_MODE_ONE -> "Track"
+            PlaybackStateCompat.REPEAT_MODE_ALL, PlaybackStateCompat.REPEAT_MODE_GROUP -> "Playlist"
+            else -> null
+        }
+
+        fun repeatMode(loopStatus: String): Int? = when (loopStatus) {
+            "None" -> PlaybackStateCompat.REPEAT_MODE_NONE
+            "Track" -> PlaybackStateCompat.REPEAT_MODE_ONE
+            "Playlist" -> PlaybackStateCompat.REPEAT_MODE_ALL
+            else -> null
+        }
+
         private val PREFERRED_BITMAP_ORDER = arrayOf(MediaMetadata.METADATA_KEY_DISPLAY_ICON, MediaMetadata.METADATA_KEY_ART, MediaMetadata.METADATA_KEY_ALBUM_ART)
 
         private val PREFERRED_URI_ORDER = arrayOf(

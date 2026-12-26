@@ -100,6 +100,14 @@ class MprisReceiverPlugin : Plugin() {
             sendMetadata(player)
         }
 
+        if (np.has("setShuffle")) {
+            player.shuffle = np.getBoolean("setShuffle")
+        }
+
+        if (np.has("setLoopStatus")) {
+            player.loopStatus = np.getString("setLoopStatus")
+        }
+
         if (np.has("action")) {
             val action = np.getString("action")
             when (action) {
@@ -136,7 +144,7 @@ class MprisReceiverPlugin : Plugin() {
         if (controller.getPackageName() == context.packageName) return
 
         val playerName = appNameLookup(context, controller.getPackageName())
-        val player = MprisReceiverPlayer(controller, playerName, ::sendMetadata)
+        val player = MprisReceiverPlayer(context, controller, playerName, ::sendMetadata)
         // Release the player we replace, if any, so its callback doesn't stay registered
         players.put(player.name, player)?.release()
     }
@@ -192,6 +200,8 @@ class MprisReceiverPlugin : Plugin() {
         np["canGoPrevious"] = player.canGoPrevious()
         np["canGoNext"] = player.canGoNext()
         np["canSeek"] = player.canSeek()
+        player.shuffle?.let { np["shuffle"] = it }
+        player.loopStatus?.let { np["loopStatus"] = it }
         np["volume"] = player.volume
         np["albumArtUrl"] = player.art?.url ?: ""
         device.sendPacket(np)
