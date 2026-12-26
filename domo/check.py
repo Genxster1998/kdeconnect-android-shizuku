@@ -350,7 +350,10 @@ def check_calls(computer, version):
         assert computer.call("call", number) == "failed", number
     assert call_state() == 0
     ok("Refused codes and emergency numbers")
-    result = computer.call("call", "+14155550134")
+    # Newer phones take a while to put the declined call away.
+    end = time.time() + 15
+    while (result := computer.call("call", "+14155550134")) == "busy" and time.time() < end:
+        time.sleep(1)
     assert result == "done", result
     try:
         until(lambda: call_state() == 2, "it calls", 10)
@@ -654,6 +657,8 @@ def main(app, shizuku, scrcpy):
             check_lock(computer, "accessibility")
             shell("settings delete secure enabled_accessibility_services; settings put secure accessibility_enabled 0")
 
+        # As a computer that knows everything again.
+        computer.connect()
         check_apps(computer)
         allow_control(computer, version)
         check_shizuku(computer, version, scrcpy, folder)
