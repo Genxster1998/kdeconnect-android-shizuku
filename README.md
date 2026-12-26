@@ -21,6 +21,9 @@ master commit `4de397e2`, and builds on Shoukaku39's earlier Shizuku clipboard w
   client sent the URI back to the phone. The remote client must advertise the
   `kdeconnect.clipboard.file` capability; otherwise images are skipped.
 
+- Call control. A computer can answer, decline and end calls, and place new ones, with
+  the `kdeconnect.callcontrol` packets described in `CallControlPlugin`. It needs the
+  permission to manage phone calls, and no Shizuku.
 - A notification when Shizuku has stopped, since copied text isn't sent until it runs
   again. The clipboard monitor then comes back by itself.
 
