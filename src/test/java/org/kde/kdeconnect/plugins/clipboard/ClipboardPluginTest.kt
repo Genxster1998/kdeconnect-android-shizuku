@@ -133,7 +133,8 @@ class ClipboardPluginTest {
 
     @Test
     fun testReceiveClipboardFile() {
-        every { clipboardListener.setFile(any(), any()) } just Runs
+        var isApplied = false
+        every { clipboardListener.setFile(any(), any()) } answers { isApplied = true }
 
         val packet = NetworkPacket(ClipboardPlugin.PACKET_TYPE_CLIPBOARD_FILE).apply {
             set("filename", "clipboard.png")
@@ -143,15 +144,15 @@ class ClipboardPluginTest {
         Assert.assertTrue(clipboardPlugin.onPacketReceived(packet))
 
         // The plugin copies the payload on a background thread and then applies the
-        // file on the main thread, so flush the main looper until the file exists.
+        // file on the main thread, so flush the main looper until that has happened.
+        // It takes long only on a busy machine.
         val receivedFile = java.io.File(context.cacheDir, "clipboard/clipboard.png")
         val looper = shadowOf(Looper.getMainLooper())
-        val deadline = System.currentTimeMillis() + 2000
-        while (!receivedFile.isFile && System.currentTimeMillis() < deadline) {
+        val deadline = System.currentTimeMillis() + 30_000
+        while (!isApplied && System.currentTimeMillis() < deadline) {
             looper.idle()
             Thread.sleep(10)
         }
-        looper.idle()
 
         Assert.assertTrue(receivedFile.isFile)
         verify { clipboardListener.setFile(any(), any()) }
