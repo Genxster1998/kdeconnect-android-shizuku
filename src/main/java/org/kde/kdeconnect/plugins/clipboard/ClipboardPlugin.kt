@@ -197,11 +197,13 @@ class ClipboardPlugin : Plugin() {
 
     override fun onCreate() {
         ClipboardListener.instance(context).registerObserver(observer)
+        ShizukuWatch.instance(context).start()
         sendConnectPacket()
     }
 
     override fun onDestroy() {
         ClipboardListener.instance(context).removeObserver(observer)
+        ShizukuWatch.instance(context).stop()
         clipboardFileExecutor.shutdownNow()
     }
 

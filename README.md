@@ -21,6 +21,9 @@ master commit `4de397e2`, and builds on Shoukaku39's earlier Shizuku clipboard w
   client sent the URI back to the phone. The remote client must advertise the
   `kdeconnect.clipboard.file` capability; otherwise images are skipped.
 
+- A notification when Shizuku has stopped, since copied text isn't sent until it runs
+  again. The clipboard monitor then comes back by itself.
+
 The normal KDE Connect features are retained. The existing READ_LOGS clipboard
 path remains available as a fallback when Shizuku is unavailable or unauthorized;
 the app does not need READ_LOGS permission when the Shizuku service is used.
