@@ -62,7 +62,13 @@ object SslHelper {
         override fun checkServerTrusted(certs: Array<X509Certificate?>?, authType: String?) = Unit
     })
 
-    fun initialiseCertificate(context: Context) {
+    /**
+     * Makes this phone's certificate, or takes the stored one if that can still be used.
+     *
+     * A date that lies ahead means that the clock is behind: phones that start without power for a while don't know the
+     * time until the network tells them. That's no reason to forget all computers, which a new certificate would do.
+     */
+    fun initialiseCertificate(context: Context, currDate: Date = Date()) {
         val privateKey: PrivateKey = getPrivateKey(context)
         val publicKey: PublicKey = getPublicKey(context)
 
@@ -74,7 +80,6 @@ object SslHelper {
         val settings = PreferenceManager.getDefaultSharedPreferences(context)
 
         if (settings.contains("certificate")) {
-            val currDate = Date()
             try {
                 val certificateBytes = Base64.decode(settings.getString("certificate", ""), 0)
                 val cert = parseCertificate(certificateBytes) as X509Certificate
@@ -86,7 +91,7 @@ object SslHelper {
                 } else if (cert.notAfter.time < currDate.time) {
                     Log.e(TAG, "The certificate expired: ${cert.notAfter}")
                     needsToGenerateCertificate = true
-                } else if (cert.notBefore.time > currDate.time) {
+                } else if (cert.notBefore.time > currDate.time && TrustedDevices.getAllTrustedDevices(context).isEmpty()) {
                     Log.e(TAG, "The certificate is not effective yet: ${cert.notBefore}")
                     needsToGenerateCertificate = true
                 } else {

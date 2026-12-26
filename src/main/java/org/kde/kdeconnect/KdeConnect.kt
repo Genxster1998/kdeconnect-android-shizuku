@@ -147,10 +147,8 @@ class KdeConnect : Application() {
                     val device = Device(applicationContext, it)
                     val now = Date()
                     val x509Cert = device.certificate as X509Certificate
-                    if(now < x509Cert.notBefore) {
-                        throw CertificateException("Certificate not effective yet: "+x509Cert.notBefore)
-                    }
-                    else if(now > x509Cert.notAfter) {
+                    // One that isn't effective yet means that a clock is wrong. It's still the one that was paired.
+                    if (now > x509Cert.notAfter) {
                         throw CertificateException("Certificate already expired: "+x509Cert.notAfter)
                     }
                     devices[it] = device
