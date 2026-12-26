@@ -153,6 +153,16 @@ class ClipboardListener {
         ensureClipboardMonitor()
     }
 
+    private val binderDeadListener = Shizuku.OnBinderDeadListener {
+        Log.d(TAG, "Shizuku binder died")
+        shizukuBinderReceived = false
+        // A monitor that was only being started won't come anymore, and must not
+        // keep the next one from being started when Shizuku is back.
+        shizukuService = null
+        shizukuBindingInFlight = false
+        ensureClipboardMonitor()
+    }
+
     private val userServiceConnection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
             Log.d(TAG, "Shizuku user service connected: $name")
@@ -174,7 +184,9 @@ class ClipboardListener {
             Log.d(TAG, "Shizuku user service disconnected: $name")
             shizukuService = null
             shizukuBindingInFlight = false
-            ensureClipboardMonitor()
+            // Not before this has returned: only then Shizuku's library forgets the
+            // service that died, together with everyone who waits for a new one.
+            mainHandler.post { ensureClipboardMonitor() }
         }
     }
 
@@ -187,6 +199,7 @@ class ClipboardListener {
         }
         try {
             Shizuku.addBinderReceivedListenerSticky(binderReceivedListener)
+            Shizuku.addBinderDeadListener(binderDeadListener)
             Log.d(TAG, "Registered Shizuku binder listener")
         } catch (t: Throwable) {
             Log.w(TAG, "Failed to register Shizuku binder listener", t)
