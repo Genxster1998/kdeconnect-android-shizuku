@@ -179,7 +179,7 @@
     <item>Bottom left</item>
     <item>Bottom right</item>
   </string-array>
-  <string name="pairing_title">KDE Connecti seadmed</string>
+  <string name="pairing_title">Seadmed</string>
   <string name="pairing_description">Siin näeb teisi seadmeid samas võrgus, kus töötab KDE Connect</string>
   <string name="device_rename_title">Seadme nime muutmine</string>
   <string name="device_rename_confirm">Nime muutmine</string>

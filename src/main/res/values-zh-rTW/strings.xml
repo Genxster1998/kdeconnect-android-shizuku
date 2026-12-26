@@ -263,7 +263,7 @@
   </string-array>
   <string name="block_notification_contents">阻擋通知內容</string>
   <string name="block_notification_images">阻擋通知圖片</string>
-  <string name="pairing_title">KDE Connect 裝置</string>
+  <string name="pairing_title">裝置</string>
   <string name="pairing_description">在同一網路中執行 KDE Con​​nect 的其他裝置應該會出現在此。</string>
   <string name="device_rename_title">重新命名裝置</string>
   <string name="device_rename_confirm">重新命名</string>

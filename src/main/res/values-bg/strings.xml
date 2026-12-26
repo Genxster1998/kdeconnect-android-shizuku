@@ -239,7 +239,7 @@
   </string-array>
   <string name="block_notification_contents">Блокиране на съдържанието в известията</string>
   <string name="block_notification_images">Блокиране на изображения в известията</string>
-  <string name="pairing_title">Устройства на KDE Connect</string>
+  <string name="pairing_title">Устройства</string>
   <string name="pairing_description">Тук трябва да се появят други устройства, работещи с KDE Connect в същата мрежа.</string>
   <string name="device_rename_title">Преименуване на устройство</string>
   <string name="device_rename_confirm">Преименуване</string>

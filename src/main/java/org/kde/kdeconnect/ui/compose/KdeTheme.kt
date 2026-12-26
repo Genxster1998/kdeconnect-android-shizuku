@@ -15,6 +15,25 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+
+// Older phones have no colours of their own, so these are the ones of Domo's icon.
+private val domoLight = lightColorScheme(
+    primary = Color(0xFF00714A),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFB9F0D3),
+    onPrimaryContainer = Color(0xFF002114),
+    secondaryContainer = Color(0xFFD5E8DC),
+    onSecondaryContainer = Color(0xFF0C1F16),
+)
+private val domoDark = darkColorScheme(
+    primary = Color(0xFF6BDBA5),
+    onPrimary = Color(0xFF003824),
+    primaryContainer = Color(0xFF005236),
+    onPrimaryContainer = Color(0xFFB9F0D3),
+    secondaryContainer = Color(0xFF33473C),
+    onSecondaryContainer = Color(0xFFD5E8DC),
+)
 
 @Composable
 fun KdeTheme(context : Context, content: @Composable () -> Unit) {
@@ -25,8 +44,8 @@ fun KdeTheme(context : Context, content: @Composable () -> Unit) {
         }
     } else {
         when (isSystemInDarkTheme()) {
-            true -> darkColorScheme()
-            false -> lightColorScheme()
+            true -> domoDark
+            false -> domoLight
         }
     }
     MaterialTheme(

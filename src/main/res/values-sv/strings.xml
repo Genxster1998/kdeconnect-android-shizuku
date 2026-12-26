@@ -271,7 +271,7 @@
   </string-array>
   <string name="block_notification_contents">Blockera underrättelseinnehåll</string>
   <string name="block_notification_images">Blockera underrättelsebilder</string>
-  <string name="pairing_title">KDE-anslut apparater</string>
+  <string name="pairing_title">Apparater</string>
   <string name="pairing_description">Andra apparater som kör KDE-anslut i samma nätverk ska synas här.</string>
   <string name="device_rename_title">Byt namn på apparat</string>
   <string name="device_rename_confirm">Byt namn</string>

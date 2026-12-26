@@ -203,7 +203,7 @@
     <item>Bottom left</item>
     <item>Bottom right</item>
   </string-array>
-  <string name="pairing_title">Συσκευές KDE Connect</string>
+  <string name="pairing_title">Συσκευές</string>
   <string name="pairing_description">Άλλες συσκευές με KDE Connect στο ίδιο δίκτυο θα εμφανίζονται εδώ.</string>
   <string name="device_rename_title">Μετονομασία συσκευής</string>
   <string name="device_rename_confirm">Μετονομασία</string>

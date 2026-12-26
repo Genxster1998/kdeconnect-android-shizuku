@@ -273,7 +273,7 @@
   </string-array>
   <string name="block_notification_contents">Blocca i contenuti delle notifiche</string>
   <string name="block_notification_images">Blocca le immagini nelle notifiche</string>
-  <string name="pairing_title">Dispositivi KDE Connect</string>
+  <string name="pairing_title">Dispositivi</string>
   <string name="pairing_description">Altri dispositivi che eseguono KDE Connect nella tua stessa rete dovrebbero apparire qui.</string>
   <string name="device_rename_title">Rinomina dispositivo</string>
   <string name="device_rename_confirm">Rinomina</string>

@@ -289,7 +289,7 @@
   </string-array>
   <string name="block_notification_contents">Blokiraj vsebine obvestil</string>
   <string name="block_notification_images">Blokiraj slike v obvestilih</string>
-  <string name="pairing_title">Naprave KDE Connect</string>
+  <string name="pairing_title">Naprave</string>
   <string name="pairing_description">Tu bi se morale prikazati druge naprave, ki poganjajo KDE Connect v istem omrežju.</string>
   <string name="device_rename_title">Preimenuj napravo</string>
   <string name="device_rename_confirm">Preimenuj</string>

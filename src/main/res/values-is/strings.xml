@@ -237,7 +237,7 @@
   </string-array>
   <string name="block_notification_contents">Loka á efni í tilkynningum</string>
   <string name="block_notification_images">Loka á myndir í tilkynningum</string>
-  <string name="pairing_title">KDE Connect tæki</string>
+  <string name="pairing_title">Tæki</string>
   <string name="pairing_description">Önnur tæki sem keyra KDE-tengingar á sama netkerfi ættu að birtast hér.</string>
   <string name="device_rename_title">Endurnefna tæki</string>
   <string name="device_rename_confirm">Endurnefna</string>

@@ -16,38 +16,35 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshState
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.kde.kdeconnect.extensions.safeDrawingBottomPadding
+import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.ui.compose.KdeTheme
-import org.kde.kdeconnect.ui.compose.components.KdeBodyLargeText
 import org.kde.kdeconnect.ui.compose.components.KdeBodyMediumText
-import org.kde.kdeconnect.ui.compose.components.KdeBodySmallText
 import org.kde.kdeconnect.ui.compose.components.KdeCard
 import org.kde.kdeconnect.ui.compose.components.KdeThemePreviews
+import org.kde.kdeconnect.ui.compose.components.Pebble
+import org.kde.kdeconnect.ui.compose.components.PebbleIcon
 import org.kde.kdeconnect.ui.compose.components.SectionHeader
 import org.kde.kdeconnect.ui.compose.model.device.DeviceUiModel
 import org.kde.kdeconnect_tp.R
@@ -59,6 +56,7 @@ fun PairingScreen(
     onWifiSettingsClick: () -> Unit = {},
     onNotificationSettingsClick: () -> Unit = {},
     onLocalNetworkPermissionClick: () -> Unit = {},
+    onAction: (Plugin.PluginUiButton) -> Unit = {},
     onRefresh: () -> Unit = {}
 ) {
     val lazyListState = rememberLazyListState()
@@ -72,6 +70,7 @@ fun PairingScreen(
         onWifiSettingsClick = onWifiSettingsClick,
         onNotificationSettingsClick = onNotificationSettingsClick,
         onLocalNetworkPermissionClick = onLocalNetworkPermissionClick,
+        onAction = onAction,
         onRefresh = onRefresh
     )
 }
@@ -85,6 +84,7 @@ private fun PairingScreenContent(
     onWifiSettingsClick: () -> Unit,
     onNotificationSettingsClick: () -> Unit,
     onLocalNetworkPermissionClick: () -> Unit,
+    onAction: (Plugin.PluginUiButton) -> Unit = {},
     onRefresh: () -> Unit = {}
 ) {
     PullToRefreshBox(
@@ -109,15 +109,16 @@ private fun PairingScreenContent(
                 )
             }
 
-            // Connected devices
-            item {
-                SectionHeader(title = stringResource(id = R.string.category_connected_devices))
+            // Nobody there
+            if (uiState.connected.isEmpty() && uiState.available.isEmpty() && uiState.canSearch) {
+                item(key = "searching") { SearchingDevices(onRefresh = onRefresh) }
             }
-            if (uiState.connected.isEmpty()) {
+
+            // Connected devices
+            if (uiState.connected.isNotEmpty()) {
                 item {
-                    EmptyPlaceholder()
+                    SectionHeader(title = stringResource(id = R.string.category_connected_devices))
                 }
-            } else {
                 item {
                     Spacer(modifier = Modifier.height(4.dp))
                 }
@@ -126,7 +127,8 @@ private fun PairingScreenContent(
                     key = { _, connectedDevice -> connectedDevice.id }) { _, connectedDevice ->
                     CardContent(
                         device = connectedDevice,
-                        onClick = onClick
+                        onClick = onClick,
+                        onAction = onAction
                     )
                 }
             }
@@ -205,9 +207,7 @@ private fun PairingExplanations(
         val someDevicesReachable = uiState.available.isNotEmpty() || uiState.connected.isNotEmpty()
 
         if (someDevicesReachable || uiState.isWifiAvailable) {
-            if (uiState.isTrustedNetwork) {
-                PairingExplanationRow(text = stringResource(R.string.pairing_description))
-            } else {
+            if (!uiState.isTrustedNetwork) {
                 PairingExplanationRow(
                     text = stringResource(R.string.on_non_trusted_message),
                     icon = R.drawable.ic_warning
@@ -260,65 +260,87 @@ fun DuplicateNamesWarning() {
 }
 
 @Composable
-fun EmptyPlaceholder() {
-    KdeBodySmallText(
-        text = stringResource(R.string.device_list_empty),
-        modifier = Modifier.padding(10.dp),
-        textAlign = TextAlign.Center,
-    )
-}
-
-@Composable
 private fun CardContent(
     device: DeviceUiModel,
-    onClick: (String) -> Unit
+    onClick: (String) -> Unit,
+    onAction: (Plugin.PluginUiButton) -> Unit = {}
 ) {
     KdeCard(
         modifier = Modifier.fillMaxWidth(),
         content = {
-            PairingScreenCardContent(device = device)
+            PairingScreenCardContent(device = device, onAction = onAction)
         },
         onClick = { onClick(device.id) }
     )
 }
 
 @Composable
-private fun PairingScreenCardContent(device: DeviceUiModel) {
+private fun PairingScreenCardContent(device: DeviceUiModel, onAction: (Plugin.PluginUiButton) -> Unit) {
+    val colors = MaterialTheme.colorScheme
     Row(
         modifier = Modifier
-            .wrapContentSize()
-            .defaultMinSize(minHeight = 48.dp)
-            .padding(all = 32.dp),
+            .fillMaxWidth()
+            .defaultMinSize(minHeight = 64.dp)
+            .padding(start = 12.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (device.icon > 0) {
-            Image(
-                imageVector = ImageVector.vectorResource(id = device.icon),
-                contentDescription = null,
-                colorFilter = ColorFilter.tint(color = MaterialTheme.colorScheme.onSurfaceVariant),
-                modifier = Modifier
-                    .padding(start = 12.dp)
-                    .size(32.dp)
-                    .wrapContentHeight()
+            PebbleIcon(
+                icon = device.icon,
+                pebble = Pebble.of(device.id),
+                background = if (device.isReachable) colors.primaryContainer else colors.surface,
+                tint = if (device.isReachable) colors.onPrimaryContainer else colors.onSurfaceVariant
             )
         }
         Column(
-            modifier = Modifier.padding(start = 8.dp)
+            modifier = Modifier
+                .weight(1f)
+                .padding(horizontal = 12.dp)
         ) {
-            KdeBodyLargeText(
+            Text(
                 text = device.name,
-                fontSize = 18.sp,
+                style = MaterialTheme.typography.titleMedium,
+                color = if (device.isReachable) colors.onSurface else colors.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
-            if (device.summaryRes > 0) {
-                KdeBodySmallText(
-                    text = stringResource(id = device.summaryRes),
-                    color = Color(0xFFCC2222),
-                    fontSize = 14.sp,
-                    maxLines = 1,
+            Text(
+                text = device.status(),
+                style = MaterialTheme.typography.bodySmall,
+                color = if (device.summaryRes > 0) colors.error else colors.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        for (action in device.actions) {
+            IconButton(onClick = { onAction(action) }) {
+                Icon(
+                    painter = painterResource(id = action.iconRes),
+                    contentDescription = action.name,
+                    tint = colors.primary
                 )
             }
         }
+        if (device.isReachable && !device.isPaired) {
+            // The whole card does the same.
+            Text(
+                text = stringResource(id = R.string.device_card_pair),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.primary,
+                modifier = Modifier.padding(end = 10.dp)
+            )
+        }
     }
+}
+
+@Composable
+private fun DeviceUiModel.status(): String = when {
+    summaryRes > 0 -> stringResource(id = summaryRes)
+    !isReachable -> stringResource(id = R.string.device_status_away)
+    !isPaired -> stringResource(id = R.string.device_status_nearby)
+    battery == null -> stringResource(id = R.string.device_status_connected)
+    isCharging -> stringResource(id = R.string.device_status_charging, battery)
+    else -> stringResource(id = R.string.device_status_battery, battery)
 }
 
 @KdeThemePreviews

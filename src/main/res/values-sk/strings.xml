@@ -289,7 +289,7 @@
   </string-array>
   <string name="block_notification_contents">Blokovať obrázky v upozorneniach</string>
   <string name="block_notification_images">Blokovať obrázky v upozorneniach</string>
-  <string name="pairing_title">Zariadenia aplikácie KDE Connect</string>
+  <string name="pairing_title">Zariadenia</string>
   <string name="pairing_description">Tu by sa mali objaviť iné zariadenie so spustenou aplikáciou KDE Connect v rovnakej sieti.</string>
   <string name="device_rename_title">Premenovanie zariadenia</string>
   <string name="device_rename_confirm">Premenovať</string>

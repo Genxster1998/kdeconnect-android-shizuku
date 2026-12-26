@@ -12,18 +12,22 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.kde.kdeconnect.PairingHandler
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.components.KdeBodyMediumText
@@ -79,18 +83,33 @@ private fun DevicePairingScreenContent(
             modifier = Modifier.padding(bottom = 12.dp)
         )
 
-        if (pairStatus != PairingHandler.PairState.NotPaired) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(bottom = 8.dp)
+        if (pairStatus != PairingHandler.PairState.NotPaired && verificationKey.isNotEmpty()) {
+            Card(
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 12.dp)
             ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_key),
-                    contentDescription = null,
-                    modifier = Modifier.padding(end = 5.dp),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                KdeTitleMediumText(text = verificationKey)
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(all = 14.dp)
+                ) {
+                    Text(
+                        text = verificationKey,
+                        fontFamily = FontFamily.Monospace,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 30.sp,
+                        letterSpacing = 2.sp,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = stringResource(id = R.string.pairing_same_code),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
 
@@ -124,7 +143,7 @@ private fun DevicePairingScreenContent(
                     Text(text = stringResource(id = R.string.pairing_accept))
                 }
                 Spacer(modifier = Modifier.width(8.dp))
-                Button(
+                FilledTonalButton(
                     onClick = onRejectPairing,
                     modifier = Modifier.weight(1f)
                 ) {

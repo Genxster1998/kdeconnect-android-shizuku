@@ -6,10 +6,10 @@
 
 package org.kde.kdeconnect.ui.compose.components
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -30,8 +30,9 @@ fun KdeCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .padding(4.dp)
-            .clickable(onClick = onClick),
+            .padding(vertical = 3.dp),
+        onClick = onClick,
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(),
         elevation = CardDefaults.cardElevation(),
         content = content

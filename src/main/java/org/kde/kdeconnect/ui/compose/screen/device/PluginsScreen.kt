@@ -13,16 +13,21 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -34,7 +39,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import org.kde.kdeconnect.extensions.safeDrawingBottomPadding
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.clipboard.ClipboardPlugin
@@ -81,7 +85,7 @@ private fun PluginsScreenContent(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(state = rememberScrollState())
-                .padding(top = 16.dp, bottom = bottomPadding)
+                .padding(top = 12.dp, bottom = bottomPadding)
         ) {
             val numColumns = LocalResources.current.getInteger(R.integer.plugins_columns)
 
@@ -116,7 +120,7 @@ private fun PluginButtons(
     numColumns: Int,
     onButtonClick: (Plugin.PluginUiButton) -> Unit
 ) {
-    Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+    Column(modifier = Modifier.padding(horizontal = 12.dp)) {
         val buttonIter = buttons.iterator()
 
         while (buttonIter.hasNext()) {
@@ -152,24 +156,27 @@ private fun PluginButton(
     onClick: () -> Unit
 ) {
     Card(
-        shape = MaterialTheme.shapes.medium,
+        shape = RoundedCornerShape(12.dp),
         modifier = modifier.semantics { role = Role.Button },
         onClick = onClick
     ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier
+                .heightIn(min = 60.dp)
+                .padding(horizontal = 12.dp, vertical = 8.dp)
         ) {
             Icon(
                 painter = painterResource(id = button.iconRes),
-                modifier = Modifier.padding(top = 12.dp),
-                contentDescription = null
+                tint = MaterialTheme.colorScheme.primary,
+                contentDescription = null,
+                modifier = Modifier.size(24.dp)
             )
             Text(
                 text = button.name,
                 maxLines = 2,
-                minLines = 2,
-                fontSize = 18.sp,
+                style = MaterialTheme.typography.titleSmall,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -184,19 +191,38 @@ private fun PluginsWithoutPermissions(
 ) {
     Text(
         text = title,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier
-            .padding(horizontal = 16.dp, vertical = 6.dp)
+            .padding(horizontal = 18.dp, vertical = 6.dp)
             .semantics { heading() }
     )
-    plugins.forEach { plugin ->
-        Text(
-            text = plugin.displayName,
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { action(plugin) }
-                .padding(start = 28.dp, end = 16.dp, top = 12.dp, bottom = 12.dp)
-                .semantics { role = Role.Button }
-        )
+    Card(
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 12.dp)
+    ) {
+        plugins.forEachIndexed { index, plugin ->
+            if (index > 0) HorizontalDivider(modifier = Modifier.padding(start = 46.dp))
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { action(plugin) }
+                    .padding(horizontal = 12.dp, vertical = 12.dp)
+                    .semantics { role = Role.Button }
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_warning),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    contentDescription = null,
+                    modifier = Modifier.size(22.dp)
+                )
+                Text(text = plugin.displayName, style = MaterialTheme.typography.bodyLarge)
+            }
+        }
     }
 }
 

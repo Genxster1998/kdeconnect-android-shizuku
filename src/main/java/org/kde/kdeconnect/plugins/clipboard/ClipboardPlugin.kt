@@ -234,7 +234,7 @@ class ClipboardPlugin : Plugin() {
         }
     }
 
-    private fun userInitiatedSendClipboard() {
+    fun userInitiatedSendClipboard() {
         if (!isDeviceInitialized) return
 
         val listener = ClipboardListener.instance(context)

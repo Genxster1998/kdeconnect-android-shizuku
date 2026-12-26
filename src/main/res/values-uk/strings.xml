@@ -289,7 +289,7 @@
   </string-array>
   <string name="block_notification_contents">Блокувати вміст сповіщення</string>
   <string name="block_notification_images">Блокувати зображення сповіщення</string>
-  <string name="pairing_title">Пристрої KDE Connect</string>
+  <string name="pairing_title">Пристрої</string>
   <string name="pairing_description">Тут має бути показано інші пристрої у вашій мережі, де запущено KDE Connect.</string>
   <string name="device_rename_title">Перейменувати пристрій</string>
   <string name="device_rename_confirm">Перейменувати</string>

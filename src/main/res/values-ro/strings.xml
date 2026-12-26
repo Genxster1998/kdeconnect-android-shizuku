@@ -264,7 +264,7 @@
   </string-array>
   <string name="block_notification_contents">Blochează conținutul notificărilor</string>
   <string name="block_notification_images">Blochează imaginile notificărilor</string>
-  <string name="pairing_title">Dispozitive KDE Connect</string>
+  <string name="pairing_title">Dispozitive</string>
   <string name="pairing_description">Aici ar trebui să apară alte dispozitive ce rulează KDE Connect în aceeași rețea.</string>
   <string name="device_rename_title">Redenumește dispozitivul</string>
   <string name="device_rename_confirm">Redenumește</string>

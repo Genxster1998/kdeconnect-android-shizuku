@@ -303,7 +303,7 @@
   </string-array>
   <string name="block_notification_contents">احظر محتويات الإشعار</string>
   <string name="block_notification_images">احظر صور الإشعار</string>
-  <string name="pairing_title">أجهزة «جسر كِيدِي»</string>
+  <string name="pairing_title">الأجهزة</string>
   <string name="pairing_description">الأجهزة الأخرى التي تشغّل «جسر كِيدِي» وعلى نفس الشّبكة ستظهر هنا.</string>
   <string name="device_rename_title">أعد تسمية الجهاز</string>
   <string name="device_rename_confirm">أعد التّسمية</string>

@@ -258,7 +258,7 @@
   </string-array>
   <string name="block_notification_contents">Benachrichtigungsinhalte blockieren</string>
   <string name="block_notification_images">Bilder in Benachrichtigungen blockieren</string>
-  <string name="pairing_title">„KDE Connect“-Geräte</string>
+  <string name="pairing_title">Geräte</string>
   <string name="pairing_description">Andere Geräte im selben Netzwerk, auf denen KDE Connect läuft, sollten hier angezeigt werden</string>
   <string name="device_rename_title">Gerät umbenennen</string>
   <string name="device_rename_confirm">Umbenennen</string>

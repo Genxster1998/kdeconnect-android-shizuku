@@ -271,7 +271,7 @@
   </string-array>
   <string name="block_notification_contents">Oztopatu jakinarazpenen edukia</string>
   <string name="block_notification_images">Oztopatu jakinarazpenen irudiak</string>
-  <string name="pairing_title">KDE Connect gailuak</string>
+  <string name="pairing_title">Gailuak</string>
   <string name="pairing_description">KDE Connect darabilten sareko beste gailuak hemen agertu beharko lirateke.</string>
   <string name="device_rename_title">Aldatu izena gailuari</string>
   <string name="device_rename_confirm">Aldatu izena</string>

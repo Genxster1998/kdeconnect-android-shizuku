@@ -48,6 +48,8 @@ android {
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     testOptions {
+        // Only for drawing pictures of the screens. The other tests go without the app.
+        unitTests.isIncludeAndroidResources = System.getenv("DOMO_SCREENS") != null
         unitTests.all {
             // Maven Central turns busy build machines away. This is Google's copy of it.
             it.systemProperty("robolectric.dependency.repo.id", "google-mirror")

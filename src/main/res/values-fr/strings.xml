@@ -273,7 +273,7 @@
   </string-array>
   <string name="block_notification_contents">Bloquer les contenus de notifications</string>
   <string name="block_notification_images">Bloquer les images de notifications</string>
-  <string name="pairing_title">Périphériques KDEConnect</string>
+  <string name="pairing_title">Périphériques</string>
   <string name="pairing_description">Les autres périphériques utilisant KDEConnect dans votre réseau apparaissent ici.</string>
   <string name="device_rename_title">Renommer le périphérique</string>
   <string name="device_rename_confirm">Renommer</string>

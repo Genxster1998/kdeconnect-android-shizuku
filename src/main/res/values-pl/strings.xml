@@ -287,7 +287,7 @@
   </string-array>
   <string name="block_notification_contents">Blokuj treść powiadomień</string>
   <string name="block_notification_images">Blokuj obrazy powiadomień</string>
-  <string name="pairing_title">Urządzenia KDE Connect</string>
+  <string name="pairing_title">Urządzenia</string>
   <string name="pairing_description">Tu powinny pojawić się urządzenia podłączone do tej samej sieci i które także mają uruchomione KDE Connect.</string>
   <string name="device_rename_title">Zmień nazwę urządzenia</string>
   <string name="device_rename_confirm">Zmień nazwę</string>

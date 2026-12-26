@@ -212,7 +212,7 @@
     <item>Bottom left</item>
     <item>Bottom right</item>
   </string-array>
-  <string name="pairing_title">KDE Connect eszközök</string>
+  <string name="pairing_title">Eszközök</string>
   <string name="pairing_description">Itt kell megjelennie az Ön hálózatában lévő többi, KDE Connectet futtató eszköznek.</string>
   <string name="device_rename_title">Eszköz átnevezése</string>
   <string name="device_rename_confirm">Átnevezés</string>

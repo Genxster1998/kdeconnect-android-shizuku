@@ -18,4 +18,8 @@ data class PairingUiState(
     val available: List<DeviceUiModel>,
     val remembered: List<DeviceUiModel>,
     val isRefreshing: Boolean = false
-)
+) {
+    /** Otherwise there's something to allow or to turn on first. */
+    val canSearch: Boolean
+        get() = hasNotificationsPermission && hasLocalNetworkPermission && isWifiAvailable && isTrustedNetwork
+}

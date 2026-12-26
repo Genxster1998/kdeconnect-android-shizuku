@@ -222,7 +222,7 @@
   </string-array>
   <string name="block_notification_contents">Bildirilərin tərkiblərini kilidləmək</string>
   <string name="block_notification_images">Bildiriş şəlkillərini kilidləmək</string>
-  <string name="pairing_title">KDE Connect Cihazları</string>
+  <string name="pairing_title">Cihazlar</string>
   <string name="pairing_description">Eyni şəbəkədəki KDE Connect işləyən digər cihazlar burada görünməlidir</string>
   <string name="device_rename_title">Cihazın adını dəyişmək</string>
   <string name="device_rename_confirm">Adını Dəyişmək</string>

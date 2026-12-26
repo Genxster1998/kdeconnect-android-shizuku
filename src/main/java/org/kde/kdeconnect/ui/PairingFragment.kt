@@ -148,6 +148,7 @@ class PairingFragment : BaseFragment<DevicesListBinding>() {
                                 localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
                             }
                         },
+                        onAction = { action -> mActivity?.let(action.onClick) },
                         onRefresh = { viewModel.onRefresh() }
                     )
                 }
