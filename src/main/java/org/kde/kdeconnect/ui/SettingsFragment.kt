@@ -43,6 +43,7 @@ import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.helpers.DeviceHelper.getDeviceName
 import org.kde.kdeconnect.helpers.NotificationHelper
 import org.kde.kdeconnect.ui.ThemeUtil.applyTheme
+import org.kde.kdeconnect.ui.setup.SetupActivity
 import org.kde.kdeconnect_tp.BuildConfig
 import org.kde.kdeconnect_tp.R
 
@@ -61,6 +62,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
 
         listOf(
             deviceNamePref(context),
+            setupPref(context),
             themePref(context),
             persistentNotificationPref(context),
             trustedNetworkPref(context),
@@ -121,6 +123,16 @@ class SettingsFragment : PreferenceFragmentCompat() {
                 summary = new
                 true
             }
+        }
+    }
+
+    private fun setupPref(context: Context) = Preference(context).apply {
+        isPersistent = false
+        setTitle(R.string.setup)
+        setSummary(R.string.setup_desc)
+        onPreferenceClickListener = Preference.OnPreferenceClickListener {
+            startActivity(Intent(context, SetupActivity::class.java))
+            true
         }
     }
 

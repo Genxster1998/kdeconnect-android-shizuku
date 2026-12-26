@@ -17,9 +17,12 @@ import android.util.Log
 import org.kde.kdeconnect_tp.BuildConfig
 import rikka.shizuku.Shizuku
 import rikka.shizuku.ShizukuProvider
+import java.io.DataInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.util.concurrent.CompletableFuture
 import java.util.concurrent.ExecutionException
 import java.util.concurrent.TimeUnit
@@ -88,6 +91,22 @@ internal class ControlHelper private constructor(private val context: Context) {
             throw IOException("Shizuku's helper ended")
         }
         return ParcelFileDescriptor.AutoCloseInputStream(pipes[0]) to ParcelFileDescriptor.AutoCloseOutputStream(pipes[1])
+    }
+
+    /** Runs a command with adb's rights, and returns how it ended. What it says goes to the log. */
+    fun run(command: String): Int {
+        val (output, input) = open(AdbServices.SHELL + command)
+        return input.use { DataInputStream(output).use(::follow) }
+    }
+
+    private fun follow(from: DataInputStream): Int {
+        val header = ByteArray(ShellPackets.HEADER)
+        while (true) {
+            from.readFully(header)
+            val data = ByteArray(ByteBuffer.wrap(header, 1, 4).order(ByteOrder.LITTLE_ENDIAN).int).also(from::readFully)
+            if (header[0].toInt() == ShellPackets.EXIT) return data[0].toInt() and 0xFF
+            Log.i(TAG, String(data).trim())
+        }
     }
 
     val state: State

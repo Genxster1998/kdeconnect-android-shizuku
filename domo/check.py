@@ -551,6 +551,32 @@ def check_scrcpy(control, place):
     until(lambda: not re.search("com.genymobile.scrcpy", shell("ps -A -o ARGS 2>/dev/null")), "scrcpy ends with its connections")
 
 
+def check_setup(version):
+    """Shizuku allows all that's missing at the touch of a button."""
+    wake()
+    shell(f"am start -W -n {APP}/{CODE}.ui.setup.SetupActivity")
+    button = None
+    for _ in range(12):
+        time.sleep(1.5)
+        screen = shell("uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1; cat /data/local/tmp/ui.xml")
+        button = re.search(r'text="Allow everything"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', screen)
+        if button:
+            break
+    assert button, f"no button: {re.findall('text=.([^\"]+)', screen)}"
+    left, top, right, bottom = map(int, button.groups())
+    shell(f"input tap {(left + right) // 2} {(top + bottom) // 2}")
+    until(lambda: APP in shell("settings get secure enabled_notification_listeners"), "it may read notifications")
+    until(lambda: APP in shell("dumpsys deviceidle whitelist"), "it may run in the background")
+    if version >= 30:
+        until(lambda: "allow" in shell(f"cmd appops get {APP} MANAGE_EXTERNAL_STORAGE"), "it may read files")
+    if version >= 35:
+        until(lambda: "allow" in shell(f"cmd appops get {APP} RECEIVE_SENSITIVE_NOTIFICATIONS"), "it may see login codes")
+    for permission in ("READ_SMS", "SEND_SMS", "READ_CONTACTS"):
+        until(lambda: re.search(f"android.permission.{permission}: granted=true", shell(f"dumpsys package {APP}")), f"it has {permission}")
+    shell("input keyevent KEYCODE_HOME")
+    ok("Shizuku allowed everything that was missing")
+
+
 def check_shizuku(computer, version, scrcpy, folder):
     become("shell")
     shell(f"pm grant {APP} {SHIZUKU_PERMISSION}")
@@ -562,6 +588,7 @@ def check_shizuku(computer, version, scrcpy, folder):
     until(lambda: processes(MONITOR), "the clipboard's monitor runs")
     ok("Shizuku runs, and the clipboard's monitor with it")
     check_control(computer, version, scrcpy, folder)
+    check_setup(version)
     check_lock(computer, "Shizuku")
     if version >= 31:
         check_copy(computer)
