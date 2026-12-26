@@ -14,6 +14,10 @@ on:
     branches: [silent-edition, domo]
   pull_request:
   workflow_dispatch:
+    inputs:
+      phones:
+        description: 'Android API levels, each with the "official" Shizuku or with Shizuku "plus"'
+        default: '["27 official", "30 plus", "35 official", "36 plus"]'
 
 concurrency:
   group: build-${{ github.ref }}
@@ -88,3 +92,96 @@ jobs:
           name: domo-android
           path: domo-android.apk
           if-no-files-found: error
+
+  # Tries it all on virtual phones, with the real Shizuku.
+  phone:
+    name: Android API ${{ matrix.phone }}
+    if: github.ref_name == 'domo'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # The emulator with Android 7 stops answering before the test begins.
+        phone: ${{ fromJSON(inputs.phones || '["27 official", "30 plus", "35 official", "36 plus"]') }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Get the app
+        uses: actions/download-artifact@v4
+        with:
+          name: domo-android
+          path: out
+
+      - name: Get Shizuku
+        run: |
+          if [[ "${{ matrix.phone }}" == *plus ]]; then
+            url="https://github.com/thejaustin/ShizukuPlus/releases/download/v13.6.0.r2551/Shizuku%2B-Drop-In-v13.6.0.r2551.apk"
+            sum=ff76210230104cf449c00af19f78793e0d7454131aeacc483e6aba47eef5a0bb
+          else
+            url="https://github.com/RikkaApps/Shizuku/releases/download/v13.6.0/shizuku-v13.6.0.r1086.2650830c-release.apk"
+            sum=6e273ab0e991c4e79bc8b1bbb9b9dd739ccac1a8712a541a214078886b7b790f
+          fi
+          curl -sSfL --retry 3 -o out/shizuku.apk "$url"
+          echo "$sum  out/shizuku.apk" | sha256sum --check
+
+      - name: Get scrcpy's server
+        run: |
+          curl -sSfL --retry 3 -o out/scrcpy-server https://github.com/Genymobile/scrcpy/releases/download/v5.2/scrcpy-server-v5.2
+          echo "24c077cb675b72adfa759e9d46a561585201a999fba172e196de85c71aae7e56  out/scrcpy-server" | sha256sum --check
+
+      - name: Start the phone
+        env:
+          # The tool that makes virtual phones and the one that runs them would
+          # otherwise look for them in different places here.
+          ANDROID_AVD_HOME: ${{ runner.temp }}/phones
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          tools=$ANDROID_HOME/cmdline-tools/latest/bin PATH=$ANDROID_HOME/platform-tools:$PATH
+          mkdir -p "$ANDROID_AVD_HOME"
+          phone="${{ matrix.phone }}"
+          image="system-images;android-${phone%% *};default;x86_64"
+          (yes || true) | "$tools/sdkmanager" emulator platform-tools "$image" > /dev/null
+          echo no | "$tools/avdmanager" create avd --force --name phone --package "$image" > /dev/null
+          config="$ANDROID_AVD_HOME/phone.avd/config.ini"
+          sed -i -e '/^disk.dataPartition.size/d' -e '/^hw.ramSize/d' -e '/^hw.cpu.ncore/d' "$config"
+          printf 'disk.dataPartition.size=2G\nhw.ramSize=4096\nhw.cpu.ncore=4\n' >> "$config"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect > out/emulator.txt 2>&1 &
+          for _ in $(seq 100); do
+            [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]] && break
+            sleep 3
+          done
+          if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != 1 ]]; then
+            tail -30 out/emulator.txt
+            echo "::error::The emulator didn't start"
+            exit 1
+          fi
+          sleep 5
+
+      - name: Try everything
+        run: |
+          # Android 7 may never answer that.
+          timeout 15 adb logcat -c || true
+          (while true; do adb logcat -v time >> out/log.txt 2>/dev/null || true; adb wait-for-device; done) &
+          timeout 900 python3 -u domo/check.py out/domo-android.apk out/shizuku.apk out/scrcpy-server
+
+      - name: What the phone's log says about it
+        if: failure()
+        run: |
+          grep -a "KDE\|kdeconnect\|Clipboard\|Shizuku\|LockService\|PhoneLock\|CallControl\|Control\|Domo\|AndroidRuntime" out/log.txt | tail -150 || true
+          adb exec-out screencap -p > out/screen.png || true
+
+      - name: Keep the logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-${{ matrix.phone }}
+          path: |
+            out/log.txt
+            out/emulator.txt
+            out/screen.png
+          retention-days: 3
