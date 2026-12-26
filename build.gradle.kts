@@ -47,6 +47,13 @@ android {
         versionName = "1.0.0"
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
+    testOptions {
+        unitTests.all {
+            // Maven Central turns busy build machines away. This is Google's copy of it.
+            it.systemProperty("robolectric.dependency.repo.id", "google-mirror")
+            it.systemProperty("robolectric.dependency.repo.url", "https://maven-central.storage-download.googleapis.com/maven2")
+        }
+    }
     buildFeatures {
         aidl = true
         viewBinding = true

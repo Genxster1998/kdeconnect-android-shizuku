@@ -22,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.WithTexts
 import org.kde.kdeconnect.helpers.NotificationHelper
 import org.robolectric.Shadows.shadowOf
 import java.io.IOException
@@ -36,14 +37,15 @@ class ControlPluginTest {
 
     @Before
     fun setup() {
-        NotificationHelper.initializeChannels(app)
+        val context = WithTexts(app)
+        NotificationHelper.initializeChannels(context)
         val device = mockk<Device> {
             every { sendPacket(any()) } answers { sent += firstArg<NetworkPacket>() }
             every { deviceId } returns "computer"
             every { name } returns "MacBook"
         }
         plugin = ControlPlugin()
-        plugin.setContext(app, device)
+        plugin.setContext(context, device)
         plugin.inBackground = { it() }
         plugin.shizukuState = { shizuku }
         plugin.secure = { it }

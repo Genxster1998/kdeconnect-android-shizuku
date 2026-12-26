@@ -48,6 +48,13 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      # Robolectric gets a whole Android for each version that a test asks for.
+      - name: Keep what the tests download
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('gradle/libs.versions.toml') }}
+
       - name: Unit tests
         run: ./gradlew testDebugUnitTest --no-daemon --console=plain
 

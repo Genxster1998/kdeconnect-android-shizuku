@@ -2,8 +2,6 @@ package org.kde.kdeconnect.plugins.clipboard
 
 import android.app.Application
 import android.app.NotificationManager
-import android.content.ContextWrapper
-import android.content.res.Resources
 import android.os.Looper
 import androidx.core.content.getSystemService
 import androidx.test.core.app.ApplicationProvider
@@ -13,6 +11,7 @@ import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.kde.kdeconnect.WithTexts
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import rikka.shizuku.ShizukuProvider
@@ -33,20 +32,6 @@ class ShizukuWatchTest {
     fun setup() {
         app = ApplicationProvider.getApplicationContext()
         watch = ShizukuWatch(WithTexts(app)) { isRunning }
-    }
-
-    /** Unit tests don't come with the app's own resources. */
-    private class WithTexts(app: Application) : ContextWrapper(app) {
-        @Suppress("DEPRECATION")
-        private val resources = object : Resources(app.assets, app.resources.displayMetrics, app.resources.configuration) {
-            override fun getText(id: Int): CharSequence = try {
-                super.getText(id)
-            } catch (_: NotFoundException) {
-                "Text $id"
-            }
-        }
-
-        override fun getResources(): Resources = resources
     }
 
     private fun pass(minutes: Long) = shadowOf(Looper.getMainLooper()).idleFor(minutes, TimeUnit.MINUTES)
