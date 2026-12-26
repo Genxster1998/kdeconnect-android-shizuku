@@ -61,7 +61,31 @@ internal class PhoneCalls(
 
     /** Of two calls, Android ends the one that somebody talks on, and not the one that rings. */
     private val isTalking: Boolean
-        get() = audioManager.mode == AudioManager.MODE_IN_CALL || audioManager.mode == AudioManager.MODE_IN_COMMUNICATION
+        get() = when (audioManager.mode) {
+            AudioManager.MODE_IN_CALL -> !isLeftOver
+            AudioManager.MODE_IN_COMMUNICATION -> true
+            else -> false
+        }
+
+    private var stateBefore: Int? = null
+
+    /**
+     * When a call comes in while the last one's hang-up tone still plays, Android 11 stays in the
+     * sound mode of a call for as long as it rings, with nobody talking.
+     */
+    private var isLeftOver = false
+
+    /**
+     * To be called whenever any SIM card's state changes. Only a phone that was seen without any
+     * call, and was in that mode from the moment it rang, has it left over.
+     */
+    fun stateChanged() {
+        val state = callState
+        if (state == stateBefore) return
+        isLeftOver = state == TelephonyManager.CALL_STATE_RINGING && stateBefore == TelephonyManager.CALL_STATE_IDLE &&
+            audioManager.mode == AudioManager.MODE_IN_CALL
+        stateBefore = state
+    }
 
     fun answer(): Result {
         if (callState != TelephonyManager.CALL_STATE_RINGING) return Result.LATE

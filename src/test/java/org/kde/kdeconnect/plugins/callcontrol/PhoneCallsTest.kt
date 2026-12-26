@@ -76,6 +76,43 @@ class PhoneCallsTest {
         verify(exactly = 1) { telecom.endCall() }
     }
 
+    private fun phoneBecomes(state: Int, mode: Int) {
+        phoneIs(state, mode)
+        calls.stateChanged()
+    }
+
+    @Test
+    fun declinesWhatRingsDuringTheHangUpTone() {
+        phoneBecomes(TelephonyManager.CALL_STATE_OFFHOOK, AudioManager.MODE_IN_CALL)
+        phoneBecomes(TelephonyManager.CALL_STATE_IDLE, AudioManager.MODE_IN_CALL)
+        phoneBecomes(TelephonyManager.CALL_STATE_RINGING, AudioManager.MODE_IN_CALL)
+        // Android tells it more than once.
+        calls.stateChanged()
+        assertEquals(Result.DONE, calls.decline())
+    }
+
+    @Test
+    fun neverCutsOffWhoeverTalks() {
+        // A second call, which goes away and comes back.
+        phoneBecomes(TelephonyManager.CALL_STATE_IDLE, AudioManager.MODE_NORMAL)
+        phoneBecomes(TelephonyManager.CALL_STATE_OFFHOOK, AudioManager.MODE_IN_CALL)
+        repeat(2) {
+            phoneBecomes(TelephonyManager.CALL_STATE_RINGING, AudioManager.MODE_IN_CALL)
+            assertEquals(Result.BUSY, calls.decline())
+            phoneBecomes(TelephonyManager.CALL_STATE_OFFHOOK, AudioManager.MODE_IN_CALL)
+        }
+        // Two at once on two SIM cards, one of them answered.
+        phoneBecomes(TelephonyManager.CALL_STATE_IDLE, AudioManager.MODE_NORMAL)
+        phoneBecomes(TelephonyManager.CALL_STATE_RINGING, AudioManager.MODE_RINGTONE)
+        phoneBecomes(TelephonyManager.CALL_STATE_RINGING, AudioManager.MODE_IN_CALL)
+        assertEquals(Result.BUSY, calls.decline())
+        // A call over the internet has a mode of its own.
+        phoneBecomes(TelephonyManager.CALL_STATE_IDLE, AudioManager.MODE_IN_COMMUNICATION)
+        phoneBecomes(TelephonyManager.CALL_STATE_RINGING, AudioManager.MODE_IN_COMMUNICATION)
+        assertEquals(Result.BUSY, calls.decline())
+        verify(exactly = 0) { telecom.endCall() }
+    }
+
     @Test
     fun hangsUpOnlyWhileSomebodyTalks() {
         assertEquals(Result.LATE, calls.hangUp())

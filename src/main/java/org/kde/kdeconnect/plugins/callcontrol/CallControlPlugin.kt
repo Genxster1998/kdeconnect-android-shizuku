@@ -5,9 +5,15 @@
  */
 package org.kde.kdeconnect.plugins.callcontrol
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.annotation.VisibleForTesting
+import androidx.core.content.ContextCompat
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
@@ -34,9 +40,32 @@ class CallControlPlugin : Plugin() {
         get() = context.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY) && super.isCompatible
 
     // Without the permissions the plugin isn't loaded, so this tells the computer when it can count on it.
-    override fun onCreate() = tellWhetherPossible(true)
+    override fun onCreate() {
+        lookAtCalls()
+        // Only Android itself can send this.
+        ContextCompat.registerReceiver(context, stateReceiver, IntentFilter(TelephonyManager.ACTION_PHONE_STATE_CHANGED), ContextCompat.RECEIVER_EXPORTED)
+        isListening = true
+        tellWhetherPossible(true)
+    }
+
+    private var isListening = false
+
+    private val stateReceiver = object : BroadcastReceiver() {
+        // What it says is only about one SIM card.
+        override fun onReceive(context: Context, intent: Intent) = lookAtCalls()
+    }
+
+    private fun lookAtCalls() {
+        try {
+            calls?.stateChanged()
+        } catch (e: RuntimeException) {
+            Log.w("CallControlPlugin", "Couldn't look at the calls", e)
+        }
+    }
 
     override fun onDestroy() {
+        if (isListening) context.unregisterReceiver(stateReceiver)
+        isListening = false
         if (device.isReachable) tellWhetherPossible(false)
     }
 

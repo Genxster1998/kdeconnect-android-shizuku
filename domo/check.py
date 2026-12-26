@@ -341,10 +341,8 @@ def check_calls(computer, version):
     adb("emu", "gsm", "call", "5550136")
     until(lambda: call_state() == 1, "it rings again")
     time.sleep(1)
-    # The call before may still be on its way out.
-    end = time.time() + 15
-    while (result := computer.call("decline")) == "busy" and time.time() < end:
-        time.sleep(1)
+    # It rang while the hang-up tone was still playing, which looks like a call.
+    result = computer.call("decline")
     assert result == "done", result
     until(lambda: call_state() == 0, "it's declined")
     ok("Declined a call")

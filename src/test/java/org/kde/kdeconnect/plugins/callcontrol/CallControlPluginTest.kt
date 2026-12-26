@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.mockk.every
+import io.mockk.justRun
 import io.mockk.mockk
 import io.mockk.verify
 import org.junit.Assert.assertEquals
@@ -35,6 +36,7 @@ class CallControlPluginTest {
             every { decline() } returns PhoneCalls.Result.BUSY
             every { hangUp() } returns PhoneCalls.Result.LATE
             every { call(any()) } returns PhoneCalls.Result.DONE
+            justRun { stateChanged() }
         }
         plugin = CallControlPlugin()
         plugin.setContext(ApplicationProvider.getApplicationContext<Application>(), device)
