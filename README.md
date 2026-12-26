@@ -24,6 +24,9 @@ master commit `4de397e2`, and builds on Shoukaku39's earlier Shizuku clipboard w
 - Call control. A computer can answer, decline and end calls, and place new ones, with
   the `kdeconnect.callcontrol` packets described in `CallControlPlugin`. It needs the
   permission to manage phone calls, and no Shizuku.
+- Locking the device from a computer, with the `kdeconnect.lock` packets of KDE Connect's
+  desktop app. It works through Shizuku, or through the accessibility service for remote
+  input if that's on.
 - A notification when Shizuku has stopped, since copied text isn't sent until it runs
   again. The clipboard monitor then comes back by itself.
 

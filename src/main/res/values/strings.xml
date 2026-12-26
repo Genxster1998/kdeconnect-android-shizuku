@@ -22,6 +22,8 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="pref_plugin_telephony_desc">Send notifications for incoming calls</string>
     <string name="pref_plugin_callcontrol">Call control</string>
     <string name="pref_plugin_callcontrol_desc">Answer, decline and place calls from your computer</string>
+    <string name="pref_plugin_lockdevice">Lock device</string>
+    <string name="pref_plugin_lockdevice_desc">Lock this device from your computer</string>
     <string name="pref_plugin_battery">Battery report</string>
     <string name="pref_plugin_battery_desc">Periodically report battery status</string>
     <string name="pref_plugin_connectivity_report">Connectivity report</string>
