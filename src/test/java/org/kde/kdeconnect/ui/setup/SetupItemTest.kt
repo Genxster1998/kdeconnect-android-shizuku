@@ -45,7 +45,7 @@ class SetupItemTest {
     @Config(sdk = [28])
     fun suitsOlderPhones() {
         assertEquals(
-            listOf(SetupItem.NOTIFICATIONS, SetupItem.CALLS, SetupItem.MESSAGES, SetupItem.BATTERY),
+            listOf(SetupItem.NOTIFICATIONS, SetupItem.CALLS, SetupItem.MESSAGES, SetupItem.POINTER, SetupItem.BATTERY),
             SetupItem.all()
         )
         assertTrue(SetupItem.NOTIFICATIONS.commands(app).single().endsWith("/org.kde.kdeconnect.plugins.notifications.NotificationReceiver"))

@@ -212,6 +212,11 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         <receiver android:name="org.kde.kdeconnect.plugins.control.ControlReceiver"
             android:exported="false" />
 
+        <!-- Only adb, and so Shizuku, may do this: it brings the app back -->
+        <receiver android:name="org.kde.kdeconnect.plugins.control.KeeperReceiver"
+            android:permission="android.permission.DUMP"
+            android:exported="true" />
+
         <!-- Plugin-related activities and services -->
 
         <activity

@@ -12,6 +12,7 @@ import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.mockk.every
+import io.mockk.justRun
 import io.mockk.mockk
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -43,6 +44,7 @@ class ControlPluginTest {
             every { sendPacket(any()) } answers { sent += firstArg<NetworkPacket>() }
             every { deviceId } returns "computer"
             every { name } returns "MacBook"
+            justRun { launchBackgroundReloadPluginsFromSettings() }
         }
         plugin = ControlPlugin()
         plugin.setContext(context, device)

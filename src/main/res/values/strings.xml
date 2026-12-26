@@ -66,8 +66,12 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="setup_messages_reason">To read and send them from the computer</string>
     <string name="setup_files">All files</string>
     <string name="setup_files_reason">To open this phone as a drive on the computer</string>
+    <string name="setup_pointer">Show the mouse pointer</string>
+    <string name="setup_pointer_reason">Over other apps, while you use the computer\'s mouse here</string>
     <string name="setup_battery">Run in the background</string>
     <string name="setup_battery_reason">Otherwise Android ends the connection to save power</string>
+    <string name="pref_plugin_quicktiles">Quick tiles</string>
+    <string name="pref_plugin_quicktiles_desc">Show and switch the flashlight, Wi-Fi, Do Not Disturb and more on the computer. All but the flashlight need “Full control”.</string>
     <string name="pref_plugin_control">Full control</string>
     <string name="pref_plugin_control_desc">Show the screen and apps on the computer and change settings from there, through Shizuku</string>
     <string name="control_question_title">Let %1$s control this phone?</string>

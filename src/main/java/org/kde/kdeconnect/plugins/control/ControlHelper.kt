@@ -75,6 +75,9 @@ internal class ControlHelper private constructor(private val context: Context) {
         return coming
     }
 
+    /** Takes a moment the first time, and throws if it doesn't start. */
+    fun service(): IControlService = bind().get(PATIENCE_SECONDS, TimeUnit.SECONDS)
+
     /** What comes from one of [AdbServices], and what goes to it. Takes a moment the first time. */
     fun open(name: String): Pair<InputStream, OutputStream> {
         val pipes = try {

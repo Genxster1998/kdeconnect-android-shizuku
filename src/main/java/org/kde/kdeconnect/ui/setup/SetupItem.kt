@@ -81,6 +81,14 @@ internal enum class SetupItem(@StringRes val title: Int, @StringRes val reason: 
         override fun page(context: Context) = Intent("android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION", appUri(context))
     },
 
+    POINTER(R.string.setup_pointer, R.string.setup_pointer_reason, Build.VERSION_CODES.O) {
+        override fun isDone(context: Context) = Settings.canDrawOverlays(context)
+
+        override fun commands(context: Context) = listOf("cmd appops set ${context.packageName} SYSTEM_ALERT_WINDOW allow")
+
+        override fun page(context: Context) = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, appUri(context))
+    },
+
     BATTERY(R.string.setup_battery, R.string.setup_battery_reason) {
         override fun isDone(context: Context) =
             context.getSystemService<PowerManager>()?.isIgnoringBatteryOptimizations(context.packageName) == true

@@ -71,9 +71,11 @@ def ok(what):
 
 class Computer:
     INCOMING = ["kdeconnect.callcontrol", "kdeconnect.lock", "kdeconnect.telephony", "kdeconnect.clipboard",
-                "kdeconnect.clipboard.connect", "kdeconnect.domo.apps", "kdeconnect.domo.control"]
+                "kdeconnect.clipboard.connect", "kdeconnect.domo.apps", "kdeconnect.domo.control",
+                "kdeconnect.domo.tiles"]
     OUTGOING = ["kdeconnect.callcontrol.request", "kdeconnect.lock.request", "kdeconnect.clipboard",
-                "kdeconnect.domo.apps.request", "kdeconnect.domo.control.request"]
+                "kdeconnect.domo.apps.request", "kdeconnect.domo.control.request", "kdeconnect.domo.tiles.request",
+                "kdeconnect.mousepad.request"]
 
     def __init__(self, folder, name="computer"):
         self.id = uuid.uuid4().hex
@@ -461,8 +463,56 @@ def allow_control(computer, version):
     ok("The phone asked, and was told to allow it")
 
 
+def check_tiles(computer):
+    """Once it's allowed to control the phone."""
+    def tiles(test, **request):
+        computer.packets[:] = [p for p in computer.packets if p["type"] != "kdeconnect.domo.tiles"]
+        if request.pop("quietly", None) is None:
+            computer.send("kdeconnect.domo.tiles.request", **request)
+        return computer.expect("kdeconnect.domo.tiles", test, 15)
+
+    before = tiles(lambda b: True)["states"]
+    start = time.time()
+    after = tiles(lambda b: b["states"]["rotate"] != before["rotate"] or "failed" in b, tile="rotate", isOn=not before["rotate"])
+    assert "failed" not in after, after
+    took = time.time() - start
+    # Somebody changes it back on the phone.
+    computer.packets[:] = [p for p in computer.packets if p["type"] != "kdeconnect.domo.tiles"]
+    shell(f"settings put system accelerometer_rotation {int(before['rotate'])}")
+    tiles(lambda b: b["states"]["rotate"] == before["rotate"], quietly=True)
+    ok(f"Tells {len(before)} quick tiles, switched one in {took:.1f} s, and noticed a change on the phone")
+
+
+def check_pointer(computer):
+    """The computer's mouse, with the accessibility service off."""
+    shell("am start -W -a android.settings.SETTINGS")
+    until(lambda: "settings" in shell("dumpsys window | grep mCurrentFocus").lower(), "the settings are open")
+    time.sleep(2)
+    computer.send("kdeconnect.mousepad.request", dx=5, dy=5)
+    computer.send("kdeconnect.mousepad.request", middleclick=True)
+    until(lambda: "settings" not in shell("dumpsys window | grep mCurrentFocus").lower(), "the mouse went home")
+    ok("The mouse works through Shizuku")
+
+
+def check_revival(computer):
+    """Like phones that end apps to save power."""
+    until(lambda: processes(f"{APP}:keeper"), "somebody watches over the app")
+    pid = shell(f"pidof {APP}").split()
+    shell(f"kill -9 {' '.join(pid)}")
+    until(lambda: set(shell(f"pidof {APP}").split()) - set(pid), "the app is back", 40)
+    computer.connect()
+    computer.expect("kdeconnect.lock")
+    ok("The app came back after it was killed")
+    shell(f"am force-stop {APP}")
+    time.sleep(12)
+    assert not shell(f"pidof {APP}"), "it doesn't stay away"
+    ok("It stays away once somebody stopped it")
+
+
 def check_control(computer, version, scrcpy, folder):
     port = control_state(computer, lambda b: "port" in b, 30)["port"]
+    check_tiles(computer)
+    check_pointer(computer)
     control = Control(computer, port)
     start = time.time()
     assert control.shell("id -un; echo oh >&2; exit 3") == ("shell", "oh", 3)
@@ -690,6 +740,7 @@ def main(app, shizuku, scrcpy):
         check_apps(computer)
         allow_control(computer, version)
         check_shizuku(computer, version, scrcpy, folder)
+        check_revival(computer)
         computer.disconnect()
 
     crashes = [line for line in shell("logcat -b crash -d").splitlines() if APP in line and "FATAL" not in line]

@@ -33,6 +33,14 @@ class ControlService : IControlService.Stub() {
         }
     }
 
+    private val input by lazy { InputInjector() }
+
+    override fun touch(action: Int, x: Float, y: Float) = input.touch(action, x, y)
+
+    override fun scroll(x: Float, y: Float, steps: Float) = input.scroll(x, y, steps)
+
+    override fun press(key: Int) = input.press(key)
+
     override fun destroy() {
         exitProcess(0)
     }

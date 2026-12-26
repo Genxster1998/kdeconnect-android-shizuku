@@ -79,6 +79,13 @@ class ControlPlugin : Plugin() {
 
     private val isAllowed: Boolean get() = preferences.getBoolean(KEY_ALLOWED, false)
 
+    /** Whether other plugins may use Shizuku for this computer. */
+    internal val isUsable: Boolean get() = isAllowed && shizukuState() == ControlHelper.State.READY
+
+    /** Runs a command with adb's rights and returns its status, or is null while that isn't allowed or possible. */
+    internal val runner: ((String) -> Int)?
+        get() = if (isUsable) ControlHelper.instance(context)::run else null
+
     /** Then it may not ask again. */
     private val isRefused: Boolean get() = !isAllowed && preferences.getBoolean(KEY_REFUSED, false)
 
@@ -96,6 +103,7 @@ class ControlPlugin : Plugin() {
         preferences.unregisterOnSharedPreferenceChangeListener(settingsChanged)
         synchronized(this) {
             wasAsked = false
+            wasUsable = false
             server?.close()
             server = null
         }
@@ -135,7 +143,13 @@ class ControlPlugin : Plugin() {
         np["shizuku"] = shizuku.word
         server?.let { np["port"] = it.port }
         device.sendPacket(np)
+        // Some plugins only run with this.
+        val isUsable = server != null
+        if (isUsable != wasUsable) device.launchBackgroundReloadPluginsFromSettings()
+        wasUsable = isUsable
     }
+
+    private var wasUsable = false
 
     private fun secured(socket: Socket): Socket {
         val secured = SslHelper.convertToSslSocket(context, socket, device.deviceId, isDeviceTrusted = true, clientMode = false)

@@ -14,6 +14,8 @@ import org.kde.kdeconnect.KdeConnectAccessibilityService
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
+import org.kde.kdeconnect.plugins.control.ControlHelper
+import org.kde.kdeconnect.plugins.control.ControlPlugin
 import org.kde.kdeconnect.ui.StartActivityAlertDialogFragment
 import org.kde.kdeconnect_tp.R
 import kotlin.math.ceil
@@ -24,7 +26,19 @@ import kotlin.math.floor
 @RequiresApi(api = Build.VERSION_CODES.N)
 class MouseReceiverPlugin : Plugin() {
     override fun checkRequiredPermissions(): Boolean {
-        return KdeConnectAccessibilityService.instance != null
+        return KdeConnectAccessibilityService.instance != null || isShizukuUsable
+    }
+
+    // As an addition of Domo, without the accessibility service
+
+    private val isShizukuUsable: Boolean
+        get() = device.getPlugin(ControlPlugin::class.java)?.isUsable == true
+
+    private var pointer: ShizukuPointer? = null
+
+    override fun onDestroy() {
+        pointer?.close()
+        pointer = null
     }
 
     override val permissionExplanationDialog: DialogFragment
@@ -57,6 +71,24 @@ class MouseReceiverPlugin : Plugin() {
         val isSingleHold = np.getBoolean("singlehold", false)
         val isSingleRelease = np.getBoolean("singlerelease", false)
         val isScroll = np.getBoolean("scroll", false)
+
+        if (KdeConnectAccessibilityService.instance == null) {
+            if (!isShizukuUsable) return false
+            val pointer = pointer ?: ShizukuPointer(context) { ControlHelper.instance(context).service() }.also { pointer = it }
+            when {
+                isSingleClick -> pointer.click()
+                isDoubleClick || isForwardClick -> pointer.recents()
+                isMiddleClick -> pointer.home()
+                isRightClick || isBackClick -> pointer.back()
+                isSingleHold -> pointer.hold()
+                isSingleRelease -> pointer.release()
+                isScroll -> pointer.scroll(dy)
+                dx != 0 || dy != 0 -> pointer.move(dx, dy)
+                x != 0 || y != 0 -> pointer.moveTo(x, y)
+                !np.has("dx") && !np.has("dy") && !np.has("x") && !np.has("y") -> pointer.hide()
+            }
+            return true
+        }
 
         when {
             isSingleClick -> {
