@@ -494,6 +494,28 @@ def check_pointer(computer):
     ok("The mouse works through Shizuku")
 
 
+def check_unlock():
+    """What the Mac app does with a PIN that somebody types there."""
+    def run(name, code=""):
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"unlock-{name}.sh")) as file:
+            script = file.read()
+        return subprocess.run(["adb", "shell", script], input=code, capture_output=True, text=True, timeout=60).stdout.split()[-1]
+
+    shell("settings put secure lock_screen_lock_after_timeout 0; locksettings set-pin 1379")
+    try:
+        shell("input keyevent KEYCODE_SLEEP")
+        time.sleep(3)
+        assert run("wake") == "deviceLocked=1", "it isn't locked"
+        assert run("enter", "2468\n") == "deviceLocked=1", "a wrong PIN opens it"
+        assert run("wake") == "deviceLocked=1"
+        start = time.time()
+        assert run("enter", "1379\n") == "deviceLocked=0", "the right PIN doesn't open it"
+        ok(f"Unlocked it with its PIN in {time.time() - start:.1f} s, and not with another")
+    finally:
+        shell("locksettings clear --old 1379; settings delete secure lock_screen_lock_after_timeout")
+        wake()
+
+
 def check_revival(computer):
     """Like phones that end apps to save power."""
     until(lambda: processes(f"{APP}:keeper"), "somebody watches over the app")
@@ -744,6 +766,7 @@ def main(app, shizuku, scrcpy):
         check_apps(computer)
         allow_control(computer, version)
         check_shizuku(computer, version, scrcpy, folder)
+        check_unlock()
         check_revival(computer)
         computer.disconnect()
 

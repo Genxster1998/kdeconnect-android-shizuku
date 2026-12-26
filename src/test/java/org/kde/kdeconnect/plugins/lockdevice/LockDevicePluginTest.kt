@@ -34,6 +34,7 @@ class LockDevicePluginTest {
         phoneLock = mockk {
             every { isLocked } returns false
             every { isPossible } returns true
+            every { isAwake } returns true
         }
         plugin = LockDevicePlugin()
         plugin.setContext(ApplicationProvider.getApplicationContext<Application>(), device)

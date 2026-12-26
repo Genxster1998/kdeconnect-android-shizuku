@@ -5,7 +5,12 @@
  */
 package org.kde.kdeconnect.plugins.control
 
+import android.annotation.SuppressLint
+import android.os.Bundle
+import android.os.IBinder
 import android.os.ParcelFileDescriptor
+import android.util.Log
+import android.view.KeyEvent
 import java.io.IOException
 import kotlin.concurrent.thread
 import kotlin.system.exitProcess
@@ -40,6 +45,27 @@ class ControlService : IControlService.Stub() {
     override fun scroll(x: Float, y: Float, steps: Float) = input.scroll(x, y, steps)
 
     override fun press(key: Int) = input.press(key)
+
+    override fun lock(): Boolean = try {
+        // Like the phone's power button, but it never turns the screen on.
+        input.press(KeyEvent.KEYCODE_SLEEP)
+        lockNow()
+        true
+    } catch (e: Exception) {
+        Log.w("ControlService", "Couldn't lock", e)
+        false
+    }
+
+    /** The phone may be set to stay unlocked for a while after its screen has turned off. */
+    @SuppressLint("PrivateApi")
+    private fun lockNow() {
+        val binder = Class.forName("android.os.ServiceManager")
+            .getMethod("getService", String::class.java).invoke(null, "window")
+        val windowManager = Class.forName("android.view.IWindowManager\$Stub")
+            .getMethod("asInterface", IBinder::class.java).invoke(null, binder)
+        Class.forName("android.view.IWindowManager")
+            .getMethod("lockNow", Bundle::class.java).invoke(windowManager, null)
+    }
 
     override fun destroy() {
         exitProcess(0)
