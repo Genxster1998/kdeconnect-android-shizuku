@@ -505,6 +505,8 @@ def check_revival(computer):
     computer.connect()
     computer.expect("kdeconnect.lock")
     ok("The app came back after it was killed")
+    # Android itself brings back whoever may read notifications.
+    shell(f"cmd notification disallow_listener {APP}/{CODE}.plugins.notifications.NotificationReceiver")
     shell(f"am force-stop {APP}")
     time.sleep(12)
     assert not shell(f"pidof {APP}"), "it doesn't stay away"
