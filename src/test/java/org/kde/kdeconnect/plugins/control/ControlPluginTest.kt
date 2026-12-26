@@ -66,7 +66,10 @@ class ControlPluginTest {
     private val shown get() = shadowOf(app.getSystemService(NotificationManager::class.java)).allNotifications
 
     private fun press(button: Int) {
-        shown.single().actions[button].actionIntent.send()
+        // Nothing receives broadcasts here, as unit tests don't come with the app's manifest either.
+        val intent = shadowOf(shown.single().actions[button].actionIntent).savedIntent
+        assertEquals(ControlReceiver::class.java.name, intent.component?.className)
+        ControlReceiver().onReceive(app, intent)
         shadowOf(Looper.getMainLooper()).idle()
     }
 
