@@ -1,10 +1,21 @@
-# KDE Connect Android with Shizuku clipboard sync
+# Domo for Android
 
-This unofficial fork is based on KDE Connect Android 1.37.0, including upstream
-master commit `4de397e2`, and builds on Shoukaku39's earlier Shizuku clipboard work.
+The phone's side of Domo, an app for the Mac, by [@Genxster1998](https://github.com/Genxster1998).
+It's built on [KDE Connect](https://invent.kde.org/network/kdeconnect-android) 1.37.0, and on the
+fork with Shizuku by Shoukaku39 and [Batestinha](https://github.com/Batestinha/kdeconnect-android-shizuku).
 
-## What this fork adds to upstream
+It's a full KDE Connect too: every plugin is still there, and it works with KDE Connect,
+GSConnect and others. What only Domo understands has packets of its own, `kdeconnect.domo.…`,
+which other computers never get.
 
+The app has an id of its own, `com.genx.domo`. So it installs next to KDE Connect, and has to be
+paired and allowed things once. Remove the other one afterwards, or computers see the phone twice.
+
+## What it adds to KDE Connect
+
+- The list of installed apps, with names and icons, kept up to date (`AppListPlugin`).
+- Notifications come with a contact's photo or the app's own icon, instead of its white symbol
+  for the status bar. All lines of a summary are sent, and the picture for computers that take it.
 - Automatic background clipboard sync on Android 10+ through Shizuku. When Android
   denies the app a background clipboard read, a privileged Shizuku user service
   reads the clipboard and sends it back to KDE Connect.
@@ -39,42 +50,12 @@ Shizuku user service and AIDL callbacks for privileged clipboard reads. The
 privileged service streams image clips to the app as file descriptors, so
 background image sync does not depend on the app holding clipboard focus.
 
-## 1.36.0 release
+## Merging from KDE Connect
 
-Upstream master `3c2706a1` is merged while preserving the Shizuku clipboard service
-and READ_LOGS fallback. This includes the 1.36.0 release, connection and pairing
-fixes, file-transfer and remote-input improvements, Kotlin migrations, and updated
-build dependencies. The 1.36.0 APK uses the same signing key as 1.35.14 and can
-update that release in place.
+The code keeps its packages and names. Take KDE Connect's version of the texts, then run
+`python3 domo/rename.py`, which calls the app Domo in all languages.
 
-## Downloads
+## Licence
 
-Version 1.35.14 introduced the release signing key also used by 1.36.0. Android requires uninstalling
-an earlier release signed with the old key before installing this APK. Uninstalling
-clears the app's local settings and pairings; pair your devices again after reinstalling.
-Future releases using the new key can update 1.35.14 normally.
-
-[Download the signed 1.36.0 APK from GitHub](https://github.com/Batestinha/kdeconnect-android-shizuku/releases/tag/v1.36.0-shizuku-clipboard).
-Checksums and build information are included with the release.
-
-Earlier builds are also available on [Codeberg](https://codeberg.org/steadying/kdeconnect-android-shizuku/releases).
-
-## Build
-
-With a compatible JDK and Android SDK 37 installed, run:
-
-```sh
-./gradlew --no-daemon --console=plain assembleDebug assembleRelease lintDebug testDebugUnitTest
-```
-
-The release APK is generated under `build/outputs/apk/release/` and uses
-`org.kde.kdeconnect_tp`. Sign it with the release key introduced for 1.35.14 to keep future updates
-compatible with this release.
-
-The debug APK is generated at `build/outputs/apk/debug/kdeconnect-android-debug.apk`.
-It uses `org.kde.kdeconnect_tp.debug` and the repository's existing debug signing key.
-
-## Credits
-
-- KDE for upstream KDE Connect.
-- Shoukaku39 for the original Shizuku-enabled fork.
+Like KDE Connect: GPL-2.0-only, GPL-3.0-only or LicenseRef-KDE-Accepted-GPL. See `LICENSES`, and the
+notices in each file. KDE Connect is a trademark of KDE e.V., which has nothing to do with this app.

@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="kde_connect">Domo</string>
   <string name="foreground_notification_no_devices">Δεν είναι συνδεδεμένο σε συσκευή</string>
   <string name="foreground_notification_devices">Συνδεδεμένό σε: %s</string>
   <string name="foreground_notification_send_clipboard">Αποστολή προχείρου</string>
@@ -162,7 +162,7 @@
     <item>2 λεπτά</item>
   </string-array>
   <string name="mpris_notification_settings_title">Εμφάνιση ειδοποίησης κονσόλας πολυμέσων</string>
-  <string name="mpris_notification_settings_summary">Να επιτρέπεται ο έλεγχος των αναπαραφωγέων πολυμέσων χωρίς άνοιγμα του KDE Connect</string>
+  <string name="mpris_notification_settings_summary">Να επιτρέπεται ο έλεγχος των αναπαραφωγέων πολυμέσων χωρίς άνοιγμα του Domo</string>
   <string name="protocol_version_newer">Η συσκευή αυτή χρησιμοποιεί νεότερη έκδοση πρωτοκόλλου</string>
   <string name="plugin_settings_with_name">%s ρυθμίσεις</string>
   <string name="invalid_device_name">Μη έγκυρο όνομα συσκευής</string>
@@ -215,7 +215,7 @@
   <string name="pref_plugin_telepathy">Αποστολή SMS</string>
   <string name="pref_plugin_telepathy_desc">Αποστολή μηνυμάτων κειμένου από τον υπολογιστή σας</string>
   <string name="pref_plugin_telepathy_mms">Αποστολή MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Για να μπορείτε να στέλνετε MMS από το KDE Connect απαιτείται να το ρυθμίσετε ως την προκαθορισμένη εφαρμογή για SMS.</string>
+  <string name="pref_plugin_telepathy_mms_desc">Για να μπορείτε να στέλνετε MMS από το Domo απαιτείται να το ρυθμίσετε ως την προκαθορισμένη εφαρμογή για SMS.</string>
   <string name="findmyphone_title">Αναζήτηση του κινητού μου</string>
   <string name="findmyphone_title_tablet">Αναζήτηση του πινακίου μου</string>
   <string name="findmyphone_title_tv">Αναζήτηση της τηλεόρασής μου</string>
@@ -276,7 +276,7 @@
   <string name="block_images">Φραγή εικόνων σε ειδοποιήσεις</string>
   <string name="notification_channel_receivenotification">Ειδοποιήσεις από άλλες συσκευές</string>
   <string name="no_app_for_opening">Δεν βρέθηκε κατάλληλη εφαρμογή για το άνοιγμα αυτού του αρχείου</string>
-  <string name="remote_keyboard_service">Απομακρυσμένο πληκτρολόγιο KDE Connect</string>
+  <string name="remote_keyboard_service">Απομακρυσμένο πληκτρολόγιο Domo</string>
   <string name="presenter_pointer">Δείκτης</string>
   <string name="trusted_networks">Έμπιστα δίκτυα</string>
   <string name="trusted_networks_desc">Να περιοριστεί η αυτόματη ανακάλυψη σε γνωστά δίκτυα</string>

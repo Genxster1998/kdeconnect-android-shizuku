@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="kde_connect">Domo</string>
   <string name="manifest_label_share">Odoslať do zariadenia</string>
   <string name="foreground_notification_no_devices">Nepripojené k žiadnemu zariadeniu</string>
   <string name="foreground_notification_devices">Pripojené k: %s</string>
@@ -53,7 +53,7 @@
   <string name="open_input_settings">Otvoriť nastavenia klávesnice</string>
   <string name="no_permissions">Musíte udeliť oprávnenia na prístup k upozorneniam</string>
   <string name="no_permission_mprisreceiver">Aby ste mohli ovládať multimediálne prehrávače, musíte udeliť prístup k upozorneniam</string>
-  <string name="no_permissions_remotekeyboard_ime">Na prijímanie stlačení klávesov musíte aktivovať vzdialenú klávesnicu KDE Connect ako metódu vstupu Androidu</string>
+  <string name="no_permissions_remotekeyboard_ime">Na prijímanie stlačení klávesov musíte aktivovať vzdialenú klávesnicu Domo ako metódu vstupu Androidu</string>
   <string name="no_permissions_remotekeyboard_accessibility">Na prijímanie stlačení klávesov musíte udeliť oprávnenia Prístupnosti</string>
   <string name="send_ping">Odoslať ping</string>
   <string name="open_mpris_controls">Multimediálny ovládač</string>
@@ -228,7 +228,7 @@
   </string-array>
   <string name="mpris_notifications_explanation">Oprávnenie na oznámenia je potrebné na zobrazenie vzdialených médií v zásuvke oznámení</string>
   <string name="mpris_notification_settings_title">Zobraziť upozornenie ovládania médií</string>
-  <string name="mpris_notification_settings_summary">Umožní ovládanie vašich multimediálnych prehrávačov bez otvorenia aplikácie KDE Connect</string>
+  <string name="mpris_notification_settings_summary">Umožní ovládanie vašich multimediálnych prehrávačov bez otvorenia aplikácie Domo</string>
   <string name="share_to">Zdieľať do…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
   <string name="unreachable_device_url_share_text">URL adresy zdieľané s nedostupným zariadením mu budú doručené, akonáhle sa stane dostupným.\n\n</string>
@@ -269,7 +269,7 @@
   <string name="sftp_action_mode_menu_delete">Odstrániť</string>
   <string name="sftp_no_storage_locations_configured">Nie sú nastavené žiadne umiestnenia úložísk</string>
   <string name="sftp_saf_permission_explanation">Na vzdialený prístup k súborom musíte nastaviť umiestnenia úložísk</string>
-  <string name="sftp_manage_storage_permission_explanation">Na povolenie vzdialeného prístupu k súborom na tomto zariadení musíte povoliť KDE Connect spravovať úložisko.</string>
+  <string name="sftp_manage_storage_permission_explanation">Na povolenie vzdialeného prístupu k súborom na tomto zariadení musíte povoliť Domo spravovať úložisko.</string>
   <string name="sftp_missing_permission_error">Chýbajúce oprávnenia: prístup k súborovému systému</string>
   <string name="sftp_could_not_determine_ip">Nepodarilo sa zistiť lokálnu IP adresu</string>
   <string name="no_players_connected">Nenašli sa žiadne prehrávače</string>
@@ -301,7 +301,7 @@
   <string name="pref_plugin_telepathy">Odoslať SMS</string>
   <string name="pref_plugin_telepathy_desc">Odosielanie textových správ z vášho počítača</string>
   <string name="pref_plugin_telepathy_mms">Odoslať MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Aby ste mohli odosielať MMS z KDE Connect, musíte ho nastaviť ako predvolenú aplikáciu SMS.</string>
+  <string name="pref_plugin_telepathy_mms_desc">Aby ste mohli odosielať MMS z Domo, musíte ho nastaviť ako predvolenú aplikáciu SMS.</string>
   <string name="findmyphone_title">Nájsť môj telefón</string>
   <string name="findmyphone_title_tablet">Nájsť môj tablet</string>
   <string name="findmyphone_title_tv">Nájsť môj televízor</string>
@@ -365,7 +365,7 @@
   <string name="devices">Zariadenia</string>
   <string name="settings_rename">Názov zariadenia</string>
   <string name="settings_dark_mode">Tmavý motív</string>
-  <string name="settings_export_logs">Nastavenia KDE Connect</string>
+  <string name="settings_export_logs">Nastavenia Domo</string>
   <string name="settings_export_logs_text">Vygenerovať súbor s informáciami o vykonaní, ktorý môže pomôcť pri riešení problémov.</string>
   <string name="settings_more_settings_title">Viac nastavení</string>
   <string name="settings_more_settings_text">Nastavenia zariadenia môžete nájsť v ponuke \"Nastavenia zás. modulov\" pri každom zariadení.</string>
@@ -380,7 +380,7 @@
   <string name="notification_channel_receivenotification">Upozornenia z iných zariadení</string>
   <string name="findmyphone_preference_title_flashlight">Blikať baterkou</string>
   <string name="no_app_for_opening">Nenašla sa vhodná aplikácia na otvorenie tohto súboru</string>
-  <string name="remote_keyboard_service">KDE Connect Vzdialená Klávesnica</string>
+  <string name="remote_keyboard_service">Domo Vzdialená Klávesnica</string>
   <string name="presenter_pointer">Ukazovateľ</string>
   <string name="trusted_networks">Dôveryhodné siete</string>
   <string name="trusted_networks_desc">Obmedzí automatické objavovanie iba na známe siete</string>
@@ -388,8 +388,8 @@
   <string name="empty_trusted_networks_list_text">Zatiaľ ste nepridali žiadnu dôveryhodnú sieť</string>
   <string name="allow_all_networks_text">Povoliť všetky</string>
   <string name="location_permission_needed_title">Potrebné oprávnenia</string>
-  <string name="bluetooth_permission_needed_desc">KDE Connect potrebuje oprávnenie na pripojenie k blízkym zariadeniam, aby boli zariadenia spárované cez Bluetooth dostupné v KDE Connect.</string>
-  <string name="location_permission_needed_desc">KDE Connect potrebuje oprávnenie na polohu na pozadí, aby poznal WiFi sieť, ku ktorej ste pripojení, aj keď je aplikácia na pozadí. Je to preto, že názvy WiFi sietí vo vašom okolí by sa mohli použiť na zistenie vašej polohy, aj keď to nie je to, čo KDE Connect robí.</string>
+  <string name="bluetooth_permission_needed_desc">Domo potrebuje oprávnenie na pripojenie k blízkym zariadeniam, aby boli zariadenia spárované cez Bluetooth dostupné v Domo.</string>
+  <string name="location_permission_needed_desc">Domo potrebuje oprávnenie na polohu na pozadí, aby poznal WiFi sieť, ku ktorej ste pripojení, aj keď je aplikácia na pozadí. Je to preto, že názvy WiFi sietí vo vašom okolí by sa mohli použiť na zistenie vašej polohy, aj keď to nie je to, čo Domo robí.</string>
   <string name="clipboard_android_x_incompat">V systéme Android 10 je odstránený prístup k schránke pre všetky aplikácie. Tento zásuvný modul bude zakázaný.</string>
   <string name="mpris_open_url">Pokračovať v prehrávaní tu</string>
   <string name="cant_open_url">Nedá sa otvoriť URL pre pokračovanie v prehrávaní</string>

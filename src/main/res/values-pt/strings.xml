@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="kde_connect">Domo</string>
   <string name="manifest_label_share">Enviar para o Dispositivo</string>
   <string name="foreground_notification_no_devices">Não está ligado a nenhum dispositivo</string>
   <string name="foreground_notification_devices">Ligado a: %s</string>
@@ -176,7 +176,7 @@
     <item>2 minutos</item>
   </string-array>
   <string name="mpris_notification_settings_title">Mostrar a notificação do controlo multimédia</string>
-  <string name="mpris_notification_settings_summary">Permite controlar os seus leitores multimédia sem abrir o KDE Connect</string>
+  <string name="mpris_notification_settings_summary">Permite controlar os seus leitores multimédia sem abrir o Domo</string>
   <string name="protocol_version_newer">Este dispositivo usa uma versão mais recente do protocolo</string>
   <string name="plugin_settings_with_name">Configuração do %s</string>
   <string name="invalid_device_name">Nome do dispositivo inválido</string>
@@ -210,7 +210,7 @@
   <string name="sftp_action_mode_menu_delete">Apagar</string>
   <string name="sftp_no_storage_locations_configured">Não estão configurados locais de armazenamento</string>
   <string name="sftp_saf_permission_explanation">Para aceder a ficheiros remotos, tem de configurar os locais de armazenamento</string>
-  <string name="sftp_manage_storage_permission_explanation">Para permitir o acesso remoto aos ficheiros neste dispositivo, precisa de autorizar o KDE Connect a gerir o armazenamento.</string>
+  <string name="sftp_manage_storage_permission_explanation">Para permitir o acesso remoto aos ficheiros neste dispositivo, precisa de autorizar o Domo a gerir o armazenamento.</string>
   <string name="no_players_connected">Não foram encontrados leitores</string>
   <string name="send_files">Enviar os ficheiros</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
@@ -233,7 +233,7 @@
   <string name="pref_plugin_telepathy">Enviar um SMS</string>
   <string name="pref_plugin_telepathy_desc">Enviar mensagens de texto a partir do seu ambiente de trabalho</string>
   <string name="pref_plugin_telepathy_mms">Enviar um MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Para poder enviar MMS\'s a partir do KDE Connect, é necessário configurá-lo como a aplicação de SMS\'s predefinida.</string>
+  <string name="pref_plugin_telepathy_mms_desc">Para poder enviar MMS\'s a partir do Domo, é necessário configurá-lo como a aplicação de SMS\'s predefinida.</string>
   <string name="findmyphone_title">Descobrir o meu telefone</string>
   <string name="findmyphone_title_tablet">Descobrir o meu \'tablet\'</string>
   <string name="findmyphone_title_tv">Descobrir a minha TV</string>
@@ -297,7 +297,7 @@
   <string name="block_images">Bloquear as imagens das notificações</string>
   <string name="notification_channel_receivenotification">Notificações dos outros dispositivos</string>
   <string name="no_app_for_opening">Não existe nenhuma aplicação adequada para abrir este ficheiro</string>
-  <string name="remote_keyboard_service">Teclado Remoto do KDE Connect</string>
+  <string name="remote_keyboard_service">Teclado Remoto do Domo</string>
   <string name="presenter_pointer">Cursor</string>
   <string name="trusted_networks">Redes fidedignas</string>
   <string name="trusted_networks_desc">Restringir a descoberta automática às redes desconhecidas</string>
@@ -305,7 +305,7 @@
   <string name="empty_trusted_networks_list_text">Ainda não adicionou nenhuma rede fidedigna</string>
   <string name="allow_all_networks_text">Permitir tudo</string>
   <string name="location_permission_needed_title">É necessária a permissão</string>
-  <string name="location_permission_needed_desc">O KDE Connect precisa de permissões de localização em segundo plano para saber a rede WiFi a que se encontra ligado, mesmo quando a aplicação está em segundo plano. Isto acontece porque os nomes das redes WiFi à sua volta podem ser usados para descobrir a sua localização, mesmo quando isto não é o que o KDE Connect faz.</string>
+  <string name="location_permission_needed_desc">O Domo precisa de permissões de localização em segundo plano para saber a rede WiFi a que se encontra ligado, mesmo quando a aplicação está em segundo plano. Isto acontece porque os nomes das redes WiFi à sua volta podem ser usados para descobrir a sua localização, mesmo quando isto não é o que o Domo faz.</string>
   <string name="clipboard_android_x_incompat">O Android 10 removeu o acesso à área de transferência para todas as aplicações. Este \'plugin\' ficará desactivado.</string>
   <string name="mpris_open_url">Continuar a tocar aqui</string>
   <string name="cant_open_url">Não é possível abrir o URL para continuar a tocar</string>

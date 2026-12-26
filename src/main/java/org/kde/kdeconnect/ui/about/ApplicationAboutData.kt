@@ -16,12 +16,16 @@ val applicationAboutData = AboutData(
         name = R.string.kde_connect,
         icon = R.drawable.icon,
         versionName = BuildConfig.VERSION_NAME,
-        bugURL = "https://bugs.kde.org/enter_bug.cgi?product=kdeconnect&amp;component=android-application",
-        websiteURL = "https://kdeconnect.kde.org/",
-        sourceCodeURL = "https://invent.kde.org/network/kdeconnect-android/",
+        bugURL = "https://github.com/Genxster1998/kdeconnect-android-shizuku/issues",
+        websiteURL = "https://github.com/Genxster1998",
+        sourceCodeURL = "https://github.com/Genxster1998/kdeconnect-android-shizuku",
         donateURL = "https://kde.org/community/donations/?app=kdeconnect-android",
         authorsFooterText = R.string.everyone_else,
         authors = listOf(
+            AboutPerson("@Genxster1998", R.string.domo_author_task, webAddress = "https://github.com/Genxster1998"),
+            AboutPerson("Batestinha", R.string.domo_shizuku_task, webAddress = "https://github.com/Batestinha"),
+            AboutPerson("Shoukaku39", R.string.domo_shizuku_task, webAddress = "https://github.com/Shoukaku39"),
+            // Everybody below made KDE Connect, which Domo is built on.
             // Have you made some contributions and think your name should be here? Open a MR to add yourself to the list :)
             AboutPerson("Albert Vaca Cintora", R.string.maintainer_and_developer, "albertvaka+kde@gmail.com"),
             AboutPerson("Aleix Pol", R.string.developer, "aleixpol@kde.org"),

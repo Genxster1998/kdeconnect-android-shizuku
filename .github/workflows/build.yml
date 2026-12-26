@@ -1,5 +1,5 @@
 ##
-# CI for the kdeconnect-android-shizuku fork.
+# CI for Domo for Android, and for the kdeconnect-android-shizuku fork it is based on.
 #
 # Runs the unit tests, builds the release APK, and signs it with the
 # release keystore from the repository's GitHub secrets, so the artifact
@@ -11,7 +11,7 @@ name: Build
 
 on:
   push:
-    branches: [silent-edition]
+    branches: [silent-edition, domo]
   pull_request:
   workflow_dispatch:
 
@@ -69,22 +69,22 @@ jobs:
           BT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)"
           if [[ -n "$KEYSTORE_BASE64" ]]; then
             printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.keystore"
-            "$BT/zipalign" -p -f 4 "$APK" "kdeconnect-android-release.apk"
+            "$BT/zipalign" -p -f 4 "$APK" "domo-android.apk"
             "$BT/apksigner" sign \
               --ks "$RUNNER_TEMP/release.keystore" \
               --ks-pass "pass:$KEYSTORE_PASSWORD" \
               --key-pass "pass:$KEY_PASSWORD" \
               --ks-key-alias "$KEY_ALIAS" \
-              "kdeconnect-android-release.apk"
-            "$BT/apksigner" verify --print-certs "kdeconnect-android-release.apk" | head -2
+              "domo-android.apk"
+            "$BT/apksigner" verify --print-certs "domo-android.apk" | head -2
           else
             echo "No signing secret available (fork pull request); uploading unsigned." >> "$GITHUB_STEP_SUMMARY"
-            "$BT/zipalign" -p -f 4 "$APK" "kdeconnect-android-release.apk"
+            "$BT/zipalign" -p -f 4 "$APK" "domo-android.apk"
           fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: kdeconnect-android-release
-          path: kdeconnect-android-release.apk
+          name: domo-android
+          path: domo-android.apk
           if-no-files-found: error

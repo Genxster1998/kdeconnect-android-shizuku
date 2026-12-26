@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="kde_connect">Domo</string>
   <string name="manifest_label_share">Изпращане до устройство</string>
   <string name="foreground_notification_no_devices">Няма свързано устройство</string>
   <string name="foreground_notification_devices">Свързан с: %s</string>
@@ -189,7 +189,7 @@
   </string-array>
   <string name="mpris_notifications_explanation">Разрешението за нотификации е необходимо, за да се показват отдалечени медии в чекмеджето за известия</string>
   <string name="mpris_notification_settings_title">Показване на известие за управление на медиите</string>
-  <string name="mpris_notification_settings_summary">Разрешаване на управлението на медийните плейъри, без да отваряте KDE Connect</string>
+  <string name="mpris_notification_settings_summary">Разрешаване на управлението на медийните плейъри, без да отваряте Domo</string>
   <string name="share_to">Споделяне към...</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
   <string name="unreachable_device_url_share_text">URL адресите, споделени към недостъпно устройство, ще бъдат доставени до него, когато то стане достъпно.\n\n</string>
@@ -228,7 +228,7 @@
   <string name="sftp_action_mode_menu_delete">Изтриване</string>
   <string name="sftp_no_storage_locations_configured">Няма конфигурирани места за съхранение</string>
   <string name="sftp_saf_permission_explanation">За да получите достъп до файлове от разстояние, трябва да конфигурирате местата за съхранение</string>
-  <string name="sftp_manage_storage_permission_explanation">За да разрешите отдалечен достъп до файловете на това устройство, трябва да разрешите KDE Connect да управлява хранилището.</string>
+  <string name="sftp_manage_storage_permission_explanation">За да разрешите отдалечен достъп до файловете на това устройство, трябва да разрешите Domo да управлява хранилището.</string>
   <string name="no_players_connected">Няма възпроизвеждане на медия</string>
   <string name="send_files">Изпращане на файлове</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
@@ -251,7 +251,7 @@
   <string name="pref_plugin_telepathy">Изпращане на SMS</string>
   <string name="pref_plugin_telepathy_desc">Изпращане на текстови съобщения от работния ви плот</string>
   <string name="pref_plugin_telepathy_mms">Изпращане на MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">За да можете да изпращате MMS от KDE Connect, трябва да го зададете като SMS приложение по подразбиране.</string>
+  <string name="pref_plugin_telepathy_mms_desc">За да можете да изпращате MMS от Domo, трябва да го зададете като SMS приложение по подразбиране.</string>
   <string name="findmyphone_title">Намиране на моя телефон</string>
   <string name="findmyphone_title_tablet">Намиране на моя таблет</string>
   <string name="findmyphone_title_tv">Намери моя телевизор</string>
@@ -312,7 +312,7 @@
   <string name="devices">Устройства</string>
   <string name="settings_rename">Име на устройство</string>
   <string name="settings_dark_mode">Тъмна тема</string>
-  <string name="settings_export_logs">Експортиране на дневниците на KDE Connect</string>
+  <string name="settings_export_logs">Експортиране на дневниците на Domo</string>
   <string name="settings_export_logs_text">Генерирайте файл с информация за изпълнени команди, която може да помогне за отстраняването на проблеми.</string>
   <string name="settings_more_settings_title">Още настройки</string>
   <string name="settings_more_settings_text">Настройките за всяко устройство могат да бъдат намерени в раздел \"Настройки на плъгина\" в рамките на устройство.</string>
@@ -326,7 +326,7 @@
   <string name="block_images">Блокиране на изображения в известията</string>
   <string name="notification_channel_receivenotification">Известия от други устройства</string>
   <string name="no_app_for_opening">Не е намерено подходящо приложение за отваряне на този файл</string>
-  <string name="remote_keyboard_service">Отдалечена клавиатура KDE Connect</string>
+  <string name="remote_keyboard_service">Отдалечена клавиатура Domo</string>
   <string name="presenter_pointer">Показалец</string>
   <string name="trusted_networks">Доверени мрежи</string>
   <string name="trusted_networks_desc">Ограничаване на автоматичното откриване до познати мрежи</string>
@@ -334,8 +334,8 @@
   <string name="empty_trusted_networks_list_text">Все още не сте добавили надеждна мрежа</string>
   <string name="allow_all_networks_text">Allow all</string>
   <string name="location_permission_needed_title">Изисква се разрешение</string>
-  <string name="bluetooth_permission_needed_desc">KDE Connect се нуждае от разрешение за свързване с устройства наблизо, за да направи устройства, сдвоени чрез Bluetooth, достъпни в KDE Connect.</string>
-  <string name="location_permission_needed_desc">KDE Connect се нуждае от разрешение за местоположението във фонов режим, за да познава WiFi към която сте свързани, дори когато приложението е във фонов режим. Това е така, защото имената на WiFi мрежите около вас могат да бъдат използвани за намиране на вашето местоположение, дори когато KDE Connect не прави това.</string>
+  <string name="bluetooth_permission_needed_desc">Domo се нуждае от разрешение за свързване с устройства наблизо, за да направи устройства, сдвоени чрез Bluetooth, достъпни в Domo.</string>
+  <string name="location_permission_needed_desc">Domo се нуждае от разрешение за местоположението във фонов режим, за да познава WiFi към която сте свързани, дори когато приложението е във фонов режим. Това е така, защото имената на WiFi мрежите около вас могат да бъдат използвани за намиране на вашето местоположение, дори когато Domo не прави това.</string>
   <string name="clipboard_android_x_incompat">Android 10 премахна достъпа до клипборда за всички приложения. Тази приставка ще бъде деактивирана.</string>
   <string name="mpris_open_url">Продължаване на възпроизвеждането тук</string>
   <string name="cant_open_url">Не може да се отвори URL адреса, за да се продължи възпроизвежданете</string>

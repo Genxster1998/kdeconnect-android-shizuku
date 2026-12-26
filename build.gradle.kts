@@ -39,11 +39,12 @@ android {
     namespace = "org.kde.kdeconnect_tp"
     compileSdk = 37
     defaultConfig {
-        applicationId = "org.kde.kdeconnect_tp"
+        // The code keeps the names of KDE Connect, so that its changes can be merged.
+        applicationId = "com.genx.domo"
         minSdk = 24
         targetSdk = 37
-        versionCode = 13700
-        versionName = "1.37.0"
+        versionCode = 10000
+        versionName = "1.0.0"
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     buildFeatures {

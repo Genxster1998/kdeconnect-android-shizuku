@@ -28,6 +28,9 @@ import android.text.TextUtils
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toBitmapOrNull
+import androidx.core.graphics.scale
+import androidx.core.os.BundleCompat
 import androidx.fragment.app.DialogFragment
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.add
@@ -203,7 +206,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
             }
         }
 
-        if ("org.kde.kdeconnect_tp" == packageName || "org.kde.kdeconnect_tp.debug" == packageName) {
+        if (context.packageName == packageName || "org.kde.kdeconnect_tp" == packageName || "org.kde.kdeconnect_tp.debug" == packageName) {
             // Don't send our own notifications
             return
         }
@@ -228,7 +231,9 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
 
         val np = NetworkPacket(PACKET_TYPE_NOTIFICATION)
 
-        val appIcon = extractIcon(statusBarNotification, notification)
+        val messagingStyle = NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(notification)
+
+        val (appIcon, iconKind) = extractIcon(statusBarNotification, notification, messagingStyle) ?: Pair(null, null)
 
         if (appIcon != null && !appDatabase.getPrivacy(packageName, AppDatabase.PrivacyOptions.BLOCK_IMAGES)) {
             val iconBytes = getIconBytes(appIcon)
@@ -241,9 +246,9 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
             }
             // We should always send the icon's hash so the other end can know which icon to use.
             np["payloadHash"] = iconHash
+            // Only Domo knows this one: what the picture shows.
+            np["iconKind"] = iconKind!!
         }
-
-        val messagingStyle = NotificationCompat.MessagingStyle.extractMessagingStyleFromNotification(notification)
 
         val isConversation = messagingStyle != null
         val isGroupConversation = isConversation && messagingStyle.isGroupConversation() && messagingStyle.conversationTitle != null
@@ -254,6 +259,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
         np["id"] = key
         np["isClearable"] = statusBarNotification.isClearable
         np["appName"] = appNameLookup(context, packageName)
+        np["package"] = packageName
         np["time"] = statusBarNotification.postTime.toString()
         np["silent"] = silent || (isUpdate && onlyAlertOnce)
 
@@ -295,14 +301,56 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
                     np["text"] = text
                 }
             }
+            extractStringFromExtra(notification.extras, NotificationCompat.EXTRA_SUB_TEXT)?.let { np["subText"] = it }
+            val most = notification.extras.getInt(NotificationCompat.EXTRA_PROGRESS_MAX)
+            if (most > 0 && !notification.extras.getBoolean(NotificationCompat.EXTRA_PROGRESS_INDETERMINATE)) {
+                np["progress"] = notification.extras.getInt(NotificationCompat.EXTRA_PROGRESS).toDouble() / most
+            }
         }
         device.sendPacket(np)
+
+        if (!appDatabase.getPrivacy(packageName, AppDatabase.PrivacyOptions.BLOCK_IMAGES) &&
+            !appDatabase.getPrivacy(packageName, AppDatabase.PrivacyOptions.BLOCK_CONTENTS)) {
+            sendPicture(notification, key)
+        }
+    }
+
+    /** The photo that a notification shows when it's opened up, for computers that take it. */
+    private fun sendPicture(notification: Notification, key: String) {
+        if (!device.supportsPacketType(PACKET_TYPE_NOTIFICATION_PICTURE)) return
+        val picture = extractPicture(notification) ?: return
+        val np = NetworkPacket(PACKET_TYPE_NOTIFICATION_PICTURE)
+        np["id"] = key
+        val scale = MOST_PICTURE_PIXELS.toFloat() / maxOf(picture.width, picture.height)
+        val smaller = if (scale < 1) picture.scale((picture.width * scale).toInt().coerceAtLeast(1), (picture.height * scale).toInt().coerceAtLeast(1)) else picture
+        val file = ByteArrayOutputStream()
+        smaller.compress(Bitmap.CompressFormat.JPEG, 85, file)
+        np.payload = NetworkPacket.Payload(file.toByteArray())
+        device.sendPacket(np)
+    }
+
+    private fun extractPicture(notification: Notification): Bitmap? = try {
+        BundleCompat.getParcelable(notification.extras, NotificationCompat.EXTRA_PICTURE, Bitmap::class.java)
+            ?: if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                BundleCompat.getParcelable(notification.extras, Notification.EXTRA_PICTURE_ICON, Icon::class.java)
+                    ?.loadDrawable(context)?.toBitmapOrNull()
+            } else {
+                null
+            }
+    } catch (e: Exception) {
+        // It's from another app, which may have taken it back already.
+        Log.w(TAG, "Couldn't read a notification's picture", e)
+        null
     }
 
     private fun extractText(notification: Notification): String? {
         val extras = notification.extras
         if (extras.containsKey(NotificationCompat.EXTRA_BIG_TEXT)) {
             return extractStringFromExtra(extras, NotificationCompat.EXTRA_BIG_TEXT)
+        }
+        val lines = extras.getCharSequenceArray(NotificationCompat.EXTRA_TEXT_LINES)
+        if (!lines.isNullOrEmpty()) {
+            return lines.joinToString("\n")
         }
         return extractStringFromExtra(extras, NotificationCompat.EXTRA_TEXT)
     }
@@ -329,19 +377,33 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
 
     private fun extractIcon(
         statusBarNotification: StatusBarNotification,
-        notification: Notification
-    ): Bitmap? {
+        notification: Notification,
+        messagingStyle: NotificationCompat.MessagingStyle?
+    ): Pair<Bitmap, String>? {
         try {
             val foreignContext = context.createPackageContext(statusBarNotification.packageName, 0)
+            // Whose photo it is, or what it's about
             if (notification.getLargeIcon() != null) {
-                return iconToBitmap(foreignContext, notification.getLargeIcon())
+                iconToBitmap(foreignContext, notification.getLargeIcon())?.let { return Pair(it, "picture") }
             }
+            messagingStyle?.messages?.lastOrNull()?.person?.icon?.let { icon ->
+                try {
+                    drawableToBitmap(icon.loadDrawable(foreignContext))
+                } catch (e: Exception) {
+                    // An address that only the other app may read
+                    Log.w(TAG, "Couldn't read a sender's photo", e)
+                    null
+                }
+            }?.let { return Pair(it, "picture") }
+            // Everybody knows an app by this one. The one for the status bar is a white shape.
+            drawableToBitmap(context.packageManager.getApplicationIcon(statusBarNotification.packageName))
+                ?.let { return Pair(it, "app") }
             if (notification.smallIcon != null) {
-                return iconToBitmap(foreignContext, notification.smallIcon)
+                return iconToBitmap(foreignContext, notification.smallIcon)?.let { Pair(it, "symbol") }
             }
             val foreignResources = context.packageManager.getResourcesForApplication(statusBarNotification.packageName)
             val foreignIcon = foreignResources.getDrawable(notification.icon) // Might throw Resources.NotFoundException
-            return drawableToBitmap(foreignIcon)
+            return drawableToBitmap(foreignIcon)?.let { Pair(it, "symbol") }
         } catch (e: PackageManager.NameNotFoundException) {
             Log.e(TAG, "Package name not found", e)
         } catch (e: Resources.NotFoundException) {
@@ -551,7 +613,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
             PACKET_TYPE_NOTIFICATION_ACTION
         )
 
-    override val outgoingPacketTypes = arrayOf(PACKET_TYPE_NOTIFICATION)
+    override val outgoingPacketTypes = arrayOf(PACKET_TYPE_NOTIFICATION, PACKET_TYPE_NOTIFICATION_PICTURE)
 
 
     companion object {
@@ -559,6 +621,9 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
         private const val PACKET_TYPE_NOTIFICATION_REQUEST = "kdeconnect.notification.request"
         private const val PACKET_TYPE_NOTIFICATION_REPLY = "kdeconnect.notification.reply"
         private const val PACKET_TYPE_NOTIFICATION_ACTION = "kdeconnect.notification.action"
+        /** { "id": of a notification that was sent before }, with a JPEG as the payload. */
+        private const val PACKET_TYPE_NOTIFICATION_PICTURE = "kdeconnect.domo.notification.picture"
+        private const val MOST_PICTURE_PIXELS = 1280
         private const val NOTIFICATION_SYNC_DELAY_MS = 50L
 
         private const val TAG = "KDE/NotificationsPlugin"

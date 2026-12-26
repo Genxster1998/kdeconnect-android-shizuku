@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="kde_connect">KDE Connect</string>
+  <string name="kde_connect">Domo</string>
   <string name="manifest_label_share">Senda til tækis</string>
   <string name="foreground_notification_no_devices">Ekki tengt við nein tæki</string>
   <string name="foreground_notification_devices">Tengt við: %s</string>
@@ -248,7 +248,7 @@
   <string name="pref_plugin_telepathy">Senda SMS</string>
   <string name="pref_plugin_telepathy_desc">Sendu textaskilaboð úr tölvunni þinni</string>
   <string name="pref_plugin_telepathy_mms">Senda MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Til að geta sent MMS með KDE Connect þarftu að skilgreina það sem sjálfgefið SMS-forrit.</string>
+  <string name="pref_plugin_telepathy_mms_desc">Til að geta sent MMS með Domo þarftu að skilgreina það sem sjálfgefið SMS-forrit.</string>
   <string name="findmyphone_title">Finna símann minn</string>
   <string name="findmyphone_title_tablet">Finna spjaldtölvuna mína</string>
   <string name="findmyphone_title_tv">Finna sjónvarpið mitt</string>
@@ -303,7 +303,7 @@
   <string name="devices">Tæki</string>
   <string name="settings_rename">Heiti tækis</string>
   <string name="settings_dark_mode">Dökkt þema</string>
-  <string name="settings_export_logs">Flytja út atvikaskrár KDE Connect</string>
+  <string name="settings_export_logs">Flytja út atvikaskrár Domo</string>
   <string name="settings_more_settings_title">Fleiri stillingar</string>
   <string name="setting_persistent_notification">Birta viðvarandi tilkynningu</string>
   <string name="setting_persistent_notification_oreo">Viðvarandi tilkynning</string>
@@ -315,7 +315,7 @@
   <string name="block_images">Loka á myndir í tilkynningum</string>
   <string name="notification_channel_receivenotification">Tilkynningar frá öðrum tækjum</string>
   <string name="no_app_for_opening">Ekkert hentugt forrit fannst til að opna þessa skrá</string>
-  <string name="remote_keyboard_service">Fjartengt lyklaborð KDE Connect</string>
+  <string name="remote_keyboard_service">Fjartengt lyklaborð Domo</string>
   <string name="presenter_pointer">Bendill</string>
   <string name="trusted_networks">Treyst netkerfi</string>
   <string name="trusted_networks_desc">Takmarka sjálfvirka uppgötvun við þekkt netkerfi</string>

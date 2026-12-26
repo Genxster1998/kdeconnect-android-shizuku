@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 KDE Connect contributors
+ * SPDX-FileCopyrightText: 2026 Genxster1998 <https://github.com/Genxster1998>
  *
  * SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
  */
