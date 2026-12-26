@@ -58,7 +58,8 @@ class AppListPlugin : Plugin() {
             addAction(Intent.ACTION_PACKAGE_CHANGED)
             addDataScheme("package")
         }
-        ContextCompat.registerReceiver(context, changes, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        // Only Android itself may send these.
+        ContextCompat.registerReceiver(context, changes, filter, ContextCompat.RECEIVER_EXPORTED)
     }
 
     override fun onDestroy() {
