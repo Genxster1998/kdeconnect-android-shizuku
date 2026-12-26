@@ -31,9 +31,11 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.telephony.SubscriptionManager
 import android.telephony.TelephonyManager
+import android.service.notification.NotificationListenerService
 import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import org.kde.kdeconnect.plugins.notifications.NotificationReceiver
 
 /**
  * The switches of the quick settings. Android tells every app how they are, and when that changes.
@@ -62,7 +64,7 @@ internal class PhoneTiles(private val context: Context) {
         tell("rotate") { Settings.System.getInt(context.contentResolver, Settings.System.ACCELEROMETER_ROTATION, 0) != 0 }
         tell("nfc") { NfcAdapter.getDefaultAdapter(context)?.isEnabled }
         if (sdk >= Build.VERSION_CODES.Q) {
-            tell("dnd") {
+            tell(DND) {
                 context.getSystemService<NotificationManager>()?.currentInterruptionFilter
                     ?.takeIf { it != NotificationManager.INTERRUPTION_FILTER_UNKNOWN }
                     ?.let { it != NotificationManager.INTERRUPTION_FILTER_ALL }
@@ -202,14 +204,29 @@ internal class PhoneTiles(private val context: Context) {
 
     /**
      * Returns once it's done, or didn't work. [run] runs a command with adb's rights, and returns its
-     * status. Without it there's only the flashlight.
+     * status. Without it there's only the flashlight, and Do Not Disturb.
      */
     fun set(tile: String, isOn: Boolean, run: ((String) -> Int)?): Boolean {
         if (tile == FLASHLIGHT) return light != null && shine(isOn)
-        if (run == null) return false
         val ways = commands(tile, isOn, Build.VERSION.SDK_INT)
         // Radios may miss it while they're busy with another change.
-        return ways.isNotEmpty() && (ways + ways.last()).any { command -> run(command) == 0 && becomes(tile, isOn) }
+        if (run != null && ways.isNotEmpty() && (ways + ways.last()).any { command -> run(command) == 0 && becomes(tile, isOn) }) return true
+        return tile == DND && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && listen(isOn) && becomes(tile, isOn)
+    }
+
+    /** Whoever may read the notifications may also ask for quiet. */
+    private fun listen(isOn: Boolean): Boolean {
+        if (!NotificationReceiver.hasReadNotificationsPermission(context)) return false
+        NotificationReceiver.RunCommand(context) { service ->
+            try {
+                service.requestInterruptionFilter(
+                    if (isOn) NotificationListenerService.INTERRUPTION_FILTER_PRIORITY else NotificationListenerService.INTERRUPTION_FILTER_ALL
+                )
+            } catch (e: RuntimeException) {
+                Log.w(TAG, "Not connected to the notifications", e)
+            }
+        }
+        return true
     }
 
     private fun becomes(tile: String, isOn: Boolean): Boolean {
@@ -226,6 +243,7 @@ internal class PhoneTiles(private val context: Context) {
         private const val CHECKS = 80
 
         const val FLASHLIGHT = "flashlight"
+        const val DND = "dnd"
 
         /**
          * The quickest first. "svc" and "settings" exist everywhere, but the former starts a Java
@@ -240,7 +258,7 @@ internal class PhoneTiles(private val context: Context) {
                 "bluetooth" -> listOf("cmd bluetooth_manager $enable")
                 "nfc" -> listOf("svc nfc $enable")
                 "airplane" -> listOf("cmd connectivity airplane-mode $enable")
-                "dnd" -> listOf("cmd notification set_dnd ${either("priority", "off")}")
+                DND -> listOf("cmd notification set_dnd ${either("priority", "off")}")
                 "dark" -> listOf("cmd uimode night ${either("yes", "no")}")
                 "rotate" -> listOf("settings put system accelerometer_rotation ${either("1", "0")}")
                 "saver" -> listOf("cmd power set-mode ${either("1", "0")}")
