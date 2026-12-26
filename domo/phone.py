@@ -5,11 +5,14 @@
     ANDROID_SERIAL=... python3 domo/phone.py <debug.apk> <scrcpy-server>
 
 Needs a debug build, which has an id of its own and lets adb write down a
-pairing. It makes no calls, doesn't lock the phone, says nothing about what's
+pairing. With DOMO_THEN, runs that command in place of its own checks: Domo's
+scripts/check-phone.sh, which then goes through Shizuku. It makes no calls, doesn't lock the phone, says nothing about what's
 on it, and removes the app afterwards.
 """
+import hashlib
 import os
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -48,6 +51,20 @@ def start(computer):
     return computer.connect(*KNOWN)
 
 
+def hand_over(computer, state, folder):
+    """Domo on the Mac takes the place of this computer, while this keeps the connection."""
+    if "port" not in state:
+        state = check.control_state(computer, lambda b: "port" in b, 30)
+    Control(computer, state["port"])
+    with check.secure(computer, check.CONTROL_PORT) as stream:
+        fingerprint = hashlib.sha256(stream.getpeercert(True)).hexdigest()
+    host = os.environ["ANDROID_SERIAL"].split(":")[0]
+    subprocess.run(os.environ["DOMO_THEN"], shell=True, check=True, env=os.environ | {
+        "DOMO_CHECK_IDENTITY": folder, "DOMO_CHECK_ID": computer.id,
+        "DOMO_CHECK_SHIZUKU": f"{host},{state['port']},{':'.join(re.findall('..', fingerprint))}",
+    })
+
+
 def main(app, scrcpy):
     version = int(shell("getprop ro.build.version.sdk"))
     print(f"Android {shell('getprop ro.build.version.release')}, {shell('getprop ro.product.model')}", flush=True)
@@ -71,8 +88,11 @@ def main(app, scrcpy):
             ok("Connected")
             state = check.control_state(computer, lambda b: True)
             print(f"  { {key: state[key] for key in ('isAllowed', 'shizuku')} }")
-            check.check_control(computer, version, scrcpy, folder)
-            check.check_setup(version)
+            if "DOMO_THEN" in os.environ:
+                hand_over(computer, state, folder)
+            else:
+                check.check_control(computer, version, scrcpy, folder)
+                check.check_setup(version)
             computer.disconnect()
     finally:
         # As it was found.
