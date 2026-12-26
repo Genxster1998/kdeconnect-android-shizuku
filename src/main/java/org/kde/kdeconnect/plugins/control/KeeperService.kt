@@ -21,7 +21,12 @@ class KeeperService : IKeeperService.Stub() {
     private val worker = Executors.newSingleThreadScheduledExecutor()
     private val revivals = Revivals()
 
+    /** Nothing is heard of its end once this is cleaned up. */
+    @Volatile
+    private var watched: IBinder? = null
+
     override fun watch(app: IBinder, packageName: String) {
+        watched = app
         app.linkToDeath({ worker.schedule({ revive(packageName) }, PATIENCE_SECONDS, TimeUnit.SECONDS) }, 0)
     }
 

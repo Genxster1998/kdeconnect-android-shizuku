@@ -498,7 +498,9 @@ def check_revival(computer):
     """Like phones that end apps to save power."""
     until(lambda: processes(f"{APP}:keeper"), "somebody watches over the app")
     pid = shell(f"pidof {APP}").split()
-    shell(f"kill -9 {' '.join(pid)}")
+    # adb isn't root by now, and would end Shizuku if it became that.
+    shell(f"su 0 kill -9 {' '.join(pid)}")
+    until(lambda: not set(shell(f"pidof {APP}").split()) & set(pid), "the app is gone", 5)
     until(lambda: set(shell(f"pidof {APP}").split()) - set(pid), "the app is back", 40)
     computer.connect()
     computer.expect("kdeconnect.lock")
