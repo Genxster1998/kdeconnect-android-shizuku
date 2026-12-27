@@ -9,6 +9,8 @@ import android.content.ContentUris
 import android.content.Context
 import android.database.Cursor
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.ImageDecoder
 import android.graphics.Matrix
 import android.net.Uri
 import android.os.Build
@@ -16,8 +18,10 @@ import android.provider.MediaStore
 import android.provider.MediaStore.Files.FileColumns
 import android.util.Log
 import android.util.Size
+import androidx.annotation.RequiresApi
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
+import java.io.FilterInputStream
 import java.io.InputStream
 import java.util.concurrent.Executors
 
@@ -47,7 +51,7 @@ internal class PhotoLibrary(private val context: Context) {
             val places = COLUMNS.map(rows::getColumnIndexOrThrow)
             while (rows.moveToNext()) items += item(rows, places)
         }
-        items.sortByDescending { it.taken }
+        items.sortWith(ORDER)
         return items
     }
 
@@ -103,10 +107,69 @@ internal class PhotoLibrary(private val context: Context) {
         val resolver = context.contentResolver
         if (id.startsWith("v")) return MediaStore.Video.Thumbnails.getThumbnail(resolver, number, MediaStore.Video.Thumbnails.MINI_KIND, null)
         val picture = MediaStore.Images.Thumbnails.getThumbnail(resolver, number, MediaStore.Images.Thumbnails.MINI_KIND, null) ?: return null
-        // Before Android 10, it lies as the camera held it.
-        val turn = resolver.query(uri(id)!!, arrayOf(MediaStore.Images.ImageColumns.ORIENTATION), null, null, null)?.use { if (it.moveToFirst()) it.getInt(0) else 0 } ?: 0
+        return turned(picture, uri(id)!!)
+    }
+
+    /** Before Android 10, a photo lies as the camera held it. */
+    @Suppress("DEPRECATION")
+    private fun turned(picture: Bitmap, uri: Uri): Bitmap {
+        val turn = context.contentResolver.query(uri, arrayOf(MediaStore.Images.ImageColumns.ORIENTATION), null, null, null)?.use { if (it.moveToFirst()) it.getInt(0) else 0 } ?: 0
         if (turn == 0) return picture
         return Bitmap.createBitmap(picture, 0, 0, picture.width, picture.height, Matrix().apply { postRotate(turn.toFloat()) }, true)
+    }
+
+    /**
+     * A photo no larger than [side], the right way up, as a JPEG. The decoder makes it small while it
+     * reads, so this takes far less memory than the photo would. Null if there's none.
+     */
+    fun preview(id: String, side: Int): ByteArray? = try {
+        val picture = uri(id)?.takeIf { id.startsWith("i") }?.let { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) decoded(it, side) else sampled(it, side) }
+        picture?.let {
+            val file = ByteArrayOutputStream()
+            it.compress(Bitmap.CompressFormat.JPEG, 82, file)
+            it.recycle()
+            file.toByteArray()
+        }
+    } catch (e: Exception) {
+        Log.i("PhotoLibrary", "No preview: ${e.javaClass.simpleName}")
+        null
+    }
+
+    @RequiresApi(Build.VERSION_CODES.P)
+    private fun decoded(uri: Uri, side: Int): Bitmap =
+        ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+            val longest = maxOf(info.size.width, info.size.height)
+            if (longest > side) {
+                decoder.setTargetSize(maxOf(1, info.size.width * side / longest), maxOf(1, info.size.height * side / longest))
+            }
+        }
+
+    private fun sampled(uri: Uri, side: Int): Bitmap? {
+        val resolver = context.contentResolver
+        val size = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, size) }
+        val options = BitmapFactory.Options().apply { inSampleSize = maxOf(1, Integer.highestOneBit(maxOf(size.outWidth, size.outHeight) / side)) }
+        val picture = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) } ?: return null
+        return turned(picture, uri)
+    }
+
+    /**
+     * What's new for a computer whose [count] photos were changed at [since] or before: which of them
+     * are left, if some aren't, and then the new ones as in [packed].
+     */
+    fun changes(items: List<Item>, since: Long, count: Int): ByteArray {
+        val (new, old) = items.partition { it.changed > since }
+        val data = ByteArrayOutputStream()
+        val answer = DataOutputStream(data)
+        if (old.size == count) {
+            answer.writeInt(-1)
+        } else {
+            answer.writeInt(old.size)
+            for (item in old) answer.writeLong(item.id.drop(1).toLong() * 2 + if (item.id.startsWith("v")) 1 else 0)
+        }
+        answer.write(packed(new))
+        return data.toByteArray()
     }
 
     /** Null if it's gone. */
@@ -127,6 +190,9 @@ internal class PhotoLibrary(private val context: Context) {
     }
 
     companion object {
+        /** The newest first. The computer sorts the same way, and checks that it has the same list. */
+        internal val ORDER = compareByDescending<Item> { it.taken }.thenBy { it.id }
+
         /** Enough for a cell on a sharp screen. */
         private const val SIDE = 320
 
@@ -163,6 +229,25 @@ internal class PhotoLibrary(private val context: Context) {
             }
             return data.toByteArray()
         }
+    }
+}
+
+/** [length] bytes of a file, from [start]. */
+internal class Piece(file: InputStream, start: Long, private var length: Long) : FilterInputStream(file) {
+    init {
+        var left = start
+        while (left > 0) {
+            val skipped = file.skip(left)
+            if (skipped <= 0) break
+            left -= skipped
+        }
+    }
+
+    override fun read(): Int = if (length <= 0) -1 else super.read().also { if (it >= 0) length-- }
+
+    override fun read(buffer: ByteArray, offset: Int, count: Int): Int {
+        if (length <= 0) return -1
+        return super.read(buffer, offset, minOf(count.toLong(), length).toInt()).also { if (it > 0) length -= it }
     }
 }
 

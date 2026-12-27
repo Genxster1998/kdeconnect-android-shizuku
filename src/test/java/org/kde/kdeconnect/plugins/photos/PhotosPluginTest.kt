@@ -54,6 +54,30 @@ class PhotosPluginTest {
         assertEquals(-1, data.read())
     }
 
+    private fun item(id: String, changed: Long) = PhotoLibrary.Item(id, changed, changed, 1, 1, 1, 0, "a", "b")
+
+    @Test
+    fun changesNameThoseLeftOnlyIfSomeAreGone() {
+        val library = PhotoLibrary(ApplicationProvider.getApplicationContext<Application>())
+        val items = listOf(item("i9", 900), item("v4", 400), item("i3", 300))
+        val added = DataInputStream(ByteArrayInputStream(library.changes(items, 400, 2)))
+        assertEquals(-1, added.readInt())
+        assertEquals("i9", added.readUTF())
+
+        val removed = DataInputStream(ByteArrayInputStream(library.changes(items, 900, 5)))
+        assertEquals(3, removed.readInt())
+        assertEquals(listOf(18L, 9L, 6L), List(3) { removed.readLong() })
+        assertEquals(-1, removed.read())
+    }
+
+    @Test
+    fun aPieceEndsWhereItShould() {
+        val file = ByteArray(100) { it.toByte() }
+        assertEquals((10..29).toList(), Piece(ByteArrayInputStream(file), 10, 20).readBytes().map { it.toInt() })
+        assertEquals((95..99).toList(), Piece(ByteArrayInputStream(file), 95, 20).readBytes().map { it.toInt() })
+        assertEquals(0, Piece(ByteArrayInputStream(file), 200, 20).readBytes().size)
+    }
+
     @Test
     fun onlyIdsLeadAnywhere() {
         assertEquals("content://media/external/images/media/12", PhotoLibrary.uri("i12").toString())
@@ -72,6 +96,8 @@ class PhotosPluginTest {
         assertEquals("x1", file.getString("file"))
         assertFalse(file.has("name"))
         assertNull(file.payload)
+
+        for (np in listOf(ask { it["preview"] = "x1" }, ask { it["file"] = "x1"; it["from"] = 0L; it["length"] = 5L })) assertNull(np.payload)
 
         // Nothing for those that are gone, so nobody waits for them.
         val small = ask { it["thumbnails"] = listOf("x1", "x2") }

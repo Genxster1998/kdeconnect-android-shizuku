@@ -105,27 +105,36 @@ class PhotosPlugin : Plugin() {
         if (np.type != PACKET_TYPE_PHOTOS_REQUEST) return false
         val thumbnails = np.getStringList("thumbnails")
         val file = np.getStringOrNull("file")
+        val preview = np.getStringOrNull("preview")
         when {
             thumbnails != null -> run(worker) { sendThumbnails(thumbnails.take(MOST_THUMBNAILS)) }
+            preview != null -> run(files) { sendPreview(preview, np.getInt("side", 2048).coerceIn(256, 4096)) }
+            file != null && np.has("from") -> run(files) { sendPiece(file, np.getLong("from"), np.getLong("length")) }
             file != null -> run(files) { sendFile(file) }
             else -> {
                 wasAsked = true
                 val known = np.getStringOrNull("list")
-                run(worker) { sendList(known) }
+                val since = if (np.has("since")) np.getLong("since") else null
+                run(worker) { sendList(known, since, np.getInt("have", 0)) }
             }
         }
         return true
     }
 
-    private fun sendList(known: String?) {
+    private fun sendList(known: String?, since: Long?, have: Int) {
         val items = library.items()
         val data = PhotoLibrary.packed(items)
         val version = MessageDigest.getInstance("SHA-256").digest(data).take(12).joinToString("") { "%02x".format(it) }
         val np = NetworkPacket(PACKET_TYPE_PHOTOS)
         np["list"] = version
         np["count"] = items.size
-        // The computer keeps the list. Most of the time nothing is new.
-        if (version != known && data.isNotEmpty()) np.payload = NetworkPacket.Payload(data)
+        np["previews"] = true
+        // The computer keeps the list. Most of the time nothing is new, or little is.
+        if (version != known && data.isNotEmpty()) {
+            val changes = since?.takeIf { known != null }?.let { library.changes(items, it, have) }
+            if (changes != null && changes.size < data.size) np["changes"] = true
+            np.payload = NetworkPacket.Payload(changes?.takeIf { it.size < data.size } ?: data)
+        }
         device.sendPacket(np)
     }
 
@@ -134,6 +143,26 @@ class PhotosPlugin : Plugin() {
         val np = NetworkPacket(PACKET_TYPE_PHOTOS)
         np["thumbnails"] = ids
         if (data.isNotEmpty()) np.payload = NetworkPacket.Payload(data)
+        device.sendPacket(np)
+    }
+
+    private fun sendPreview(id: String, side: Int) {
+        val np = NetworkPacket(PACKET_TYPE_PHOTOS)
+        np["preview"] = id
+        library.preview(id, side)?.let { np.payload = NetworkPacket.Payload(it) }
+        device.sendPacket(np)
+    }
+
+    /** For a video that plays from here, or a photo that isn't to be saved. */
+    private fun sendPiece(id: String, from: Long, length: Long) {
+        val np = NetworkPacket(PACKET_TYPE_PHOTOS)
+        np["file"] = id
+        np["from"] = from
+        np["length"] = length
+        library.open(id)?.let {
+            val count = minOf(length, it.size - from)
+            if (from >= 0 && count > 0) np.payload = NetworkPacket.Payload(Piece(it.stream, from, count), count) else it.stream.close()
+        }
         device.sendPacket(np)
     }
 
@@ -158,13 +187,16 @@ class PhotosPlugin : Plugin() {
         private const val MOST_THUMBNAILS = 60
 
         /**
-         * { "list": the version that the computer has, if any }, { "thumbnails": [id] } or { "file": id }.
+         * { "list": the version that the computer has, if any, "since": when the last of them changed,
+         * "have": how many }, { "thumbnails": [id] }, { "preview": id, "side" }, { "file": id }, or
+         * { "file": id, "from", "length" } for a piece of it.
          */
         const val PACKET_TYPE_PHOTOS_REQUEST = "kdeconnect.domo.photos.request"
 
         /**
          * { "list": version, "count" } with a payload if that's a new one, { "thumbnails": [id] } with them,
-         * { "file": id, "name" } with the file, or without if it's gone, or { "changed": true }, once after a list.
+         * { "preview": id } and { "file": id, "name" } with it, or without if it's gone, a piece with what was
+         * asked for, or { "changed": true }, once after a list. A list with "changes" has only those.
          */
         const val PACKET_TYPE_PHOTOS = "kdeconnect.domo.photos"
     }
