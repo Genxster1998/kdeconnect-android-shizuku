@@ -43,7 +43,7 @@
   <string name="send_ping">Sendi ping</string>
   <string name="open_mpris_controls">Mastrumo de Aŭdvidaĵoj</string>
   <string name="remotekeyboard_editing_only_title">Pritrakti forajn klavojn nur dum redaktado</string>
-  <string name="remotekeyboard_not_connected">Ne estas aktiva fora klavara konekto, starigu unu en kdeconnect</string>
+  <string name="remotekeyboard_not_connected">Ne estas aktiva fora klavara konekto, starigu unu en Domo</string>
   <string name="remotekeyboard_connected">Fora klavara konekto estas aktiva</string>
   <string name="remotekeyboard_multiple_connections">Estas pli ol unu fora klavara konekto, elektu la aparaton por agordi</string>
   <string name="open_mousepad">Fora enigo</string>
@@ -234,7 +234,7 @@
   <string name="block_notification_contents">Bloki sciigan enhavon</string>
   <string name="block_notification_images">Bloki sciigajn bildojn</string>
   <string name="pairing_title">Aparatoj</string>
-  <string name="pairing_description">Aliaj aparatoj rulantaj KDE Connect en via sama reto devus aperi ĉi tie.</string>
+  <string name="pairing_description">Aliaj aparatoj rulantaj Domo en via sama reto devus aperi ĉi tie.</string>
   <string name="device_rename_title">Alinomi la aparaton</string>
   <string name="device_rename_confirm">Alinomi</string>
   <string name="refresh">Refreŝigi</string>
@@ -264,7 +264,7 @@
   <string name="telephony_permission_explanation">Por vidi telefonvokojn sur la labortablo, vi devas doni permeson al telefonvokaj protokoloj kaj telefona stato</string>
   <string name="telephony_optional_permission_explanation">Por vidi kontaktonomon anstataŭ telefonnumero vi devas doni aliron al la kontaktoj de la telefono</string>
   <string name="contacts_permission_explanation">Por dividi vian kontaktlibron kun la labortablo, vi devas doni permeson al kontaktoj</string>
-  <string name="contacts_per_device_confirmation">Viaj telefonaj kontaktoj estos kopiitaj al ĉi tiu aparato, do ili povas esti uzataj de la KDE Connect SMS-aplikaĵo kaj aliaj aplikaĵoj.</string>
+  <string name="contacts_per_device_confirmation">Viaj telefonaj kontaktoj estos kopiitaj al ĉi tiu aparato, do ili povas esti uzataj de la Domo SMS-aplikaĵo kaj aliaj aplikaĵoj.</string>
   <string name="select_ringtone">Elekti sonoron</string>
   <string name="telephony_pref_blocked_title">Blokitaj nombroj</string>
   <string name="mpris_coverart_description">Kovrilo de aktuala aŭdvidaĵo</string>
@@ -274,7 +274,7 @@
   <string name="presenter_lock_tip">Vi povas ŝlosi vian aparaton kaj uzi la laŭtec-klavojn por iri al la antaŭa/sekva lumbildo</string>
   <string name="add_command">Aldoni komandon</string>
   <string name="addcommand_explanation">Ne estas komandoj registritaj</string>
-  <string name="addcommand_explanation2">Vi povas aldoni novajn komandojn en la KDE Connect System Settings</string>
+  <string name="addcommand_explanation2">Vi povas aldoni novajn komandojn en la Domo System Settings</string>
   <string name="add_command_description">Vi povas aldoni komandojn sur la labortablo</string>
   <string name="pref_plugin_mprisreceiver">Media Player Regado</string>
   <string name="pref_plugin_mprisreceiver_desc">Mastrumi la plurmediajn ludilojn de via telefono de alia aparato</string>

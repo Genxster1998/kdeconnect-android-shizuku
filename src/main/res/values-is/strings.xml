@@ -46,7 +46,7 @@
   <string name="send_ping">"Senda ping-beiðni "</string>
   <string name="open_mpris_controls">Margmiðlunarstýring</string>
   <string name="remotekeyboard_editing_only_title">Aðeins meðhöndla fjartengda lykla við breytingar/ritun</string>
-  <string name="remotekeyboard_not_connected">Engin fjartenging lyklaborðs er virk, virkjaðu eina slíka í KDE Connect</string>
+  <string name="remotekeyboard_not_connected">Engin fjartenging lyklaborðs er virk, virkjaðu eina slíka í Domo</string>
   <string name="remotekeyboard_connected">Fjartenging lyklaborðs er virk</string>
   <string name="remotekeyboard_multiple_connections">Það eru fleiri en ein tenging fjartengds lyklaborðs, veldu það tæki sem á að stilla</string>
   <string name="open_mousepad">Fjartengd ritun</string>
@@ -273,7 +273,7 @@
   <string name="presenter_exit">Fara úr kynningu</string>
   <string name="add_command">Bæta við skipun</string>
   <string name="addcommand_explanation">Það eru engar skipanir skráðar</string>
-  <string name="addcommand_explanation2">Þú getur bætt við nýjum skipunum í stillingum KDE Connect</string>
+  <string name="addcommand_explanation2">Þú getur bætt við nýjum skipunum í stillingum Domo</string>
   <string name="add_command_description">Þú getur bætt við skipunum á skjáborðinu</string>
   <string name="pref_plugin_mprisreceiver">Margmiðlunarstýring</string>
   <string name="pref_plugin_mprisreceiver_desc">Stýrðu margmiðlunarspilurum símans þíns frá öðru tæki</string>

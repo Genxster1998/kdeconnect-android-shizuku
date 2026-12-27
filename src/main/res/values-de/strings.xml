@@ -50,7 +50,7 @@
   <string name="send_ping">Ping senden</string>
   <string name="open_mpris_controls">Medienkontrolle</string>
   <string name="remotekeyboard_editing_only_title">Entfernte Tasteneingaben nur empfangen, wenn ein Textfeld ausgewählt ist</string>
-  <string name="remotekeyboard_not_connected">Es besteht keine Verbindung zu einer entfernten Tastatur. Bitte stellen Sie eine Verbindung in KDE Connect her.</string>
+  <string name="remotekeyboard_not_connected">Es besteht keine Verbindung zu einer entfernten Tastatur. Bitte stellen Sie eine Verbindung in Domo her.</string>
   <string name="remotekeyboard_connected">Verbindung zu entfernter Tastatur ist aktiv</string>
   <string name="remotekeyboard_multiple_connections">Es besteht mehr als eine Verbindung zu einer entfernten Tastatur. Um Ihre Konfiguration anzupassen, wählen Sie bitte ein Gerät aus</string>
   <string name="open_mousepad">Ferneingabe</string>
@@ -259,7 +259,7 @@
   <string name="block_notification_contents">Benachrichtigungsinhalte blockieren</string>
   <string name="block_notification_images">Bilder in Benachrichtigungen blockieren</string>
   <string name="pairing_title">Geräte</string>
-  <string name="pairing_description">Andere Geräte im selben Netzwerk, auf denen KDE Connect läuft, sollten hier angezeigt werden</string>
+  <string name="pairing_description">Andere Geräte im selben Netzwerk, auf denen Domo läuft, sollten hier angezeigt werden</string>
   <string name="device_rename_title">Gerät umbenennen</string>
   <string name="device_rename_confirm">Umbenennen</string>
   <string name="refresh">Aktualisieren</string>
@@ -289,7 +289,7 @@
   <string name="telephony_permission_explanation">Um eingehende Anrufe auf der Arbeitsfläche anzuzeigen, müssen Sie Zugriff auf die Anrufliste und den Telefonstatus erlauben</string>
   <string name="telephony_optional_permission_explanation">Um einen Namen anstelle der Telefonnummer anzuzeigen, müssen Sie Zugriff auf das Adressbuch erlauben</string>
   <string name="contacts_permission_explanation">Um Ihr Adressbuch mit der Arbeitsfläche zu teilen, müssen Sie Zugriff auf die Kontakte erlauben</string>
-  <string name="contacts_per_device_confirmation">Ihre Telefonkontakte werden auf dieses Gerät übertragen, damit sie von der „KDE Connect“-SMS-App und anderen Apps verwendet werden können.</string>
+  <string name="contacts_per_device_confirmation">Ihre Telefonkontakte werden auf dieses Gerät übertragen, damit sie von der „Domo“-SMS-App und anderen Apps verwendet werden können.</string>
   <string name="select_ringtone">Einen Klingelton auswählen</string>
   <string name="telephony_pref_blocked_title">Blockierte Nummern</string>
   <string name="mpris_coverart_description">Coverbild des aktuellen Mediums</string>
@@ -299,7 +299,7 @@
   <string name="presenter_lock_tip">Sie können Ihr Gerät sperren und mithilfe der Lauter-/Leiser-Taste zur vorherigen/nächsten Folie wechseln</string>
   <string name="add_command">Einen Befehl hinzufügen</string>
   <string name="addcommand_explanation">Es sind keine Befehle eingerichtet</string>
-  <string name="addcommand_explanation2">Sie können in den Systemeinstellungen für KDE Connect neue Befehle hinzufügen</string>
+  <string name="addcommand_explanation2">Sie können in den Systemeinstellungen für Domo neue Befehle hinzufügen</string>
   <string name="add_command_description">Sie können auf der Arbeitsfläche neue Befehle hinzufügen</string>
   <string name="pref_plugin_mprisreceiver">Steuerung der Medienwiedergabe</string>
   <string name="pref_plugin_mprisreceiver_desc">Ein verbundenes Gerät zum Steuern der lokalen Medienwiedergabe verwenden</string>

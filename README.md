@@ -14,6 +14,8 @@ paired and allowed things once. Remove the other one afterwards, or computers se
 ## What it adds to KDE Connect
 
 - The list of installed apps, with names and icons, kept up to date (`AppListPlugin`).
+- Photos and videos to look through on the computer (`PhotosPlugin`): the list, small pictures of
+  what's on its screen, and a whole file only once somebody opens it.
 - Notifications come with a contact's photo or the app's own icon, instead of its white symbol
   for the status bar. All lines of a summary are sent, and the picture for computers that take it.
 - Automatic background clipboard sync on Android 10+ through Shizuku. When Android

@@ -290,7 +290,7 @@
   <string name="block_notification_contents">Блокувати вміст сповіщення</string>
   <string name="block_notification_images">Блокувати зображення сповіщення</string>
   <string name="pairing_title">Пристрої</string>
-  <string name="pairing_description">Тут має бути показано інші пристрої у вашій мережі, де запущено KDE Connect.</string>
+  <string name="pairing_description">Тут має бути показано інші пристрої у вашій мережі, де запущено Domo.</string>
   <string name="device_rename_title">Перейменувати пристрій</string>
   <string name="device_rename_confirm">Перейменувати</string>
   <string name="refresh">Оновити</string>
@@ -320,7 +320,7 @@
   <string name="telephony_permission_explanation">Щоб переглядати дзвінки з робочого комп’ютера, вам слід надати програмі доступ до журналу дзвінків та стану телефону</string>
   <string name="telephony_optional_permission_explanation">Щоб бачити ім’я контакту замість номеру телефону, вам слід надати програмі доступ до записів контактів на телефоні</string>
   <string name="contacts_permission_explanation">Щоб мати змогу спільно використовувати ваші записи контактів на пристрої і на комп\'ютері, вам слід надати програмі доступ до контактів</string>
-  <string name="contacts_per_device_confirmation">Записи контактів з вашого телефону буде скопійовано на цей пристрій, щоб ними можна було користуватися у програмі для надсилання SMS KDE Connect та інших програмах.</string>
+  <string name="contacts_per_device_confirmation">Записи контактів з вашого телефону буде скопійовано на цей пристрій, щоб ними можна було користуватися у програмі для надсилання SMS Domo та інших програмах.</string>
   <string name="select_ringtone">Виберіть мелодію дзвінка</string>
   <string name="telephony_pref_blocked_title">Заблоковані номери</string>
   <string name="telephony_pref_blocked_dialog_desc">Не показувати виклики з цих номерів. Будь ласка, вказуйте кожен із номерів у окремому рядку.</string>
@@ -331,7 +331,7 @@
   <string name="presenter_lock_tip">Ви можете заблокувати ваш пристрій так, щоб користуватися кнопками зміни гучності як кнопками зміни слайдів «Назад»/«Далі».</string>
   <string name="add_command">Додати команду</string>
   <string name="addcommand_explanation">Жодних команд не зареєстровано</string>
-  <string name="addcommand_explanation2">Ви можете додавати нові команди за допомогою Системних параметрів KDE Connect</string>
+  <string name="addcommand_explanation2">Ви можете додавати нові команди за допомогою Системних параметрів Domo</string>
   <string name="add_command_description">Ви можете додавати команди на комп\'ютері</string>
   <string name="pref_plugin_mprisreceiver">Керування відтворенням</string>
   <string name="pref_plugin_mprisreceiver_desc">Керування вашими програвачами на телефоні з іншого пристрою</string>

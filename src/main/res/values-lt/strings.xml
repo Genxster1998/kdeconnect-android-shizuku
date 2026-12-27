@@ -42,7 +42,7 @@
   <string name="send_ping">Tikrinti ryšį</string>
   <string name="open_mpris_controls">Įvairialypės terpės valdymas</string>
   <string name="remotekeyboard_editing_only_title">Apdoroti nuotolinius klavišus tik redaguojant</string>
-  <string name="remotekeyboard_not_connected">Nėra jokio aktyvaus nuotolinės klaviatūros ryšio, užmegzkite jį naudodami kdeconnect</string>
+  <string name="remotekeyboard_not_connected">Nėra jokio aktyvaus nuotolinės klaviatūros ryšio, užmegzkite jį naudodami Domo</string>
   <string name="remotekeyboard_connected">Nuotolinės klaviatūros ryšys yra aktyvus</string>
   <string name="remotekeyboard_multiple_connections">Yra daugiau nei vienas nuotolinės klaviatūros ryšys, pasirinkite kurį įrenginį konfigūruoti</string>
   <string name="open_mousepad">Nuotolinis įvedimas</string>
@@ -230,7 +230,7 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Įrenginiai</string>
-  <string name="pairing_description">Čia turėtų atsirasti kiti to paties tinklo įrenginiai, naudojantys KDE Connect.</string>
+  <string name="pairing_description">Čia turėtų atsirasti kiti to paties tinklo įrenginiai, naudojantys Domo.</string>
   <string name="device_rename_title">Pervadinti įrenginį</string>
   <string name="device_rename_confirm">Pervadinti</string>
   <string name="refresh">Įkelti iš naujo</string>
@@ -266,7 +266,7 @@
   <string name="presenter_lock_tip">Galite užrakinti savo įrenginį ir perėjimui prie kitos/ankstesnės skaidrės naudoti garsumo mygtukus</string>
   <string name="add_command">Pridėti komandą</string>
   <string name="addcommand_explanation">Nėra registruota jokių komandų</string>
-  <string name="addcommand_explanation2">Galite pridėti naujas komandas KDE Connect sistemos nuostatose</string>
+  <string name="addcommand_explanation2">Galite pridėti naujas komandas Domo sistemos nuostatose</string>
   <string name="add_command_description">Galite pridėti komandas darbalaukyje</string>
   <string name="pref_plugin_mprisreceiver">Medijos leistuvės valdymas</string>
   <string name="pref_plugin_mprisreceiver_desc">Valdyti savo telefono medijos leistuves iš kito įrenginio</string>

@@ -270,7 +270,7 @@
   <string name="block_notification_contents">Blokker varslingsinnhald</string>
   <string name="block_notification_images">Blokker varslingsbilete</string>
   <string name="pairing_title">Einingar</string>
-  <string name="pairing_description">Andre einingar i nettverket som køyrer KDE Connect, vil dukka opp her.</string>
+  <string name="pairing_description">Andre einingar i nettverket som køyrer Domo, vil dukka opp her.</string>
   <string name="device_rename_title">Endra namn på eining</string>
   <string name="device_rename_confirm">Endra namn</string>
   <string name="refresh">Oppdater</string>

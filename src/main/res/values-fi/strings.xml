@@ -264,7 +264,7 @@
   <string name="block_notification_contents">Estä ilmoitusten sisältö</string>
   <string name="block_notification_images">Estä ilmoitusten kuvat</string>
   <string name="pairing_title">Laitteet</string>
-  <string name="pairing_description">Muiden samassa verkossa olevien KDE Connectia käyttävien laitteiden pitäisi ilmestyä tähän.</string>
+  <string name="pairing_description">Muiden samassa verkossa olevien Domoia käyttävien laitteiden pitäisi ilmestyä tähän.</string>
   <string name="device_rename_title">Muuta laitteen nimeä</string>
   <string name="device_rename_confirm">Muuta nimi</string>
   <string name="refresh">Päivitä</string>
@@ -294,7 +294,7 @@
   <string name="telephony_permission_explanation">Puhelujen näyttäminen työpöydällä vaatii käyttöoikeuden puhelulokiin ja puhelimen tilaan</string>
   <string name="telephony_optional_permission_explanation">Puhelimen yhteystietoihin on annettava käyttöoikeudet, jotta voit nähdä yhteystiedoissa nimet puhelinnumerojen sijaan</string>
   <string name="contacts_permission_explanation">Käyttääksesi yhteystietoja työpöydältä sinun on annettava yhteystietojen käyttöoikeudet</string>
-  <string name="contacts_per_device_confirmation">Puhelimen yhteystiedot kopioidaan tälle laitteelle, jotta KDE Connectin tekstiviesti- ja muut sovellukset voivat käyttää niitä.</string>
+  <string name="contacts_per_device_confirmation">Puhelimen yhteystiedot kopioidaan tälle laitteelle, jotta Domoin tekstiviesti- ja muut sovellukset voivat käyttää niitä.</string>
   <string name="select_ringtone">Valitse soittoääni</string>
   <string name="telephony_pref_blocked_title">Estetyt numerot</string>
   <string name="mpris_coverart_description">Nykyisen median kansikuva</string>
@@ -304,7 +304,7 @@
   <string name="presenter_lock_tip">Laitteen voi lukita ja käyttää äänenvoimakkuuspainikkeita edellinen/seuraava dia -painikkeina</string>
   <string name="add_command">Lisää komento</string>
   <string name="addcommand_explanation">Komentoja ei ole rekisteröity</string>
-  <string name="addcommand_explanation2">Voit lisätä uusia komentoja KDE Connectin järjestelmäasetuksissa</string>
+  <string name="addcommand_explanation2">Voit lisätä uusia komentoja Domoin järjestelmäasetuksissa</string>
   <string name="add_command_description">Voit lisätä komentoja työpöydälle</string>
   <string name="pref_plugin_mprisreceiver">Mediasoittimen hallinta</string>
   <string name="pref_plugin_mprisreceiver_desc">Hallitse puhelimesi mediasoittimia toiselta laitteelta</string>

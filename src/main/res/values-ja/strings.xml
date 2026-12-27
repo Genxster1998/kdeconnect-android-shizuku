@@ -48,7 +48,7 @@
   <string name="send_ping">Ping を送信</string>
   <string name="open_mpris_controls">マルチメディアの操作</string>
   <string name="remotekeyboard_editing_only_title">編集中にのみリモートキーを取り扱う</string>
-  <string name="remotekeyboard_not_connected">有効なリモートキーボード接続がありません。KDE Connect で確立してください</string>
+  <string name="remotekeyboard_not_connected">有効なリモートキーボード接続がありません。Domo で確立してください</string>
   <string name="remotekeyboard_connected">リモートキーボード接続はアクティブです</string>
   <string name="remotekeyboard_multiple_connections">複数のリモートキーボード接続があります。設定するデバイスを選択してください</string>
   <string name="open_mousepad">リモート入力</string>
@@ -241,7 +241,7 @@
   <string name="block_notification_contents">通知の内容をブロック</string>
   <string name="block_notification_images">通知の画像をブロック</string>
   <string name="pairing_title">デバイス</string>
-  <string name="pairing_description">同じネットワーク内で KDE Connect を実行しているデバイスがここに表示されます</string>
+  <string name="pairing_description">同じネットワーク内で Domo を実行しているデバイスがここに表示されます</string>
   <string name="device_rename_title">デバイス名を変更</string>
   <string name="device_rename_confirm">名前変更</string>
   <string name="refresh">更新</string>
@@ -271,7 +271,7 @@
   <string name="telephony_permission_explanation">デスクトップで通話を表示するために、電話の状態と通話履歴の権限を付与する必要があります</string>
   <string name="telephony_optional_permission_explanation">電話番号の代わりに連絡先名を見るには、端末の連絡先へのアクセスを許可する必要があります</string>
   <string name="contacts_permission_explanation">連絡先をデスクトップと共有するには、連絡先の権限を付与する必要があります</string>
-  <string name="contacts_per_device_confirmation">携帯電話に保存されている連絡先はこのデバイスにコピーされ、KDE Connect SMS App などのアプリで使用できるようになります。</string>
+  <string name="contacts_per_device_confirmation">携帯電話に保存されている連絡先はこのデバイスにコピーされ、Domo SMS App などのアプリで使用できるようになります。</string>
   <string name="select_ringtone">着信音を選択</string>
   <string name="telephony_pref_blocked_title">ブロックされた番号</string>
   <string name="mpris_coverart_description">現在のメディアのカバーアート</string>
@@ -281,7 +281,7 @@
   <string name="presenter_lock_tip">デバイスをロックして、音量キーでスライドを前/次に移動できます</string>
   <string name="add_command">コマンドを追加</string>
   <string name="addcommand_explanation">コマンドが登録されていません</string>
-  <string name="addcommand_explanation2">システム設定の KDE Connect ページで新しいコマンドを追加できます</string>
+  <string name="addcommand_explanation2">システム設定の Domo ページで新しいコマンドを追加できます</string>
   <string name="add_command_description">デスクトップから新しいコマンドを追加できます</string>
   <string name="pref_plugin_mprisreceiver">メディアプレーヤーの操作</string>
   <string name="pref_plugin_mprisreceiver_desc">他のデバイスからスマートフォンのメディアプレーヤーを操作</string>

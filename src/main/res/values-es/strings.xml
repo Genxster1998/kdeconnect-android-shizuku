@@ -58,7 +58,7 @@
   <string name="send_ping">Enviar ping</string>
   <string name="open_mpris_controls">Control multimedia</string>
   <string name="remotekeyboard_editing_only_title">Procesar teclas remotas solo al editar</string>
-  <string name="remotekeyboard_not_connected">No hay conexión activa de teclado remoto, establezca una en kdeconnect</string>
+  <string name="remotekeyboard_not_connected">No hay conexión activa de teclado remoto, establezca una en Domo</string>
   <string name="remotekeyboard_connected">Conexión de teclado remoto activa</string>
   <string name="remotekeyboard_multiple_connections">Hay más de un teclado remoto conectado, seleccione el dispositivo a configurar</string>
   <string name="open_mousepad">Entrada remota</string>
@@ -274,7 +274,7 @@
   <string name="block_notification_contents">Bloquear los contenidos de las notificaciones</string>
   <string name="block_notification_images">Bloquear las imágenes de las notificaciones</string>
   <string name="pairing_title">Dispositivos</string>
-  <string name="pairing_description">Cualquier otro dispositivo ejecutando KDE Connect en su misma red debería aparecer aquí.</string>
+  <string name="pairing_description">Cualquier otro dispositivo ejecutando Domo en su misma red debería aparecer aquí.</string>
   <string name="device_rename_title">Renombrar dispositivo</string>
   <string name="device_rename_confirm">Renombrar</string>
   <string name="refresh">Actualizar</string>
@@ -304,7 +304,7 @@
   <string name="telephony_permission_explanation">Para ver las llamadas telefónicas en el escritorio, necesita dar permisos al registro de llamadas telefónicas y al estado del teléfono</string>
   <string name="telephony_optional_permission_explanation">Para ver el nombre de un contacto en lugar de un número telefónico, necesita dar acceso a los contactos de su teléfono</string>
   <string name="contacts_permission_explanation">Para compartir sus contactos con el escritorio, necesita dar permisos de acceso a los mismos</string>
-  <string name="contacts_per_device_confirmation">Sus contactos telefónicos serán copiados a este dispositivo y así podrán ser usados por la aplicación de SMS de KDE Connect y por otras aplicaciones.</string>
+  <string name="contacts_per_device_confirmation">Sus contactos telefónicos serán copiados a este dispositivo y así podrán ser usados por la aplicación de SMS de Domo y por otras aplicaciones.</string>
   <string name="select_ringtone">Seleccionar tono</string>
   <string name="telephony_pref_blocked_title">Números bloqueados</string>
   <string name="telephony_pref_blocked_dialog_desc">No mostrar llamadas de estos números. Por favor, especifique solo un número por línea</string>
@@ -315,7 +315,7 @@
   <string name="presenter_lock_tip">Puede bloquear su dispositivo y usar las teclas de volumen para ir a la diapositiva previa/siguiente</string>
   <string name="add_command">Añadir una orden</string>
   <string name="addcommand_explanation">No hay ninguna orden registrada</string>
-  <string name="addcommand_explanation2">Puede añadir nuevas órdenes en las preferencias del sistema de KDE Connect</string>
+  <string name="addcommand_explanation2">Puede añadir nuevas órdenes en las preferencias del sistema de Domo</string>
   <string name="add_command_description">Puede añadir órdenes en su escritorio</string>
   <string name="pref_plugin_mprisreceiver">Control del reproductor de medios</string>
   <string name="pref_plugin_mprisreceiver_desc">Controle la reproducción del teléfono desde otro dispositivo</string>

@@ -166,7 +166,7 @@
   <string name="no_players_connected">Nun s\'atoparon reproductores</string>
   <string name="send_files">Unviar ficheros</string>
   <string name="pairing_title">Preseos</string>
-  <string name="pairing_description">Equí deberíen apaecer los demás preseos que tean executando KDE Connect na mesma rede.</string>
+  <string name="pairing_description">Equí deberíen apaecer los demás preseos que tean executando Domo na mesma rede.</string>
   <string name="device_rename_title">Renomáu del preséu</string>
   <string name="device_rename_confirm">Renomar</string>
   <string name="refresh">Refrescar</string>
@@ -190,7 +190,7 @@
   <string name="presenter_lock_tip">Pues bloquiar esti preséu y usar les tecles de volume pa dir a la diapositiva anterior/siguiente</string>
   <string name="add_command">Amiestu d\'un comandu</string>
   <string name="addcommand_explanation">Nun hai comandos rexistraos.</string>
-  <string name="addcommand_explanation2">Pues amestar más nos axustes de KDE Connect del ordenador</string>
+  <string name="addcommand_explanation2">Pues amestar más nos axustes de Domo del ordenador</string>
   <string name="add_command_description">Pues amestar más comandos nel ordenador</string>
   <string name="pref_plugin_mprisreceiver">Mandu pa reproductores multimedia</string>
   <string name="pref_plugin_mprisreceiver_desc">Controla los reproductores multimedia d\'esti preséu dende otru</string>

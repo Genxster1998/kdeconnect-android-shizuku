@@ -58,7 +58,7 @@
   <string name="send_ping">Odoslať ping</string>
   <string name="open_mpris_controls">Multimediálny ovládač</string>
   <string name="remotekeyboard_editing_only_title">Spracovať vzdialené klávesy iba počas upravovania</string>
-  <string name="remotekeyboard_not_connected">Nie je žiadne aktívne pripojenie k vzdialenej klávesnici. Vytvorte nejaké v aplikácii kdeconnect</string>
+  <string name="remotekeyboard_not_connected">Nie je žiadne aktívne pripojenie k vzdialenej klávesnici. Vytvorte nejaké v aplikácii Domo</string>
   <string name="remotekeyboard_connected">Pripojenie k vzdialenej klávesnici je aktívne</string>
   <string name="remotekeyboard_multiple_connections">Je dostupných viac pripojení k vzdialeným klávesniciam, vyberte zariadenie na nastavenie</string>
   <string name="open_mousepad">Vzdialený vstup</string>
@@ -290,7 +290,7 @@
   <string name="block_notification_contents">Blokovať obrázky v upozorneniach</string>
   <string name="block_notification_images">Blokovať obrázky v upozorneniach</string>
   <string name="pairing_title">Zariadenia</string>
-  <string name="pairing_description">Tu by sa mali objaviť iné zariadenie so spustenou aplikáciou KDE Connect v rovnakej sieti.</string>
+  <string name="pairing_description">Tu by sa mali objaviť iné zariadenie so spustenou aplikáciou Domo v rovnakej sieti.</string>
   <string name="device_rename_title">Premenovanie zariadenia</string>
   <string name="device_rename_confirm">Premenovať</string>
   <string name="refresh">Obnoviť</string>
@@ -320,7 +320,7 @@
   <string name="telephony_permission_explanation">Na prezeranie telefónnych hovorov z vášho počítača, musíte udeliť oprávnenie k záznamom hovorov a stavu telefónu</string>
   <string name="telephony_optional_permission_explanation">Na prezeranie mien kontaktov namiesto telefónnych čísel, musíte udeliť prístup k telefónnym kontaktom</string>
   <string name="contacts_permission_explanation">Na zdieľanie vášho adresára kontaktov s počítačom, musíte udeliť oprávnenie ku kontaktom</string>
-  <string name="contacts_per_device_confirmation">Kontakty z vášho telefónu budú skopírované do tohto zariadenia, aby ich mohla používať aplikácia KDE Connect SMS a iné aplikácie.</string>
+  <string name="contacts_per_device_confirmation">Kontakty z vášho telefónu budú skopírované do tohto zariadenia, aby ich mohla používať aplikácia Domo SMS a iné aplikácie.</string>
   <string name="select_ringtone">Vybrať zvonenie</string>
   <string name="telephony_pref_blocked_title">Blokované čísla</string>
   <string name="telephony_pref_blocked_dialog_desc">Z týchto čísel sa nebudú zobrazovať hovory. Prosím, zadajte jedno číslo na riadok</string>
@@ -331,7 +331,7 @@
   <string name="presenter_lock_tip">Môžete uzamknúť vaše zariadenie a použiť klávesy hlasitosti na prechod na predchádzajúci a nasledujúci snímok</string>
   <string name="add_command">Pridať príkaz</string>
   <string name="addcommand_explanation">Nie sú registrované žiadne príkazy</string>
-  <string name="addcommand_explanation2">Môžete pridať nové príkazy v systémových nastaveniach aplikácie KDE Connect</string>
+  <string name="addcommand_explanation2">Môžete pridať nové príkazy v systémových nastaveniach aplikácie Domo</string>
   <string name="add_command_description">Môžete pridať príkazy na počítači</string>
   <string name="pref_plugin_mprisreceiver">Multimediálny ovládač</string>
   <string name="pref_plugin_mprisreceiver_desc">Ovláda multimediálne prehrávače vášho telefónu z iného zariadenia</string>

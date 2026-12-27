@@ -39,7 +39,7 @@
   <string name="send_ping">Saada ping</string>
   <string name="open_mpris_controls">Multimeedia juhtimine</string>
   <string name="remotekeyboard_editing_only_title">Kaugklahvide käitlemine ainult redigeerimisel</string>
-  <string name="remotekeyboard_not_connected">Aktiivne kaugklaviatuuri ühendus puudub, pane see paika KDE Connectis</string>
+  <string name="remotekeyboard_not_connected">Aktiivne kaugklaviatuuri ühendus puudub, pane see paika Domois</string>
   <string name="remotekeyboard_connected">Kaugklaviatuuri ühendus on aktiivne</string>
   <string name="remotekeyboard_multiple_connections">Kaugklaviatuuri ühendusi on üle ühe, palun vali seade, mida seadistada</string>
   <string name="open_mousepad">Kaugsisestus</string>
@@ -180,7 +180,7 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Seadmed</string>
-  <string name="pairing_description">Siin näeb teisi seadmeid samas võrgus, kus töötab KDE Connect</string>
+  <string name="pairing_description">Siin näeb teisi seadmeid samas võrgus, kus töötab Domo</string>
   <string name="device_rename_title">Seadme nime muutmine</string>
   <string name="device_rename_confirm">Nime muutmine</string>
   <string name="refresh">Värskenda</string>
@@ -216,7 +216,7 @@
   <string name="presenter_lock_tip">Seade on võimalik lukku panna ning liikuda eelmisele/järgmisele slaidile helitugevuse klahvidega</string>
   <string name="add_command">Lisa käsk</string>
   <string name="addcommand_explanation">Ühtegi käsku pole registreeritud</string>
-  <string name="addcommand_explanation2">Uusi käske saab lisada Süsteemi seadistustes KDE Connecti all</string>
+  <string name="addcommand_explanation2">Uusi käske saab lisada Süsteemi seadistustes Domoi all</string>
   <string name="add_command_description">Käske saab lisada töölaual</string>
   <string name="pref_plugin_mprisreceiver">Meediafailide mängija juhtimine</string>
   <string name="pref_plugin_mprisreceiver_desc">Telefoni meediamängijate juhtimine teisest seadmest</string>

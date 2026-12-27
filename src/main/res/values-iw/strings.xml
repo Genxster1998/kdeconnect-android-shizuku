@@ -58,7 +58,7 @@
   <string name="send_ping">שליחת פינג</string>
   <string name="open_mpris_controls">בקרת מדיה</string>
   <string name="remotekeyboard_editing_only_title">השתמש במקשים מרוחקים רק בעת עריכה</string>
-  <string name="remotekeyboard_not_connected">אין מקלדת מרוחקת מופעלת, יש להפעיל אחת ב־kdeconnect</string>
+  <string name="remotekeyboard_not_connected">אין מקלדת מרוחקת מופעלת, יש להפעיל אחת ב־Domo</string>
   <string name="remotekeyboard_connected">חיבור המקדלת המרוחקת פעיל</string>
   <string name="remotekeyboard_multiple_connections">ישנן כמה מקלדות מרוחקות מחוברות, נא לבחור את המכשיר להגדרה</string>
   <string name="open_mousepad">שליטה מרחוק</string>
@@ -289,7 +289,7 @@
   <string name="block_notification_contents">חסימת תוכן התראות</string>
   <string name="block_notification_images">חסימת תמונות בהתראות</string>
   <string name="pairing_title">מכשירים</string>
-  <string name="pairing_description">מכשירים אחרים שמריצים KDE Connect ברשת הנוכחית צריכים להופיע פה.</string>
+  <string name="pairing_description">מכשירים אחרים שמריצים Domo ברשת הנוכחית צריכים להופיע פה.</string>
   <string name="device_rename_title">שינוי שם מכשיר</string>
   <string name="device_rename_confirm">שינוי שם</string>
   <string name="refresh">ריענון</string>
@@ -319,7 +319,7 @@
   <string name="telephony_permission_explanation">כדי לצפות בשיחות בשולחן העבודה צריך לתת הרשא ליומן השיחות של הטלפון ולמצב הטלפון</string>
   <string name="telephony_optional_permission_explanation">כדי לצפות בשם של איש קשר במקום מספר טלפון צריך לתת גישה לאנשי הקשר של הטלפון</string>
   <string name="contacts_permission_explanation">כדי לשתף את ספר הכתובות שלך עם שולחן העבודה, צריך להעניק הרשאה לאנשי הקשר</string>
-  <string name="contacts_per_device_confirmation">אנשי הקשר בטלפון שלך יועתקו למכשיר הזה, כדי שאפשר יהיה להשתמש בהם ביישום המסרונים של KDE Connect וביישומים אחרים.</string>
+  <string name="contacts_per_device_confirmation">אנשי הקשר בטלפון שלך יועתקו למכשיר הזה, כדי שאפשר יהיה להשתמש בהם ביישום המסרונים של Domo וביישומים אחרים.</string>
   <string name="select_ringtone">בחירת צלצול</string>
   <string name="telephony_pref_blocked_title">מספרים חסומים</string>
   <string name="telephony_pref_blocked_dialog_desc">לא להציג שיחות מהמספרים האלה. נא לציין מספר טלפון אחד בכל שורה</string>
@@ -330,7 +330,7 @@
   <string name="presenter_lock_tip">אפשר לנעול את המכשיר שלך ולהשתמש במקשי עוצמת השמע כדי לעבור לשקופית הקודמת/הבאה</string>
   <string name="add_command">הוספת פקודה</string>
   <string name="addcommand_explanation">לא נרשמו פקודות</string>
-  <string name="addcommand_explanation2">אפשר להוסיף פקודות חדשות בהגדרות המערכת של KDE Connect</string>
+  <string name="addcommand_explanation2">אפשר להוסיף פקודות חדשות בהגדרות המערכת של Domo</string>
   <string name="add_command_description">אפשר להוסיף פקודות בשולחן העבודה</string>
   <string name="pref_plugin_mprisreceiver">בקרת נגן מדיה</string>
   <string name="pref_plugin_mprisreceiver_desc">שליטה בנגני המדיה של הטלפון שלך ממכשיר אחר</string>

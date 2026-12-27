@@ -43,8 +43,8 @@ android {
         applicationId = "com.genx.domo"
         minSdk = 24
         targetSdk = 37
-        versionCode = 10301
-        versionName = "1.3.1"
+        versionCode = 10400
+        versionName = "1.4.0"
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     testOptions {

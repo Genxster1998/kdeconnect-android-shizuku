@@ -213,7 +213,7 @@
     <item>Bottom right</item>
   </string-array>
   <string name="pairing_title">Eszközök</string>
-  <string name="pairing_description">Itt kell megjelennie az Ön hálózatában lévő többi, KDE Connectet futtató eszköznek.</string>
+  <string name="pairing_description">Itt kell megjelennie az Ön hálózatában lévő többi, Domoet futtató eszköznek.</string>
   <string name="device_rename_title">Eszköz átnevezése</string>
   <string name="device_rename_confirm">Átnevezés</string>
   <string name="refresh">Frissítés</string>
@@ -249,7 +249,7 @@
   <string name="presenter_lock_tip">Zárolhatja az eszközét, és használhatja a hangerő gombokat az előző/következő diára lépéshez</string>
   <string name="add_command">Parancs hozzáadása</string>
   <string name="addcommand_explanation">Nincsenek regisztrálva parancsok</string>
-  <string name="addcommand_explanation2">A KDE Connect rendszerbeállításokban adhat hozzá új parancsokat</string>
+  <string name="addcommand_explanation2">A Domo rendszerbeállításokban adhat hozzá új parancsokat</string>
   <string name="add_command_description">A számítógépén adhat hozzá új parancsokat</string>
   <string name="pref_plugin_mprisreceiver">Médialejátszó vezérlés</string>
   <string name="pref_plugin_mprisreceiver_desc">A telefon médialejátszóinak vezérlése egy másik eszközről</string>

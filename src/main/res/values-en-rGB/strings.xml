@@ -43,7 +43,7 @@
   <string name="send_ping">Send ping</string>
   <string name="open_mpris_controls">Multimedia control</string>
   <string name="remotekeyboard_editing_only_title">Handle remote keys only when editing</string>
-  <string name="remotekeyboard_not_connected">There is no active remote keyboard connection, establish one in kdeconnect</string>
+  <string name="remotekeyboard_not_connected">There is no active remote keyboard connection, establish one in Domo</string>
   <string name="remotekeyboard_connected">Remote keyboard connection is active</string>
   <string name="remotekeyboard_multiple_connections">There is more than one remote keyboard connection, select the device to configure</string>
   <string name="open_mousepad">Remote input</string>
@@ -231,7 +231,7 @@
   <string name="block_notification_contents">Block notification contents</string>
   <string name="block_notification_images">Block notification images</string>
   <string name="pairing_title">Devices</string>
-  <string name="pairing_description">Other devices running KDE Connect in your same network should appear here.</string>
+  <string name="pairing_description">Other devices running Domo in your same network should appear here.</string>
   <string name="device_rename_title">Rename device</string>
   <string name="device_rename_confirm">Rename</string>
   <string name="refresh">Refresh</string>
@@ -261,7 +261,7 @@
   <string name="telephony_permission_explanation">To see phone calls on the desktop you need to give permission to phone call logs and phone state</string>
   <string name="telephony_optional_permission_explanation">To see a contact name instead of a phone number you need to give access to the phone\'s contacts</string>
   <string name="contacts_permission_explanation">To share your contacts book with the desktop, you need to give contacts permission</string>
-  <string name="contacts_per_device_confirmation">Your phone contacts will be copied over to this device, so they can be used by the KDE Connect SMS app and other apps.</string>
+  <string name="contacts_per_device_confirmation">Your phone contacts will be copied over to this device, so they can be used by the Domo SMS app and other apps.</string>
   <string name="select_ringtone">Select a ringtone</string>
   <string name="telephony_pref_blocked_title">Blocked numbers</string>
   <string name="mpris_coverart_description">Cover art of current media</string>
@@ -271,7 +271,7 @@
   <string name="presenter_lock_tip">You can lock your device and use the volume keys to go to the previous/next slide</string>
   <string name="add_command">Add a command</string>
   <string name="addcommand_explanation">There are no commands registered</string>
-  <string name="addcommand_explanation2">You can add new commands in the KDE Connect System Settings</string>
+  <string name="addcommand_explanation2">You can add new commands in the Domo System Settings</string>
   <string name="add_command_description">You can add commands on the desktop</string>
   <string name="pref_plugin_mprisreceiver">Media Player Control</string>
   <string name="pref_plugin_mprisreceiver_desc">Control your phone\'s media players from another device</string>

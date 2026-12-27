@@ -58,7 +58,7 @@
   <string name="send_ping">傳送 Ping 測試封包</string>
   <string name="open_mpris_controls">多媒體控制</string>
   <string name="remotekeyboard_editing_only_title">僅在編輯時處理遠端按鍵</string>
-  <string name="remotekeyboard_not_connected">沒有作用中的遠端鍵盤連線，請在 KDE Connect 中建立一個</string>
+  <string name="remotekeyboard_not_connected">沒有作用中的遠端鍵盤連線，請在 Domo 中建立一個</string>
   <string name="remotekeyboard_connected">遠端鍵盤連線已啟用</string>
   <string name="remotekeyboard_multiple_connections">遠端鍵盤連線有多個，請選擇裝置進行設定</string>
   <string name="open_mousepad">遠端輸入</string>
@@ -294,7 +294,7 @@
   <string name="telephony_permission_explanation">要在電腦上查看手機通話，您必須給予電話通話紀錄和電話狀態的權限</string>
   <string name="telephony_optional_permission_explanation">要查看聯絡人姓名而不是電話號碼，您必須給予存取手機聯絡人的權限</string>
   <string name="contacts_permission_explanation">為了要與電腦分享您的通訊錄，您必須給予「聯絡人」的權限</string>
-  <string name="contacts_per_device_confirmation">您的電話通訊錄將會被複製到這個裝置，讓它們能夠被 KDE Connect 的簡訊應用程式和其他應用程式使用。</string>
+  <string name="contacts_per_device_confirmation">您的電話通訊錄將會被複製到這個裝置，讓它們能夠被 Domo 的簡訊應用程式和其他應用程式使用。</string>
   <string name="select_ringtone">選擇一個鈴聲</string>
   <string name="telephony_pref_blocked_title">封鎖的號碼</string>
   <string name="mpris_coverart_description">目前媒體的專輯封面</string>
