@@ -260,6 +260,8 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
         np["isClearable"] = statusBarNotification.isClearable
         np["appName"] = appNameLookup(context, packageName)
         np["package"] = packageName
+        // Only Domo knows this one, too. It looks for login codes by it.
+        np["appKind"] = AppKind.of(context, packageName, isConversation).id
         np["time"] = statusBarNotification.postTime.toString()
         np["silent"] = silent || (isUpdate && onlyAlertOnce)
 
