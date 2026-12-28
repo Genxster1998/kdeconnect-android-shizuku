@@ -156,11 +156,9 @@ class RunCommandPlugin : Plugin() {
             val stdErr = np.getStringList("stderr") ?: emptyList()
             val id = np.getInt("id")
             for (line in stdOut) {
-                Log.d("STDOUT", "Line:$line")
                 output.add(RunCommandOutput(RunCommandStatus.STDOUT, line, id))
             }
             for (line in stdErr) {
-                Log.d("STDERR", "Line:$line")
                 output.add(RunCommandOutput(RunCommandStatus.STDERR, line, id))
             }
 

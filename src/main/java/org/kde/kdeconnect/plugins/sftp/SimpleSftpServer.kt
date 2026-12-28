@@ -117,8 +117,8 @@ internal class SimpleSftpServer {
                             MediaStoreHelper.indexFile(context, uri)
                             uri
                         }.fold(
-                            onSuccess = { Log.i(TAG, "Notified media store: $path, $it") },
-                            onFailure = { Log.w(TAG, "Failed to notify media store: $path", it) }
+                            onSuccess = { Log.i(TAG, "Notified media store") },
+                            onFailure = { Log.w(TAG, "Failed to notify media store: ${it.javaClass.simpleName}") }
                         )
                     }
 

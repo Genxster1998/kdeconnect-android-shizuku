@@ -177,7 +177,6 @@ class SharePlugin : Plugin() {
 
     private fun receiveUrl(np: NetworkPacket) {
         val url = np.getString("url")
-        Log.i(TAG, "hasUrl: $url")
         val browserIntent = Intent(Intent.ACTION_VIEW, url.toUri())
         browserIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         startActivityFromBackgroundOrCreateNotification(context, browserIntent, url)

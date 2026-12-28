@@ -75,7 +75,7 @@ object SmsMmsUtils {
             return null
         } else {
             // Pick an arbitrary phone number
-            Log.w(SENDING_MESSAGE, "Unable to determine correct outgoing address for sub ID $subscriptionID. Using ${allPhoneNumbers[0]}")
+            Log.w(SENDING_MESSAGE, "Unable to determine correct outgoing address for sub ID $subscriptionID. Using the first one")
             return allPhoneNumbers[0]
         }
     }

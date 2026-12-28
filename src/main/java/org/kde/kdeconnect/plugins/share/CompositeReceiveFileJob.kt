@@ -223,10 +223,10 @@ class CompositeReceiveFileJob(device: Device, onFinished: (ShareJob) -> Unit)
         } catch (e: Exception) {
             isRunning = false
             if (isCancelled) {
-                Log.d("SharePlugin", "Cancelled receiving file $currentFileName", e)
+                Log.d("SharePlugin", "Cancelled receiving a file", e)
                 receiveNotification.cancel()
             } else {
-                Log.e("SharePlugin", "Error receiving file $currentFileName", e)
+                Log.e("SharePlugin", "Error receiving a file", e)
                 synchronized(lock) {
                     val failedFiles = totalNumFiles - numFilesReceived
                     receiveNotification.setFailed(device.context.resources.getQuantityString(R.plurals.received_files_fail_title, failedFiles, device.name, failedFiles, totalNumFiles))
