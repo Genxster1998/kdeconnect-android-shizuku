@@ -35,6 +35,7 @@ import android.service.notification.NotificationListenerService
 import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import org.kde.kdeconnect.plugins.hotspot.Hotspot
 import org.kde.kdeconnect.plugins.notifications.NotificationReceiver
 
 /**
@@ -45,6 +46,7 @@ internal class PhoneTiles(private val context: Context) {
 
     private val handler = Handler(Looper.getMainLooper())
     private var onChange: (() -> Unit)? = null
+    private val hotspot by lazy { Hotspot.of(context) }
 
     // How they are
 
@@ -75,6 +77,7 @@ internal class PhoneTiles(private val context: Context) {
         }
         if (sdk >= Build.VERSION_CODES.R) {
             if (has(PackageManager.FEATURE_WIFI)) tell("wifi") { context.getSystemService<WifiManager>()?.isWifiEnabled }
+            if (has(PackageManager.FEATURE_WIFI)) tell(HOTSPOT) { Hotspot.isOn(context) }
             tell("airplane") { global(Settings.Global.AIRPLANE_MODE_ON) }
         }
         if (sdk >= Build.VERSION_CODES.TIRAMISU && has(PackageManager.FEATURE_BLUETOOTH)) {
@@ -130,6 +133,7 @@ internal class PhoneTiles(private val context: Context) {
         this.onChange = onChange
         val filter = IntentFilter().apply {
             addAction(WifiManager.WIFI_STATE_CHANGED_ACTION)
+            addAction(Hotspot.ACTION_CHANGED)
             addAction(Intent.ACTION_AIRPLANE_MODE_CHANGED)
             addAction(NfcAdapter.ACTION_ADAPTER_STATE_CHANGED)
             addAction(NotificationManager.ACTION_INTERRUPTION_FILTER_CHANGED)
@@ -208,6 +212,8 @@ internal class PhoneTiles(private val context: Context) {
      */
     fun set(tile: String, isOn: Boolean, run: ((String) -> Int)?): Boolean {
         if (tile == FLASHLIGHT) return light != null && shine(isOn)
+        // No command does this one in every version.
+        if (tile == HOTSPOT) return run != null && hotspot.set(isOn) && becomes(tile, isOn)
         val ways = commands(tile, isOn, Build.VERSION.SDK_INT)
         // Radios may miss it while they're busy with another change.
         if (run != null && ways.isNotEmpty() && (ways + ways.last()).any { command -> run(command) == 0 && becomes(tile, isOn) }) return true
@@ -244,6 +250,7 @@ internal class PhoneTiles(private val context: Context) {
 
         const val FLASHLIGHT = "flashlight"
         const val DND = "dnd"
+        const val HOTSPOT = "hotspot"
 
         /**
          * The quickest first. "svc" and "settings" exist everywhere, but the former starts a Java

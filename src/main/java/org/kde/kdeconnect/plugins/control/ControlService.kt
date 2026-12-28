@@ -6,11 +6,13 @@
 package org.kde.kdeconnect.plugins.control
 
 import android.annotation.SuppressLint
+import android.os.Build
 import android.os.Bundle
 import android.os.IBinder
 import android.os.ParcelFileDescriptor
 import android.util.Log
 import android.view.KeyEvent
+import org.kde.kdeconnect.plugins.hotspot.HotspotSwitch
 import java.io.IOException
 import kotlin.concurrent.thread
 import kotlin.system.exitProcess
@@ -66,6 +68,13 @@ class ControlService : IControlService.Stub() {
         Class.forName("android.view.IWindowManager")
             .getMethod("lockNow", Bundle::class.java).invoke(windowManager, null)
     }
+
+    /** Null before Android 11. */
+    private val hotspot by lazy { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) HotspotSwitch() else null }
+
+    override fun setHotspot(isOn: Boolean): Boolean = hotspot?.set(isOn) ?: false
+
+    override fun hotspotAccess(): Array<String>? = hotspot?.access()
 
     override fun destroy() {
         exitProcess(0)

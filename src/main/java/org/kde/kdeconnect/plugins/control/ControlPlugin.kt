@@ -252,6 +252,10 @@ class ControlPlugin : Plugin() {
         private const val KEY_ALLOWED = "control_allowed"
         private const val KEY_REFUSED = "control_refused"
 
+        /** Also for a computer that isn't connected. */
+        internal fun isAllowed(context: Context, deviceId: String): Boolean =
+            context.getSharedPreferences("${deviceId}_${getPluginKey(ControlPlugin::class.java)}_preferences", Context.MODE_PRIVATE).getBoolean(KEY_ALLOWED, false)
+
         /** For a computer that isn't connected right now, too. */
         internal fun answer(preferences: SharedPreferences, action: String) = preferences.edit {
             putBoolean(KEY_ALLOWED, action == ACTION_ALLOW)

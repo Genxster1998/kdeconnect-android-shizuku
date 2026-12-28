@@ -14,6 +14,10 @@ paired and allowed things once. Remove the other one afterwards, or computers se
 ## What it adds to KDE Connect
 
 - The list of installed apps, with names and icons, kept up to date (`AppListPlugin`).
+- Instant hotspot (`HotspotPlugin`): the computer turns on the hotspot and joins it, through Shizuku.
+  Without a common network it calls over Bluetooth with numbers that both agreed on before and that
+  count once, and the phone listens only while the computer is away. The idea is from Gossip, the
+  code isn't.
 - Photos and videos to look through on the computer (`PhotosPlugin`): the list, small pictures of
   what's on its screen, one as large as the screen when it's opened, and pieces of a video while it
   plays. A whole file only goes out to be saved.

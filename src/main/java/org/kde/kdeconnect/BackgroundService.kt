@@ -34,6 +34,7 @@ import org.kde.kdeconnect.backends.lan.LanLinkProvider
 import org.kde.kdeconnect.helpers.NotificationHelper
 import org.kde.kdeconnect.plugins.clipboard.ClipboardFloatingActivity
 import org.kde.kdeconnect.plugins.clipboard.ClipboardPlugin
+import org.kde.kdeconnect.plugins.hotspot.HotspotCalls
 import org.kde.kdeconnect.plugins.runcommand.RunCommandActivity
 import org.kde.kdeconnect.plugins.runcommand.RunCommandPlugin
 import org.kde.kdeconnect.plugins.share.SendFileActivity
@@ -137,6 +138,7 @@ class BackgroundService : Service() {
             linkProvider.onStart()
         }
         initialized = true
+        HotspotCalls.instance(this).start()
     }
 
     fun changePersistentNotificationVisibility(visible: Boolean) {

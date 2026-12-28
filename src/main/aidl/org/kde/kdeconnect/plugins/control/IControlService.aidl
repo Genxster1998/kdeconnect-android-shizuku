@@ -11,6 +11,9 @@ interface IControlService {
     void press(int key) = 4;
     // Turns the screen off and locks the phone. Whether that went well.
     boolean lock() = 5;
+    // What HotspotSwitch does.
+    boolean setHotspot(boolean isOn) = 6;
+    @nullable String[] hotspotAccess() = 7;
     // This number is the one that Shizuku ends the service with.
     void destroy() = 16777114;
 }
