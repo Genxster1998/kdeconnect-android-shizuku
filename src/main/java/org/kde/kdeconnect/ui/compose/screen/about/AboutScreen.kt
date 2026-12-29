@@ -166,6 +166,12 @@ private fun AppInfoCard(
                 )
             }
         }
+        Text(
+            text = stringResource(R.string.domo_unofficial_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+        )
     }
 }
 
