@@ -70,6 +70,29 @@ class ClipboardPluginTest {
         preferences.edit().clear().apply()
     }
 
+    @Test
+    fun testSendsAnImageOnlyOnceToEachDevice() {
+        val file = java.io.File.createTempFile("image", ".png").apply { writeBytes(ByteArray(100_000)) }
+        every { device.supportsPacketType(any()) } returns true
+        every { clipboardListener.currentFile } returns ClipboardListener.ClipboardFile(file, "image.png", "image/png", file.length())
+
+        clipboardPlugin.sendConnectPacket()
+        // The connection broke in the middle.
+        packet!!.payload!!.inputStream!!.read(ByteArray(1000))
+        packet = null
+        clipboardPlugin.sendConnectPacket()
+        Assert.assertEquals(100_000, packet!!.payload!!.inputStream!!.readBytes().size)
+        packet = null
+        clipboardPlugin.sendConnectPacket()
+        Assert.assertNull(packet)
+
+        // Another device hasn't got it yet.
+        every { device.deviceId } returns "otherDevice"
+        clipboardPlugin.sendConnectPacket()
+        Assert.assertNotNull(packet)
+        file.delete()
+    }
+
     // REMOTE -> LOCAL
 
     @Test

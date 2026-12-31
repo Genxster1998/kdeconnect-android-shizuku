@@ -28,10 +28,12 @@ import org.kde.kdeconnect.plugins.clipboard.ClipboardListener.ClipboardObserver
 import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
 import java.io.File
+import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
 @LoadablePlugin
@@ -156,15 +158,22 @@ class ClipboardPlugin : Plugin() {
 
         val packet = NetworkPacket(PACKET_TYPE_CLIPBOARD_FILE).apply {
             this["filename"] = file.displayName
-            // Let the peer drop a stale resend (this runs again on every
+            // Let the peer drop a stale resend (this may run again on a
             // reconnect) instead of clobbering newer clipboard content.
             this["timestamp"] = ClipboardListener.instance(context).updateTimestamp
-            payload = NetworkPacket.Payload(file.file.inputStream(), file.size)
+            val deviceId = device.deviceId
+            payload = NetworkPacket.Payload(object : FilterInputStream(file.file.inputStream()) {
+                override fun read(buffer: ByteArray, offset: Int, length: Int): Int = super.read(buffer, offset, length).also {
+                    // Only read to its end once everything before that was sent.
+                    if (it < 0) shared[deviceId] = file.file
+                }
+            }, file.size)
         }
         device.sendPacket(packet)
     }
 
-    private fun sendConnectPacket() {
+    @VisibleForTesting
+    internal fun sendConnectPacket() {
         val listener = ClipboardListener.instance(context)
         val file = listener.currentFile
         if (file != null) {
@@ -176,7 +185,8 @@ class ClipboardPlugin : Plugin() {
             ) {
                 return
             }
-            propagateClipboardFile(file)
+            // Connections come and go, and it may be large.
+            if (shared[device.deviceId] != file.file) propagateClipboardFile(file)
             return
         }
 
@@ -326,6 +336,7 @@ class ClipboardPlugin : Plugin() {
             }
 
             val receivedFile = target
+            shared[device.deviceId] = receivedFile
             mainHandler.post {
                 ClipboardListener.instance(context).setFile(receivedFile, mimeType)
             }
@@ -394,6 +405,9 @@ class ClipboardPlugin : Plugin() {
     }
 
     companion object {
+        /** The last file that each device has got from here, or sent. */
+        private val shared = ConcurrentHashMap<String, File>()
+
         private const val TAG = "ClipboardPlugin"
 
         /**

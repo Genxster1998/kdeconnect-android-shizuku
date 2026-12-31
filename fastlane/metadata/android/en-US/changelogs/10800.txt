@@ -1,0 +1,3 @@
+- Experimental: stay connected to your Mac over Bluetooth when there's no network. Needs Domo 2.8 on the Mac, and Android 10
+- What was copied on the Mac while the phone was locked is there after unlocking
+- A copied picture is no longer sent again each time the phone connects
