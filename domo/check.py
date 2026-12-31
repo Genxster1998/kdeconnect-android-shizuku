@@ -70,6 +70,7 @@ def ok(what):
 
 
 class Computer:
+    title = "Check"
     INCOMING = ["kdeconnect.callcontrol", "kdeconnect.lock", "kdeconnect.telephony", "kdeconnect.clipboard",
                 "kdeconnect.clipboard.connect", "kdeconnect.domo.apps", "kdeconnect.domo.control",
                 "kdeconnect.domo.tiles"]
@@ -93,7 +94,7 @@ class Computer:
         head = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n"
         files = {
             "trusted_devices": f'{head}<boolean name="{self.id}" value="true" />\n</map>\n',
-            self.id: f'{head}<string name="certificate">{certificate}</string>\n<string name="deviceName">Check</string>\n'
+            self.id: f'{head}<string name="certificate">{certificate}</string>\n<string name="deviceName">{self.title}</string>\n'
                      f'<string name="deviceType">laptop</string>\n<int name="protocolVersion" value="8" />\n</map>\n',
         }
         place = f"/data/data/{APP}/shared_prefs"
@@ -111,7 +112,7 @@ class Computer:
 
     def connect(self, incoming=INCOMING, outgoing=OUTGOING, within=90):
         self.disconnect()
-        identity = {"deviceId": self.id, "deviceName": "Check", "deviceType": "laptop", "protocolVersion": 8,
+        identity = {"deviceId": self.id, "deviceName": self.title, "deviceType": "laptop", "protocolVersion": 8,
                     "incomingCapabilities": incoming, "outgoingCapabilities": outgoing, "tcpPort": 1716}
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         context.load_cert_chain(self.certificate, self.key)

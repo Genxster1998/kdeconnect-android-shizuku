@@ -1,21 +1,14 @@
-KDE Connect, iş akışınızı aygıtlar arasında tümleştirmek için bir dizi özellik sağlar:
+Domo, Android telefonunuzu yerel ağ veya VPN üzerinden Mac'inize bağlar. Hesap yok, arada sunucu yok.
 
-- Aygıtlarınız arasında dosyalar paylaşın.
-- Telefonunuzdaki dosyalara bilgisayarınızdan, kablolar olmadan erişin.
-- Paylaşılan pano: Aygıtlarınız arasında kopyalayıp yapıştırın.
-- Bilgisayarınıza gelen aramalar ve SMS iletileri için bildirimler alın.
-- Sanal dokunmatik yüzey: Telefon ekranınızı bilgisayarınızın dokunmatik yüzeyi olarak kullanın.
-- Bildirim eşzamanlaması: Android bildirimlerinizi masaüstünden okuyun.
-- Çoklu ortam uzaktan kumandası: Telefonunuzu Linux ortam oynatıcıları için uzaktan kumanda olarak kullanın.
-- WiFi bağlantısı: USB kablosu veya Bluetooth gerekmez.
-- Uçtan uca TLS şifrelemesi: Bilgileriniz güvende.
+- Bildirimler, mesajlar ve aramalar Mac'te, yanıtlama ile
+- İki yönde dosya ve fotoğraf aktarımı
+- Ortak pano, arka planda da
+- Telefonun ekranı ve kendi pencerelerinde uygulamaları
+- Hızlı ayarlar, medya denetimi, telefonu çaldırma ve kilitleme
+- Mac'ten açılan anında erişim noktası
 
-Bu uygulamanın çalışması için bilgisayarınıza KDE Connect’i kurmanız ve güncel özelliklerin çalışması için masaüstü sürümünü Android sürümüyle güncel tutmanız gerekeceğini lütfen unutmayın.
+Mac'te de özgür yazılım olan Domo gerekir: https://github.com/Genxster1998/D0M0. KDE Connect'in kendi özellikleri diğer bilgisayarlardaki KDE Connect ve GSConnect ile de çalışır.
 
-Hassas izin bilgileri:
-* Erişilebilirlik izni: Uzaktan Giriş özelliğini kullanıyorsanız Android telefonunuzu denetlemek üzere başka bir aygıttan giriş almak için gereklidir.
-* Arka planda konum izni: Güvenilir Ağlar özelliğini kullanıyorsanız hangi Wi-Fi ağına bağlı olduğunuzu bilmek için gereklidir.
+Shizuku isteğe bağlıdır. Arka planda pano, hızlı ayarlar, anında erişim noktası ve adb olmadan ekran için gereklidir.
 
-KDE Connect, KDE'ye veya herhangi bir üçüncü tarafa asla herhangi bir bilgi göndermez. KDE Connect, verileri bir aygıttan diğerine doğrudan yerel ağı kullanarak gönderir, asla interneti kullanmaz ve uçtan uca şifrelemeden yararlanır.
-
-Bu uygulama, açık kaynaklı bir projenin parçasıdır ve ona katkıda bulunan tüm insanlar sayesinde var olur. Kaynak kodunu almak için web sitesini ziyaret edin.
+Bu, Android için KDE Connect'in resmî olmayan bir çatallamasıdır. KDE ile bağlantılı değildir, KDE tarafından onaylanmaz veya desteklenmez.

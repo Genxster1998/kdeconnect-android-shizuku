@@ -1,22 +1,14 @@
-KDE Connect tarjoaa joukon ominaisuuksia työvuon eheyttämiseksi laitteiden välillä:
+Domo yhdistää Android-puhelimesi Maciin lähiverkon tai VPN:n kautta. Ilman tiliä ja ilman välissä olevaa palvelinta.
 
-– Tiedostojen siirto laitteesta toiseen.
-– Pääsy puhelimen tiedostoihin tietokoneelta kaapeleitta.
-– Jaettu leikepöytä: kopioi ja liitä laitteelta toiselle.
-– Ilmoitukset saapuvista puheluista ja tekstiviesteistä tietokoneellesi.
-– Jaa tiedostoja ja verkko-osoitteita tietokoneeseesi mistä sovelluksesta vain.
-– Näyttönäppäimistö: käytä puhelimen näyttöä tietokoneesi osoitinlaitteena.
-– Ilmoitusten tahdistus: lue Android-ilmoitukset ja vastaa viesteihin työpöydältä.
-– Multimedian etähallinta: käytä puhelinta Linux-mediasoitinten kaukosäätimenä.
-– Langaton verkkoyhteys: USB-johtoa tai Bluetoothia ei tarvita.
-– TLS-salaus päästä päähän: tietosi ovat turvassa.
+- Ilmoitukset, viestit ja puhelut Macissa, myös vastaaminen
+- Tiedostot ja kuvat molempiin suuntiin
+- Yhteinen leikepöytä, myös taustalla
+- Puhelimen näyttö ja sovellukset omissa ikkunoissaan
+- Pika-asetukset, median ohjaus, puhelimen soittaminen ja lukitseminen
+- Pikayhteyspiste, joka käynnistyy Macista
 
-Huomaa, että jotta sovellus kaikkine ominaisuuksineen toimisi, KDE Connect tulee asentaa tietokoneeseen ja pitää ajan tasalla Android-version kanssa.
+Myös Mac tarvitsee Domon, joka on vapaa ohjelmisto: https://github.com/Genxster1998/D0M0. KDE Connectin omat ominaisuudet toimivat myös KDE Connectin ja GSConnectin kanssa muissa tietokoneissa.
 
-Tietoa arkaluontoisista käyttöoikeuksista:
-– Saavutettavuuskäyttöoikeus: vaaditaan, jotta toisen laitteen syötteellä voisi hallita Android-puhelinta (jos käytetään etäsyöttöominaisuutta).
-– Sijaintitiedon käyttöoikeus taustalla: vaaditaan, jotta tiedetään, mihin verkkoon on yhdistetty (jos käytetään luotettujen verkkojen ominaisuutta).
+Shizuku on valinnainen. Sitä tarvitaan taustalla toimivaan leikepöytään, pika-asetuksiin, pikayhteyspisteeseen ja näyttöön ilman adb:tä.
 
-KDE Connect ei koskaan lähetä tietoa KDE:lle tai kolmansille osapuolille. Tieto lähetetään suoraan laitteesta toiseen paikallisverkossa, ei koskaan internetissä, ja käytössä on salaus päästä päähän.
-
-Sovellus on avoimen lähdekoodin projekti ja on olemassa sitä avustaneiden ihmisten ansiosta. Lähdekoodin saat noudettua kotisivulta.
+Tämä on KDE Connectin Android-version epävirallinen haarauma. Se ei liity KDE:hen, eikä KDE hyväksy tai tue sitä.

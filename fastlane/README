@@ -1,7 +1,7 @@
-To upload translations to the Play Store, run from the root of the repo:
+What app stores show about Domo for Android, in the folders that fastlane and
+F-Droid know. F-Droid reads them from here for each release.
 
-```
-fastlane supply --skip_upload_screenshots --skip_upload_images --skip_upload_changelogs --json-key <path to the json key file>
-```
-
-F-Droid reads them directly from this directory for each release tag, so no action is needed.
+- Texts: metadata/android/<language>
+- Changes: metadata/android/en-US/changelogs/<versionCode>.txt, one for each release
+- Pictures: metadata/android/en-US/images. .github/workflows/pictures.yml takes
+  the phone's, with made-up content.

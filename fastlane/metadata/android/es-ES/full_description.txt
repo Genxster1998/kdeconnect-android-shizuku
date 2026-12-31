@@ -1,21 +1,14 @@
-KDE Connect proporciona una serie de funcionalidades para integrar tus flujos de trabajo entre distintos dispositivos:
+Domo conecta tu teléfono Android con tu Mac, por la red local o una VPN. Sin cuenta y sin servidores de por medio.
 
-- Transferir archivos entre dispositivos.
-- Acceder a archivos en tu teléfono desde tu equipo, sin cables.
-- Portapapeles compartido: copia y pega entre tus dispositivos.
-- Recibe notificaciones de llamadas entrantes y mensajes en tu equipo.
-- Panel táctil virtual: Usa la pantalla de tu teléfono como panel táctil de tu equipo.
-- Sincronización de notificaciones: Accede a las notificaciones de tu teléfono desde tu equipo y responde mensajes .
-- Control remoto multimedia: Usa tu teléfono como mando a distancia de tus reproductores multimedia Linux.
-- Conexión WiFi: no se necesitan cables USB o Bluetooth.
-- Cifrado TLS extremo a extremo: tu información está a salvo.
+- Notificaciones, mensajes y llamadas en el Mac, con respuestas
+- Archivos y fotos en ambos sentidos
+- Portapapeles compartido, también en segundo plano
+- La pantalla del teléfono, y sus aplicaciones en ventanas propias
+- Ajustes rápidos, control multimedia, hacer sonar y bloquear el teléfono
+- Punto de acceso instantáneo, activado desde el Mac
 
-Ten en cuenta que necesitas tener instalado KDE en tu equipo para que esta aplicación funcione, y mantener la versión de escritorio actualizada con la versión de Android para tener acceso a las nuevas funcionalidades.
+El Mac también necesita Domo, que es software libre: https://github.com/Genxster1998/D0M0. Las funciones de KDE Connect también sirven con KDE Connect y GSConnect en otros ordenadores.
 
-Información de permisos: 
-* Permisos de acceso: Necesarios para recibir entradas desde otro dispositivo para controlar su dispositivo Android, si usa la funcionalidad de entrada remota.
-* Permisos de localización en segundo plano: Necesarios para saber a que red WiFi está conectado, si usa la funcionalidad de redes confiables.
+Shizuku es opcional. Hace falta para el portapapeles en segundo plano, los ajustes rápidos, el punto de acceso instantáneo y la pantalla sin adb.
 
-KDE Connect nunca envía ninguna información a KDE o a terceros. KDE Connect envía datos de un dispositivo a otro usando directamente la red local, nunca a través de internet, y usando cifrado extremo a extremo.
-
-Esta aplicación es parte de un proyecto de código abierto y existe gracias a toda gente que ha contribuido a ella. Visita la página web para acceder al código fuente.
+Esta es una bifurcación no oficial de KDE Connect para Android. No está afiliada a KDE ni cuenta con su aprobación o soporte.

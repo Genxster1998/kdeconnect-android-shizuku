@@ -1,21 +1,14 @@
-«KDE Connect»ek zure lan-fluxua gailuen artean bateratzeko ezaugarri multzo bat eskaintzen du:
+Domok zure Android telefonoa Mac-arekin konektatzen du, sare lokalaren edo VPN baten bidez. Konturik gabe eta tarteko zerbitzaririk gabe.
 
-- Zure gailuen arteko fitxategi transferentziak.
-- Atzitu zure telefonoko fitxategiak zure ordenagailutik, haririk gabe.
-- Arbela partekatua: Gailu batetik bestera kopiatu eta itsatsi.
-- Jaso zure ordenagailuan sarrerako deien eta mezuen jakinarazpenak.
-- Alegiazko ukimen-sagua: Erabili zure telefonoaren pantaila zure ordenagailuaren ukimen-sagu gisa.
-- Jakinarazpenak sinkronizatzea: Atzitu zure telefonoko jakinarazpenak zure ordenagailutik eta erantzun mezuei.
-- Multimediaren urrutiko agintea: Erabili zure telefonoa Linuxeko euskarri jotzaileen urrutiko aginte gisa.
-- Wi-Fi konexioa: Ez da USB kablerik edo bluetooth-ik behar.
-- Muturren arteko TLS zifratzea: Zure informazioa seguru dago.
+- Jakinarazpenak, mezuak eta deiak Mac-ean, erantzunekin
+- Fitxategiak eta argazkiak, bi noranzkoetan
+- Arbel partekatua, atzeko planoan ere bai
+- Telefonoaren pantaila, eta aplikazioak beren leihoetan
+- Ezarpen azkarrak, multimedia-kontrola, telefonoa jotzea eta blokeatzea
+- Berehalako wifi-gunea, Mac-etik aktibatuta
 
-Kontuan izan, aplikazio hau ibil dadin KDE Connect zure ordenagailuan instalatu beharko duzula, eta mahaigaineko bertsioa Androideko bertsioarekin eguneratuta mantendu beharko duzula ezaugarri berrienak ibil daitezen.
+Mac-ak ere Domo behar du, software librea dena: https://github.com/Genxster1998/D0M0. KDE Connect-en eginbideek beste ordenagailuetako KDE Connect eta GSConnect-ekin ere funtzionatzen dute.
 
-Babes bereziko baimenei buruzko informazioa:
-* Irisgarritasun baimena: Beharrezkoa zure Android telefonoa kontrolatzeko beste gailu baten sarrera jasotzeko, urrutiko sarrera ezaugarria erabiltzen baduzu.
-* Atzeko planoko kokapen baimena: Beharrezkoa zein Wi-Fi sarera konektatuta zauden jakiteko, Konfiantzazko sareen ezaugarria erabiltzen baduzu.
+Shizuku aukerakoa da. Atzeko planoko arbelerako, ezarpen azkarretarako, berehalako wifi-gunerako eta adb gabeko pantailarako behar da.
 
-«KDE Connect»ek ez dio sekula KDEri edo beste inori informaziorik bidaltzen. «KDE Connect»ek datuak gailu batetik beste batera zuzenean bidaltzen ditu sare lokala erabiliz, sekula ez Internet bidez, eta betiere muturren artean zifratuta.
-
-Aplikazio hau sorburu irekiko proiektu baten zati da, eta horretan lagundu duten lagun guztiei esker existitzen da. Bisitatu webgunea sorburu-kodea hartzeko.
+Hau Androiderako KDE Connect-en adarkatze ez-ofiziala da. Ez dago KDErekin lotuta, eta KDEk ez du ez onartzen ez laguntzarik ematen.

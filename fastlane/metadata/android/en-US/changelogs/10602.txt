@@ -1,0 +1,6 @@
+The first public version of Domo for Android.
+
+- The phone's screen and apps on the Mac, through Shizuku or adb
+- Clipboard in the background, with pictures too
+- Photos, quick settings, calls and locking from the Mac
+- Instant hotspot, also over Bluetooth

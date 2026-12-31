@@ -1,0 +1,1 @@
+- About says that this is an unofficial fork of KDE Connect

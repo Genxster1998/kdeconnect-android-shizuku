@@ -1,0 +1,14 @@
+Domo 透過區域網路或 VPN 將 Android 手機與 Mac 相連。不需要帳號，中間也沒有伺服器。
+
+- 在 Mac 上查看通知、訊息和來電，並可回覆
+- 雙向傳輸檔案和照片
+- 共用剪貼簿，在背景也可使用
+- 顯示手機螢幕，並在獨立的視窗中開啟應用程式
+- 快速設定、媒體控制、讓手機響鈴和鎖定手機
+- 從 Mac 開啟的即時熱點
+
+Mac 上也需要安裝 Domo，它是自由軟體：https://github.com/Genxster1998/D0M0 。KDE Connect 本身的功能也可與其他電腦上的 KDE Connect 和 GSConnect 搭配使用。
+
+Shizuku 是選用的。背景剪貼簿、快速設定、即時熱點以及不用 adb 顯示螢幕需要它。
+
+這是 KDE Connect Android 版的非官方分支，與 KDE 沒有關聯，也未獲得 KDE 的認可或支援。

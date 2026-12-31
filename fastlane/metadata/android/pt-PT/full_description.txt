@@ -1,11 +1,14 @@
-O KDE Connect oferece um conjunto de funcionalidades para integrar os seus procedimentos com os dispositivos:
-- Área de transferência partilhada: copiar e colar entre os seus dispositivos.
-- Partilhar ficheiros e URL's para o seu computador a partir de qualquer aplicação.
-- Obter notificações para as chamadas e mensagens SMS recebidas no seu PC.
-- Rato por toque virtual: Use o ecrã do seu telefone como o rato do seu computador.
-- Sincronização das notificações: Leia as notificações do seu Android no ambiente de trabalho.
-- Comando à distância multimédia: Use o seu telefone como um comando para leitores multimédia do Linux.
-- Ligação WiFi: sem necessitar de um cabo USB ou de Bluetooth.
-- Encriptação TLS ponto-a-ponto: a sua informação está segura.
-Lembre-se que terá de instalar o KDE Connect no seu computador para esta aplicação funcionar, e manter a versão no computador actualizada com a versão do Android para as últimas funcionalidades resultarem.
-Esta aplicação faz parte de um projecto de código aberto e existe graças a todas as pessoas que contribuíram para elas. Visite a página Web para capturar o código-fonte.
+O Domo liga o seu telemóvel Android ao Mac, pela rede local ou por uma VPN. Sem conta e sem servidores pelo meio.
+
+- Notificações, mensagens e chamadas no Mac, com respostas
+- Ficheiros e fotografias nos dois sentidos
+- Área de transferência partilhada, também em segundo plano
+- O ecrã do telemóvel, e as suas aplicações em janelas próprias
+- Definições rápidas, controlo multimédia, tocar e bloquear o telemóvel
+- Ponto de acesso instantâneo, ligado a partir do Mac
+
+O Mac também precisa do Domo, que é software livre: https://github.com/Genxster1998/D0M0. As funções do KDE Connect também funcionam com o KDE Connect e o GSConnect noutros computadores.
+
+O Shizuku é opcional. É preciso para a área de transferência em segundo plano, as definições rápidas, o ponto de acesso instantâneo e o ecrã sem adb.
+
+Esta é uma derivação não oficial do KDE Connect para Android. Não está afiliada ao KDE, nem é aprovada ou suportada pelo KDE.
