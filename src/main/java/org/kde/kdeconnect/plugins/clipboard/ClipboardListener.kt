@@ -7,12 +7,16 @@
 package org.kde.kdeconnect.plugins.clipboard
 
 import android.Manifest
+import android.app.KeyguardManager
+import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.ContentResolver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -456,7 +460,35 @@ class ClipboardListener {
         currentContent = text
         currentFile = null
         currentContentType = ClipboardContentType.Text
-        cm.setPrimaryClip(ClipData.newPlainText(null, text))
+        put(ClipData.newPlainText(null, text))
+    }
+
+    /**
+     * Some phones take nothing for the clipboard while they are locked, and don't say so. They get it again as soon as
+     * they are unlocked, unless something else has been copied by then.
+     */
+    private fun put(clip: ClipData) {
+        cm.setPrimaryClip(clip)
+        synchronized(unlockReceiver) {
+            lateClip = if (context.getSystemService<KeyguardManager>()?.isKeyguardLocked == true) clip to clipboardGeneration else null
+            if (lateClip == null || isAwaitingUnlock) return
+            isAwaitingUnlock = true
+            ContextCompat.registerReceiver(context, unlockReceiver, IntentFilter(Intent.ACTION_USER_PRESENT), ContextCompat.RECEIVER_EXPORTED)
+        }
+    }
+
+    private var lateClip: Pair<ClipData, Long>? = null
+    private var isAwaitingUnlock = false
+
+    private val unlockReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            val (clip, generation) = synchronized(this) {
+                context.unregisterReceiver(this)
+                isAwaitingUnlock = false
+                lateClip.also { lateClip = null }
+            } ?: return
+            if (generation == clipboardGeneration) cm.setPrimaryClip(clip)
+        }
     }
 
     /**
@@ -492,7 +524,7 @@ class ClipboardListener {
         currentContent = null
         currentFile = clipboardFile
         currentContentType = ClipboardContentType.File
-        cm.setPrimaryClip(ClipData.newUri(context.contentResolver, displayName, uri))
+        put(ClipData.newUri(context.contentResolver, displayName, uri))
     }
 
     fun onPrivilegedClipboardText(text: String, isSensitive: Boolean) {

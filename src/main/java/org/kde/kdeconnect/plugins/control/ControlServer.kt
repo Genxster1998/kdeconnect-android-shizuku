@@ -12,6 +12,7 @@ import java.io.InputStream
 import java.io.OutputStream
 import java.net.ServerSocket
 import java.net.Socket
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.thread
 
 /**
@@ -34,6 +35,7 @@ internal class ControlServer(
     val port: Int get() = server.localPort
 
     init {
+        ports += port
         thread(name = "control server") {
             while (true) {
                 val socket = try {
@@ -62,6 +64,7 @@ internal class ControlServer(
             isClosed = true
             sockets.toList()
         }
+        ports -= port
         server.closeQuietly()
         open.forEach { it.closeQuietly() }
     }
@@ -122,6 +125,9 @@ internal class ControlServer(
 
     companion object {
         private const val TAG = "ControlServer"
+
+        /** Of those that are open. */
+        internal val ports: MutableSet<Int> = ConcurrentHashMap.newKeySet()
         private const val PATIENCE_MILLIS = 10_000
         private const val MOST_STREAMS = 48
     }

@@ -28,9 +28,12 @@ import org.kde.kdeconnect.helpers.security.SslHelper.convertToSslSocket
 import java.io.BufferedInputStream
 import java.io.IOException
 import java.io.OutputStream
+import java.net.InetAddress
 import java.net.InetSocketAddress
+import java.net.NetworkInterface
 import java.net.ServerSocket
 import java.net.Socket
+import java.net.SocketException
 import java.net.SocketTimeoutException
 import java.security.cert.CertificateException
 import javax.net.ssl.SSLHandshakeException
@@ -53,6 +56,16 @@ class LanLink(
         } catch (e: IOException) {
             Log.e(TAG, "Disconnect error", e)
         }
+    }
+
+    /**
+     * Ends the connection if this phone has left the network that it went through. The other side can't be told, and
+     * the system might take many minutes to give up on it.
+     */
+    fun closeIfNetworkIsGone() {
+        if (!isGone(socket.localAddress)) return
+        Log.i(TAG, "The network of ${deviceInfo.name} is gone")
+        disconnect()
     }
 
     fun reset(newSocket: SSLSocket, newDeviceInfo: DeviceInfo) {
@@ -252,6 +265,14 @@ class LanLink(
 
     companion object {
         private const val TAG = "LanLink"
+
+        /** Whether this phone had that address, and doesn't any longer. */
+        internal fun isGone(address: InetAddress?): Boolean = try {
+            address != null && !address.isAnyLocalAddress && !address.isLoopbackAddress && NetworkInterface.getByInetAddress(address) == null
+        } catch (_: SocketException) {
+            false
+        }
+
         private const val MAX_PACKET_SIZE: Int = 32 * 1024 * 1024
         private const val PAYLOAD_BUFFER_SIZE: Int = 256 * 1024
     }

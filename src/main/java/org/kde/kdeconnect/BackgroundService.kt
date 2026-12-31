@@ -36,6 +36,7 @@ import org.kde.kdeconnect.codepairing.PairingOffer
 import org.kde.kdeconnect.helpers.NotificationHelper
 import org.kde.kdeconnect.plugins.clipboard.ClipboardFloatingActivity
 import org.kde.kdeconnect.plugins.clipboard.ClipboardPlugin
+import org.kde.kdeconnect.plugins.bluetoothdoor.BluetoothDoor
 import org.kde.kdeconnect.plugins.hotspot.HotspotCalls
 import org.kde.kdeconnect.plugins.runcommand.RunCommandActivity
 import org.kde.kdeconnect.plugins.runcommand.RunCommandPlugin
@@ -54,6 +55,9 @@ class BackgroundService : Service() {
     private lateinit var applicationInstance: KdeConnect
 
     private val linkProviders = mutableListOf<BaseLinkProvider>()
+
+    /** Where computers connect, for those that come in another way. */
+    val packetPort: Int? get() = linkProviders.filterIsInstance<LanLinkProvider>().firstNotNullOfOrNull { it.port }
 
     /** Indicates whether device is connected over wifi / usb / bluetooth / (anything other than cellular) */
     val isConnectedToNonCellularNetwork: LiveData<Boolean>
@@ -145,6 +149,7 @@ class BackgroundService : Service() {
         }
         initialized = true
         HotspotCalls.instance(this).start()
+        BluetoothDoor.instance(this).start()
     }
 
     fun changePersistentNotificationVisibility(visible: Boolean) {

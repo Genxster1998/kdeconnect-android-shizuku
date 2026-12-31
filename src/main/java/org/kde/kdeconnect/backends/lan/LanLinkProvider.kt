@@ -13,7 +13,10 @@ import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import android.content.pm.PackageManager
 import android.net.Network
 import android.os.Build
+import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import android.system.Os
+import android.system.OsConstants
 import android.util.Log
 import androidx.annotation.WorkerThread
 import androidx.core.content.ContextCompat
@@ -92,8 +95,11 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
 
     private val networkChangeScope = CoroutineScope(Dispatchers.IO)
     private var networkChangeJob: Job? = null
+    private var lostLinksJob: Job? = null
     @Volatile
     private var isStopped = true
+
+    val port: Int? get() = tcpServer?.localPort
 
     fun hasDevice(id: String): Boolean {
         return visibleDevices.containsKey(id)
@@ -348,8 +354,23 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
         try {
             socket.setKeepAlive(true)
             socket.setSoTimeout(10 * 1000)
+            detectDeadPeer(socket)
         } catch (e: SocketException) {
             Log.e("LanLink", "Exception", e)
+        }
+    }
+
+    /** By itself the system asks after two hours of silence whether the other side is still there. */
+    private fun detectDeadPeer(socket: Socket) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        try {
+            ParcelFileDescriptor.fromSocket(socket).use {
+                Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_KEEPIDLE, 60)
+                Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_KEEPINTVL, 10)
+                Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_KEEPCNT, 5)
+            }
+        } catch (e: Exception) {
+            Log.w("LanLink", "Can't ask sooner whether the other side is there", e)
         }
     }
 
@@ -675,11 +696,23 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
         if (network != null) {
             handleNetworkChange(network)
         } else {
+            closeLostLinks()
             // Debounce refreshes without a target network
             networkChangeJob?.cancel()
             networkChangeJob = networkChangeScope.launch {
                 delay(timeMillis = NETWORK_CHANGE_DEBOUNCE_MS)
                 handleNetworkChange(null)
+            }
+        }
+    }
+
+    /** The address may stay for a moment after its network is gone. */
+    private fun closeLostLinks() {
+        lostLinksJob?.cancel()
+        lostLinksJob = networkChangeScope.launch {
+            for (pause in LOST_LINK_CHECKS_MS) {
+                delay(timeMillis = pause)
+                visibleDevices.values.forEach(LanLink::closeIfNetworkIsGone)
             }
         }
     }
@@ -731,6 +764,13 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
         private const val MIN_PORT: Int = 1716
         private const val MAX_PORT: Int = 1764
         const val PAYLOAD_TRANSFER_MIN_PORT: Int = 1739
+
+        private val LOST_LINK_CHECKS_MS = longArrayOf(0, 300, 700, 1000, 2000, 4000)
+
+        // Linux has them in netinet/tcp.h, and Android's constants don't.
+        private const val TCP_KEEPIDLE = 4
+        private const val TCP_KEEPINTVL = 5
+        private const val TCP_KEEPCNT = 6
 
         private const val MAX_IDENTITY_PACKET_SIZE: Int = 1024 * 512
         private const val MAX_UDP_PACKET_SIZE: Int = 1024 * 512
