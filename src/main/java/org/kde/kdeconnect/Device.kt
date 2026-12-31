@@ -37,6 +37,7 @@ import org.kde.kdeconnect.backends.BaseLink
 import org.kde.kdeconnect.backends.BaseLink.PacketReceiver
 import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.helpers.NotificationHelper
+import org.kde.kdeconnect.codepairing.PairingOffer
 import org.kde.kdeconnect.helpers.TrustedDevices
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.Plugin.Companion.getPluginKey
@@ -187,7 +188,7 @@ class Device : PacketReceiver {
 
     fun removePairingCallback(callback: PairingCallback) = pairingCallbacks.remove(callback)
 
-    fun requestPairing() = pairingHandler.requestPairing()
+    fun requestPairing(offer: PairingOffer? = null) = pairingHandler.requestPairing(offer)
 
     fun unpair() = pairingHandler.unpair()
 

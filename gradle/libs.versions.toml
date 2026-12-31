@@ -38,6 +38,7 @@ sshdCore = "2.20.1"
 swiperefreshlayout = "1.2.0"
 uiToolingPreview = "1.12.1"
 univocityParsers = "2.9.1"
+zxing = "3.6.0"
 shizuku = "13.1.5"
 
 [libraries]
@@ -84,6 +85,7 @@ mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 reactive-streams = { module = "org.reactivestreams:reactive-streams", version.ref = "reactiveStreams" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 rxjava = { module = "io.reactivex.rxjava2:rxjava", version.ref = "rxjava" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxing" }
 univocity-parsers = { module = "com.univocity:univocity-parsers", version.ref = "univocityParsers" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }

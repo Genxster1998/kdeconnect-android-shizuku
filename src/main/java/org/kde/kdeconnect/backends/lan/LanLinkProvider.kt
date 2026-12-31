@@ -27,6 +27,7 @@ import org.kde.kdeconnect.DeviceInfo
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.backends.BaseLink
 import org.kde.kdeconnect.backends.BaseLinkProvider
+import org.kde.kdeconnect.codepairing.PairingOffer
 import org.kde.kdeconnect.extensions.closeSafe
 import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.helpers.ThreadHelper
@@ -46,6 +47,8 @@ import java.net.Socket
 import java.net.SocketException
 import java.security.cert.CertificateException
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.LinkedBlockingQueue
+import java.util.concurrent.TimeUnit
 import javax.net.SocketFactory
 import javax.net.ssl.HandshakeCompletedEvent
 import javax.net.ssl.SSLSocket
@@ -275,6 +278,70 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
         } finally {
             socket?.closeSafe()
         }
+    }
+
+    /**
+     * Connects to the computer whose code was scanned. All its addresses are tried at once, since only some of them lead
+     * to it from here, and maybe one to another computer. Whoever shows the code is asked for, so the network needn't be
+     * a trusted one.
+     */
+    @WorkerThread
+    fun connectTo(offer: PairingOffer): Boolean {
+        val reached = LinkedBlockingQueue<Pair<InetAddress, Socket?>>()
+        for (address in offer.addresses) {
+            ThreadHelper.runOnNewThread {
+                val socket = Socket()
+                reached.put(address to try {
+                    configureSocket(socket)
+                    socket.connect(InetSocketAddress(address, offer.port), REACH_MILLIS)
+                    socket
+                } catch (e: IOException) {
+                    Log.i("LanLinkProvider", "The scanned address $address doesn't answer: ${e.message}")
+                    socket.closeSafe()
+                    null
+                })
+            }
+        }
+        var isConnected = false
+        repeat(offer.addresses.size) {
+            val (address, socket) = reached.take()
+            if (socket == null) return@repeat
+            if (isConnected) {
+                socket.closeSafe()
+                return@repeat
+            }
+            isConnected = connectTo(offer, address, socket)
+        }
+        return isConnected
+    }
+
+    private fun connectTo(offer: PairingOffer, address: InetAddress, socket: Socket): Boolean {
+        try {
+            val myIdentity = DeviceHelper.getDeviceInfo(context).toIdentityPacket()
+            myIdentity["targetDeviceId"] = offer.deviceId
+            myIdentity["targetProtocolVersion"] = DeviceHelper.PROTOCOL_VERSION
+            socket.getOutputStream().apply {
+                write(myIdentity.serialize().toByteArray())
+                flush()
+            }
+            // What it would have announced. The rest comes once the connection is secure.
+            val announced = NetworkPacket(NetworkPacket.PACKET_TYPE_IDENTITY)
+            announced["deviceId"] = offer.deviceId
+            announced["protocolVersion"] = DeviceHelper.PROTOCOL_VERSION
+            identityPacketReceived(announced, socket, ConnectionStarted.Remotely, TrustedDevices.isTrustedDevice(context, offer.deviceId))
+        } catch (e: IOException) {
+            Log.w("LanLinkProvider", "Couldn't connect to the scanned address $address", e)
+            socket.closeSafe()
+            return false
+        } catch (e: CertificateException) {
+            Log.w("LanLinkProvider", "Couldn't connect to the scanned address $address", e)
+            socket.closeSafe()
+            return false
+        }
+        // The identities are exchanged on another thread.
+        val end = SystemClock.elapsedRealtime() + REACH_MILLIS
+        while (!hasDevice(offer.deviceId) && SystemClock.elapsedRealtime() < end) TimeUnit.MILLISECONDS.sleep(50)
+        return hasDevice(offer.deviceId)
     }
 
     private fun configureSocket(socket: Socket) {
@@ -673,6 +740,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
         private const val MAX_RATE_LIMIT_ENTRIES: Int = 255
         private const val MAX_UNPAIRED_CONNECTIONS: Int = 42
         private const val NETWORK_CHANGE_DEBOUNCE_MS: Long = 200
+        private const val REACH_MILLIS = 4000
 
         @Throws(IOException::class)
         fun openServerSocketOnFreePort(minPort: Int): ServerSocket {

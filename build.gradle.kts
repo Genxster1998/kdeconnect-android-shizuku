@@ -43,8 +43,8 @@ android {
         applicationId = "com.genx.domo"
         minSdk = 24
         targetSdk = 37
-        versionCode = 10603
-        versionName = "1.6.3"
+        versionCode = 10700
+        versionName = "1.7.0"
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     testOptions {
@@ -327,6 +327,7 @@ dependencies {
     implementation(libs.logger)
 
     implementation(libs.univocity.parsers)
+    implementation(libs.zxing.core) // Reads the code for pairing
 
     // Kotlin
     implementation(libs.kotlinx.coroutines.core)

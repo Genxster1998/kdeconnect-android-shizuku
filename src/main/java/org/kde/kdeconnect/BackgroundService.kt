@@ -22,6 +22,7 @@ import android.os.Build
 import android.os.IBinder
 import android.util.Log
 import androidx.annotation.MainThread
+import androidx.annotation.WorkerThread
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
@@ -31,6 +32,7 @@ import org.kde.kdeconnect.backends.BaseLinkProvider
 import org.kde.kdeconnect.backends.BaseLinkProvider.ConnectionReceiver
 import org.kde.kdeconnect.backends.bluetooth.BluetoothLinkProvider
 import org.kde.kdeconnect.backends.lan.LanLinkProvider
+import org.kde.kdeconnect.codepairing.PairingOffer
 import org.kde.kdeconnect.helpers.NotificationHelper
 import org.kde.kdeconnect.plugins.clipboard.ClipboardFloatingActivity
 import org.kde.kdeconnect.plugins.clipboard.ClipboardPlugin
@@ -81,6 +83,10 @@ class BackgroundService : Service() {
             linkProvider.onNetworkChange(network)
         }
     }
+
+    /** Connects to the computer whose code was scanned, and tells whether that worked. */
+    @WorkerThread
+    fun connectTo(offer: PairingOffer): Boolean = linkProviders.filterIsInstance<LanLinkProvider>().any { it.connectTo(offer) }
 
     fun addConnectionListener(connectionReceiver: ConnectionReceiver) {
         for (linkProvider in linkProviders) {

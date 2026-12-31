@@ -1,0 +1,1 @@
+- Pair with your Mac by scanning a QR code. Needs Domo 2.7 on the Mac

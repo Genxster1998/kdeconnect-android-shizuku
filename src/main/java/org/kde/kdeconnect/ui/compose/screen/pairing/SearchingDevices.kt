@@ -12,13 +12,16 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,7 +53,7 @@ private const val SEARCH_MILLIS = 15_000L
 
 /** In place of an empty list: ripples from this phone, for as long as it looks around. */
 @Composable
-fun SearchingDevices(onRefresh: () -> Unit) {
+fun SearchingDevices(onRefresh: () -> Unit, onScanCode: () -> Unit) {
     var round by remember { mutableIntStateOf(0) }
     var isSearching by remember { mutableStateOf(true) }
     LaunchedEffect(round) {
@@ -87,9 +90,14 @@ fun SearchingDevices(onRefresh: () -> Unit) {
             modifier = Modifier.padding(horizontal = 28.dp, vertical = 6.dp)
         )
         // Keeps its place, so that nothing jumps.
-        Box(modifier = Modifier.height(56.dp), contentAlignment = Alignment.Center) {
+        Row(
+            modifier = Modifier.height(56.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            FilledTonalButton(onClick = onScanCode) { Text(text = stringResource(id = R.string.scan_code)) }
             if (!isSearching) {
-                FilledTonalButton(onClick = {
+                OutlinedButton(onClick = {
                     round += 1
                     onRefresh()
                 }) {

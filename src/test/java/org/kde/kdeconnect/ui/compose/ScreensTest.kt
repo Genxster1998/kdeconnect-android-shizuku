@@ -8,7 +8,10 @@ import android.graphics.Canvas
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.Surface
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.test.core.app.ApplicationProvider
@@ -18,6 +21,8 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.kde.kdeconnect.PairingHandler
+import org.kde.kdeconnect.codepairing.ScanCodeScreen
+import org.kde.kdeconnect.codepairing.ScanState
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.ui.compose.model.device.DeviceUiModel
 import org.kde.kdeconnect.ui.compose.screen.device.DevicePairingScreen
@@ -87,6 +92,13 @@ class ScreensTest {
             ),
             onClick = {}
         )
+    }
+
+    @Test
+    fun scanning() {
+        for ((name, state) in mapOf("looking" to ScanState.Looking(), "pairing" to ScanState.Pairing, "refused" to ScanState.Failed(R.string.scan_code_refused), "not-allowed" to ScanState.NotAllowed)) {
+            draw("scan-$name") { ScanCodeScreen(state = state, onNavigateUp = {}, onAllow = {}, onAgain = {}, camera = { Box(it.background(Color.DarkGray)) }) }
+        }
     }
 
     @Test

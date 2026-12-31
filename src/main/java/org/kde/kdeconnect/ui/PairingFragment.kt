@@ -33,6 +33,7 @@ import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.base.BaseFragment
+import org.kde.kdeconnect.codepairing.ScanCodeActivity
 import org.kde.kdeconnect.helpers.TrustedNetworkHelper
 import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.screen.pairing.PairingScreen
@@ -57,6 +58,11 @@ class PairingFragment : BaseFragment<DevicesListBinding>() {
 
         override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
             return when (menuItem.itemId) {
+                R.id.menu_scan_code -> {
+                    scanLauncher.launch(Unit)
+                    true
+                }
+
                 R.id.menu_refresh -> {
                     viewModel.onRefresh()
                     true
@@ -149,13 +155,18 @@ class PairingFragment : BaseFragment<DevicesListBinding>() {
                             }
                         },
                         onAction = { action -> mActivity?.let(action.onClick) },
-                        onRefresh = { viewModel.onRefresh() }
+                        onRefresh = { viewModel.onRefresh() },
+                        onScanCode = { scanLauncher.launch(Unit) }
                     )
                 }
             }
         }
     }
 
+
+    private val scanLauncher = registerForActivityResult(ScanCodeActivity.Contract) { deviceId ->
+        if (deviceId != null) (mActivity as? MainActivity)?.onDeviceSelected(deviceId)
+    }
 
     private val notificationsPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->

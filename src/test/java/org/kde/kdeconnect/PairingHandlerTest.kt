@@ -5,10 +5,12 @@
  */
 package org.kde.kdeconnect
 
+import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import org.junit.Assert
 import org.junit.Test
+import org.kde.kdeconnect.codepairing.PairingOffer
 import org.kde.kdeconnect.helpers.security.SslHelper
 import java.util.Base64
 
@@ -71,4 +73,34 @@ class PairingHandlerTest {
         Assert.assertEquals("F3900DB5", PairingHandler.getVerificationKeyV7(certB, certA))
         Assert.assertEquals("97A75917", PairingHandler.getVerificationKeyV7(certA, certA))
     }
+
+    @Test
+    fun aScannedCodeGoesWithTheRequest() {
+        SslHelper.certificate = certA
+        val offer = mockk<PairingOffer> { every { proof(certA, any()) } returns "the proof" }
+        val device = mockk<Device>(relaxed = true) { every { isReachable } returns true }
+        val sent = mutableListOf<NetworkPacket>()
+        every { device.sendPacket(capture(sent), any()) } returns Unit
+        val callback = mockk<PairingHandler.PairingCallback>(relaxed = true)
+
+        val fresh = PairingHandler(device, callback, PairingHandler.PairState.NotPaired)
+        fresh.requestPairing(offer)
+        Assert.assertEquals("the proof", sent.single().getString(PairingOffer.PROOF_FIELD))
+        fresh.packetReceived(accept())
+        Assert.assertEquals(PairingHandler.PairState.Paired, fresh.state)
+
+        // One that's paired asks again, since the Mac may have forgotten it, and stays paired meanwhile.
+        val paired = PairingHandler(device, callback, PairingHandler.PairState.Paired)
+        paired.requestPairing()
+        Assert.assertEquals(1, sent.size)
+        paired.requestPairing(offer)
+        Assert.assertEquals(2, sent.size)
+        Assert.assertEquals(PairingHandler.PairState.Paired, paired.state)
+        paired.packetReceived(accept())
+        Assert.assertEquals(PairingHandler.PairState.Paired, paired.state)
+        verify(exactly = 2) { callback.pairingSuccessful() }
+        verify(exactly = 0) { callback.unpaired(any()) }
+    }
+
+    private fun accept() = NetworkPacket(NetworkPacket.PACKET_TYPE_PAIR).also { it["pair"] = true }
 }

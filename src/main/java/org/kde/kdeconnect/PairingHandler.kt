@@ -14,6 +14,7 @@ import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.bouncycastle.util.Arrays
+import org.kde.kdeconnect.codepairing.PairingOffer
 import org.kde.kdeconnect.helpers.security.SslHelper
 import org.kde.kdeconnect_tp.R
 import java.security.MessageDigest
@@ -42,10 +43,17 @@ class PairingHandler(private val device: Device, private val callback: PairingCa
     private val pairingJob = SupervisorJob()
     private val pairingScope = CoroutineScope(Dispatchers.IO + pairingJob)
     private var pairingTimestamp = 0L
+    // The other device may have forgotten this one, and its code was scanned. Until it answers, nothing changes here.
+    private var isRenewing = false
 
     fun packetReceived(np: NetworkPacket) {
         val wantsPair = np.getBoolean("pair")
         if (wantsPair) {
+            if (isRenewing && state == PairState.Paired && !np.has("timestamp")) {
+                cancelTimer()
+                pairingDone()
+                return
+            }
             when (state) {
                 PairState.Requested -> {
                     cancelTimer()
@@ -128,10 +136,11 @@ class PairingHandler(private val device: Device, private val callback: PairingCa
         }
     }
 
-    fun requestPairing() {
+    /** With the [offer] of a code that was scanned, the other device doesn't ask its user anymore. */
+    fun requestPairing(offer: PairingOffer? = null) {
         cancelTimer()
 
-        if (state == PairState.Paired) {
+        if (state == PairState.Paired && offer == null) {
             Log.w("PairingHandler", "requestPairing was called on an already paired device")
             return
         }
@@ -147,12 +156,13 @@ class PairingHandler(private val device: Device, private val callback: PairingCa
             return
         }
 
-        state = PairState.Requested
+        isRenewing = state == PairState.Paired
+        if (!isRenewing) state = PairState.Requested
 
         pairingScope.launch {
             delay(30.seconds)
             Log.w("PairingHandler", "Unpairing (timeout after receiving pair request)")
-            this@PairingHandler.state = PairState.NotPaired
+            giveUp()
             callback.pairingFailed(device.context.getString(R.string.error_timed_out))
         } // Time to wait for the other to accept
 
@@ -162,7 +172,7 @@ class PairingHandler(private val device: Device, private val callback: PairingCa
             override fun onFailure(e: Throwable) {
                 cancelTimer()
                 Log.e("PairingHandler", "Exception sending pairing request", e)
-                this@PairingHandler.state = PairState.NotPaired
+                giveUp()
                 callback.pairingFailed(device.context.getString(R.string.runcommand_notreachable))
             }
         }
@@ -170,7 +180,13 @@ class PairingHandler(private val device: Device, private val callback: PairingCa
         np["pair"] = true
         pairingTimestamp = System.currentTimeMillis() / 1000L
         np["timestamp"] = pairingTimestamp
+        if (offer != null) np[PairingOffer.PROOF_FIELD] = offer.proof(SslHelper.certificate, pairingTimestamp)
         device.sendPacket(np, statusCallback)
+    }
+
+    private fun giveUp() {
+        if (!isRenewing) state = PairState.NotPaired
+        isRenewing = false
     }
 
     fun acceptPairing() {
@@ -216,6 +232,7 @@ class PairingHandler(private val device: Device, private val callback: PairingCa
     @VisibleForTesting
     fun pairingDone() {
         Log.i("PairingHandler", "Pairing done")
+        isRenewing = false
         state = PairState.Paired
         kotlin.runCatching {
             callback.pairingSuccessful()

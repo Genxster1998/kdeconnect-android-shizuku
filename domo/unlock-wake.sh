@@ -9,10 +9,22 @@ state() {
   echo "$locked"
 }
 
+awake() { dumpsys power 2>/dev/null | grep -q 'mWakefulness=Awake'; }
+# That alone takes over a second on old phones, which is time enough.
+again() { [ "$(getprop ro.build.version.sdk)" -lt 26 ] || wm dismiss-keyguard; }
+light() {
+  if ! awake; then
+    # Some phones have a setting of their own that allows this.
+    input keyevent KEYCODE_WAKEUP || exit 1
+    try=0
+    while [ $try -lt 10 ] && ! awake; do sleep 0.05; try=$((try + 1)); done
+  fi
+  wm dismiss-keyguard
+  [ "$(state)" = deviceLocked=0 ] && return
+  sleep 0.4
+  again
+  sleep 0.4
+}
 
-# Some phones have a setting of their own that allows this.
-input keyevent KEYCODE_WAKEUP || exit 1
-wm dismiss-keyguard
-sleep 0.7
+light
 state
-

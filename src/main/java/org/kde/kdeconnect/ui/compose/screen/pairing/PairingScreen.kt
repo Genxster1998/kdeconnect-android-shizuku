@@ -57,7 +57,8 @@ fun PairingScreen(
     onNotificationSettingsClick: () -> Unit = {},
     onLocalNetworkPermissionClick: () -> Unit = {},
     onAction: (Plugin.PluginUiButton) -> Unit = {},
-    onRefresh: () -> Unit = {}
+    onRefresh: () -> Unit = {},
+    onScanCode: () -> Unit = {}
 ) {
     val lazyListState = rememberLazyListState()
     val pullRefreshState = rememberPullToRefreshState()
@@ -71,7 +72,8 @@ fun PairingScreen(
         onNotificationSettingsClick = onNotificationSettingsClick,
         onLocalNetworkPermissionClick = onLocalNetworkPermissionClick,
         onAction = onAction,
-        onRefresh = onRefresh
+        onRefresh = onRefresh,
+        onScanCode = onScanCode
     )
 }
 
@@ -85,7 +87,8 @@ private fun PairingScreenContent(
     onNotificationSettingsClick: () -> Unit,
     onLocalNetworkPermissionClick: () -> Unit,
     onAction: (Plugin.PluginUiButton) -> Unit = {},
-    onRefresh: () -> Unit = {}
+    onRefresh: () -> Unit = {},
+    onScanCode: () -> Unit = {}
 ) {
     PullToRefreshBox(
         isRefreshing = uiState.isRefreshing,
@@ -111,7 +114,7 @@ private fun PairingScreenContent(
 
             // Nobody there
             if (uiState.connected.isEmpty() && uiState.available.isEmpty() && uiState.canSearch) {
-                item(key = "searching") { SearchingDevices(onRefresh = onRefresh) }
+                item(key = "searching") { SearchingDevices(onRefresh = onRefresh, onScanCode = onScanCode) }
             }
 
             // Connected devices

@@ -51,6 +51,17 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="searching_devices_over">No device found</string>
     <string name="searching_devices_hint">Open Domo on your Mac. Both need the same Wi-Fi, or Tailscale. KDE Connect on other computers works too.</string>
     <string name="search_again">Look again</string>
+    <string name="scan_code">Scan a code</string>
+    <string name="scan_code_hint">On your Mac, open Add a Device in Domo and click Show QR Code. Then point the phone at it.</string>
+    <string name="scan_code_other">That isn\'t a code from Domo</string>
+    <string name="scan_code_pairing">Pairing with your Mac…</string>
+    <string name="scan_code_unreachable">Your Mac can\'t be reached. Use the same Wi-Fi on both, or Tailscale.</string>
+    <string name="scan_code_wrong_key">Another device answered instead of your Mac, so nothing was paired.</string>
+    <string name="scan_code_refused">Your Mac didn\'t accept. The code may have been too old.</string>
+    <string name="scan_code_not_allowed">Domo needs the camera to see the code.</string>
+    <string name="scan_code_allow">Allow the camera</string>
+    <string name="scan_code_no_camera">The camera can\'t be used right now.</string>
+    <string name="scan_code_again">Scan again</string>
     <string name="device_status_connected">Connected</string>
     <string name="device_status_battery">Connected · %1$d%%</string>
     <string name="device_status_charging">Connected · %1$d%%, charging</string>
