@@ -362,7 +362,8 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
 
     /** By itself the system asks after two hours of silence whether the other side is still there. */
     private fun detectDeadPeer(socket: Socket) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        // Before Android 10 that's the socket's own descriptor and no copy: closing it would end the connection.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
         try {
             ParcelFileDescriptor.fromSocket(socket).use {
                 Os.setsockoptInt(it.fileDescriptor, OsConstants.IPPROTO_TCP, TCP_KEEPIDLE, 60)
